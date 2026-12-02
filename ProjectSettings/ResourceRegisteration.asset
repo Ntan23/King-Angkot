@@ -10,11 +10,138 @@
     },
     "scene": {
       "id": "scene",
-      "children": []
+      "children": [
+        {
+          "refer": {
+            "fileId": "9ec8cs95ojv-mizw2spt-7gykozbksek",
+            "filePath": "Assets\\Scene\\OldBermuda.scene",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "scene"
+          },
+          "scriptName": "OldBermuda",
+          "children": [
+            {
+              "id": "m28mq0vk",
+              "scriptName": "TerminalATrigger"
+            },
+            {
+              "id": "UZJM8npa",
+              "scriptName": "TerminalADropOffPoint"
+            },
+            {
+              "id": "c4cykkxN",
+              "scriptName": "TerminalAPassengerWaitingPointA"
+            },
+            {
+              "id": "Cs4cT7fT",
+              "scriptName": "TerminalAPassengerWaitingPointB"
+            },
+            {
+              "id": "EuyCw6tE",
+              "scriptName": "TerminalAPassengerWaitingPointC"
+            },
+            {
+              "id": "IMsYM0Bv",
+              "scriptName": "TerminalAPassengerWaitingPointD"
+            },
+            {
+              "id": "uXwoKgyB",
+              "scriptName": "TerminalBTrigger"
+            },
+            {
+              "id": "UW0RIPaB",
+              "scriptName": "TerminalBDropOffPoint"
+            },
+            {
+              "id": "HCJHSbI3",
+              "scriptName": "TerminalBPassengerWaitingPointA"
+            },
+            {
+              "id": "iHeUW1LO",
+              "scriptName": "TerminalBPassengerWaitingPointB"
+            },
+            {
+              "id": "HuMLAokC",
+              "scriptName": "TerminalBPassengerWaitingPointC"
+            },
+            {
+              "id": "lGUyinNb",
+              "scriptName": "TerminalBPassengerWaitingPointD"
+            },
+            {
+              "id": "nDzhsy4D",
+              "scriptName": "TerminalCTrigger"
+            },
+            {
+              "id": "ZqgiS8g9",
+              "scriptName": "TerminalCDropOffPoint"
+            },
+            {
+              "id": "RCvDq8y3",
+              "scriptName": "TerminalCPassengerWaitingPointA"
+            },
+            {
+              "id": "HsaR0qV5",
+              "scriptName": "TerminalCPassengerWaitingPointB"
+            },
+            {
+              "id": "oJIN35qb",
+              "scriptName": "TerminalCPassengerWaitingPointC"
+            },
+            {
+              "id": "SZfmWhaz",
+              "scriptName": "TerminalCPassengerWaitingPointD"
+            },
+            {
+              "id": "B4D4dbsU",
+              "scriptName": "TerminalDTrigger"
+            },
+            {
+              "id": "StkiSPbq",
+              "scriptName": "TerminalDDropOffPoint"
+            },
+            {
+              "id": "kNjuqxdV",
+              "scriptName": "TerminalDPassengerWaitingPointA"
+            },
+            {
+              "id": "uDbzGZR2",
+              "scriptName": "TerminalDPassengerWaitingPointB"
+            },
+            {
+              "id": "i8M2EDk0",
+              "scriptName": "TerminalDPassengerWaitingPointC"
+            },
+            {
+              "id": "foJ8GtDm",
+              "scriptName": "TerminalDPassengerWaitingPointD"
+            },
+            {
+              "id": "Je44nnhM",
+              "scriptName": "RouteA"
+            }
+          ]
+        }
+      ]
     },
     "prefab": {
       "id": "prefab",
-      "children": []
+      "children": [
+        {
+          "refer": {
+            "fileId": "sacovzb0yci-mx5wkjed-uvg822nfvma",
+            "filePath": "Assets\\Prefabs\\Passenger.prefab",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "prefab"
+          },
+          "scriptName": "PassengerPrefab",
+          "children": []
+        }
+      ]
     },
     "ugcscript": {
       "id": "ugcscript",
@@ -79,7 +206,36 @@
     "material": {
       "id": "material",
       "children": []
+    },
+    "ac": {
+      "id": "ac",
+      "children": []
+    },
+    "particles": {
+      "id": "particles",
+      "children": []
+    },
+    "playerdata": {
+      "id": "playerdata",
+      "children": []
+    },
+    "pd": {
+      "id": "pd",
+      "children": []
+    },
+    "xbt": {
+      "id": "xbt",
+      "children": []
+    },
+    "pfm": {
+      "id": "pfm",
+      "children": []
+    },
+    "skilltype": {
+      "id": "skilltype",
+      "children": []
     }
-  }
+  },
+  "children": []
 }
-//"{FE:{"v":"0.0.0","c":{"FF":4701},"s":100}
+//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
