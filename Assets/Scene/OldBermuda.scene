@@ -241,14 +241,14 @@
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
-        "x": 1268.1356201171875,
+        "x": 1269.52734375,
         "y": -0.039000000804662704,
-        "z": 204.1317138671875
+        "z": 204.843017578125
       },
       "scale": {
-        "x": 1,
+        "x": 3,
         "y": 1,
-        "z": 1
+        "z": 3
       },
       "rotation": {
         "x": 0,
@@ -334,9 +334,9 @@
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
-        "x": 1268.653564453125,
+        "x": 1268.2376708984375,
         "y": 0.18050050735473633,
-        "z": 199.19790649414062
+        "z": 199.94967651367188
       },
       "scale": {
         "x": 1,
@@ -426,6 +426,85 @@
       }
     },
     {
+      "_entityName": "Direction Sign",
+      "_tag": {
+        "type": "SceneEditEntity",
+        "resourceId": "Primitive/Empty"
+      },
+      "_entityId": "WRMqXwsH",
+      "children": [],
+      "prefabVariant": null,
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": null,
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 1223.284912109375,
+        "y": 0.027000000700354576,
+        "z": 20.995620727539062
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 347,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "tempIndex": 11,
+      "itemID": 137,
+      "seParent": null,
+      "ecaScripts": [
+        null
+      ],
+      "ecaProps": {
+        "DummyLevelObject": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "Collider": {}
+      },
+      "_performanceConfigData": {
+        "ItemID": 137,
+        "MeshCount": 164,
+        "ColliderMeshCount": 0,
+        "MaterialCount": 1,
+        "AnimationCount": 0,
+        "BoneCount": 0,
+        "ParticleEmitterCount": 0,
+        "ParticleCount": 0,
+        "TextureMemory": 306656,
+        "ModelMemory": 11436,
+        "AudioMemory": 0
+      }
+    },
+    {
       "_entityName": "Route A",
       "_tag": {
         "type": "UGCSceneEntity",
@@ -458,9 +537,9 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "position": {
-                "x": -0.07328128814697266,
-                "y": -1.2404727935791016,
-                "z": 0.5111621618270874
+                "x": -0.07327564060688019,
+                "y": -1.2405076026916504,
+                "z": 0.5112032890319824
               },
               "scale": {
                 "x": 1,
@@ -571,9 +650,9 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "position": {
-                "x": -0.4023449718952179,
-                "y": -0.557900071144104,
-                "z": 0
+                "x": -0.4023382365703583,
+                "y": -0.5579105615615845,
+                "z": 0.000020503997802734375
               },
               "scale": {
                 "x": 1,
@@ -656,9 +735,9 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "position": {
-                "x": -0.3,
-                "y": 0,
-                "z": 0
+                "x": -0.30000463128089905,
+                "y": 0.000006450340151786804,
+                "z": 0.000005125999450683594
               },
               "scale": {
                 "x": 1,
@@ -668,7 +747,7 @@
               "rotation": {
                 "x": 0,
                 "y": 0,
-                "z": -90
+                "z": 270
               },
               "BTPath": [
                 null
@@ -739,9 +818,9 @@
               },
               "unlockedValue": null,
               "position": {
-                "x": -0.1,
-                "y": 0,
-                "z": 0
+                "x": -0.10000243037939072,
+                "y": 0.000012283213436603546,
+                "z": 0.0000015795230865478516
               },
               "scale": {
                 "x": 1,
@@ -751,7 +830,7 @@
               "rotation": {
                 "x": 0,
                 "y": 0,
-                "z": -90
+                "z": 270
               },
               "BTPath": [
                 null
@@ -824,9 +903,9 @@
               },
               "unlockedValue": null,
               "position": {
-                "x": 0.1,
-                "y": 0,
-                "z": 0
+                "x": 0.10000243037939072,
+                "y": -0.000012283213436603546,
+                "z": -0.0000015795230865478516
               },
               "scale": {
                 "x": 1,
@@ -836,7 +915,7 @@
               "rotation": {
                 "x": 0,
                 "y": 0,
-                "z": -90
+                "z": 270
               },
               "BTPath": [
                 null
@@ -909,9 +988,9 @@
               },
               "unlockedValue": null,
               "position": {
-                "x": 0.3,
-                "y": 0,
-                "z": 0
+                "x": 0.30000463128089905,
+                "y": -0.000006450340151786804,
+                "z": -0.000005125999450683594
               },
               "scale": {
                 "x": 1,
@@ -921,7 +1000,7 @@
               "rotation": {
                 "x": 0,
                 "y": 0,
-                "z": -90
+                "z": 270
               },
               "BTPath": [
                 null
@@ -996,9 +1075,9 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "position": {
-                "x": -0.07734787464141846,
-                "y": -1.2311904430389404,
-                "z": 0.02355360984802246
+                "x": -0.07734242081642151,
+                "y": -1.2311829328536987,
+                "z": 0.0235898494720459
               },
               "scale": {
                 "x": 1,
@@ -1006,7 +1085,7 @@
                 "z": 1
               },
               "rotation": {
-                "x": 0.7869991660118103,
+                "x": 0.787004292011261,
                 "y": 90,
                 "z": 90
               },
@@ -1096,9 +1175,9 @@
           "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
-            "x": 10.8955078125,
-            "y": -0.039000000804662704,
-            "z": 186.68264770507812
+            "x": 7.566162109375,
+            "y": -0.039000168442726135,
+            "z": 197.1600799560547
           },
           "scale": {
             "x": 4,
@@ -1107,7 +1186,7 @@
           },
           "rotation": {
             "x": 270,
-            "y": 245,
+            "y": 265,
             "z": 0
           },
           "BTPath": [
