@@ -57,8 +57,8 @@
   },
   "globalGraphs": [
     {
-      "fileId": "pl833c3h0o-mx5mrtdb-3v21mgxah3w",
-      "filePath": "Assets\\Scripts\\Server\\GameManager.fcg",
+      "fileId": "ck7mfgvl0nw-mx5uykcz-edd91u5u1z",
+      "filePath": "Assets\\Scripts\\Server\\HudVisibility_Server.fcg",
       "_tag": {
         "type": "GFileRefer"
       },

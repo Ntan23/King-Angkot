@@ -6,10 +6,82 @@
   "_entityId": "XWrUWMBL",
   "children": [],
   "prefabVariant": null,
-  "activeValue": null,
-  "unlockedValue": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
-  "TypeDefines": {}
+  "TypeDefines": {
+    "CustomComponent74247092": {
+      "label": "AngkotVehicleState",
+      "name": "CustomComponent74247092",
+      "bases": [
+        "Component"
+      ],
+      "ecaScripts": [],
+      "typeID": 100004,
+      "PropDefines": [
+        {
+          "propID": 100013,
+          "name": "currentPassengers",
+          "label": "currentPassengers",
+          "type": "Int",
+          "value": 0,
+          "observable": false,
+          "autoStorage": false
+        },
+        {
+          "propID": 100014,
+          "name": "destA",
+          "label": "destA",
+          "type": "Int",
+          "value": 0,
+          "observable": false,
+          "autoStorage": false
+        },
+        {
+          "propID": 100015,
+          "name": "destB",
+          "label": "destB",
+          "type": "Int",
+          "value": 0,
+          "observable": false,
+          "autoStorage": false
+        },
+        {
+          "propID": 100016,
+          "name": "destC",
+          "label": "destC",
+          "type": "Int",
+          "value": 0,
+          "observable": false,
+          "autoStorage": false
+        },
+        {
+          "propID": 100017,
+          "name": "destD",
+          "label": "destD",
+          "type": "Int",
+          "value": 0,
+          "observable": false,
+          "autoStorage": false
+        },
+        {
+          "propID": 100018,
+          "name": "activeTerminalId",
+          "label": "activeTerminalId",
+          "type": "Int",
+          "value": -1,
+          "observable": false,
+          "autoStorage": false
+        }
+      ]
+    }
+  }
 }
-//"{FE:{"v":"0.0.0","c":{"FF":4701},"s":100}
+//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
