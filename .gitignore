@@ -1,0 +1,21 @@
+.vscode/
+Cache/
+Libraries/
+Temp/
+*.lock
+
+# Local AI agent instructions, skills, and configuration
+AGENTS.md
+/.craftland/agents/
+/.codex/
+/.cursor/
+/.aismith/
+.mcp.json
+
+# Built-in local path
+Temp\UGCLanguage\fcconfig.json
+main.gproj
+ProjectSettings\SceneScreenshot.png
+ProjectSettings\FileStateRecord.asset
+/furniture-list-tier1-3.md
+/furniture-tier1-3.csv
