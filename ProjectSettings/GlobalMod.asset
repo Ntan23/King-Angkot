@@ -6,8 +6,14 @@
   "_entityId": "LEv3TJPL",
   "children": [],
   "prefabVariant": null,
-  "activeValue": null,
-  "unlockedValue": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "modId": 39,
@@ -49,7 +55,17 @@
     "Entity": {},
     "Component": {}
   },
-  "globalGraphs": [],
-  "_entityName": "Global模组"
+  "globalGraphs": [
+    {
+      "fileId": "pl833c3h0o-mx5mrtdb-3v21mgxah3w",
+      "filePath": "Assets\\Scripts\\Server\\GameManager.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    }
+  ],
+  "_entityName": "Global模组",
+  "showSwitch": false
 }
-//"{FE:{"v":"0.0.0","c":{"FF":4701},"s":100}
+//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
