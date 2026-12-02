@@ -275,7 +275,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 1,
+      "tempIndex": 38,
       "itemID": 143,
       "seParent": null,
       "ecaScripts": [
@@ -368,7 +368,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 2,
+      "tempIndex": 39,
       "itemID": 129,
       "seParent": null,
       "ecaScripts": [
@@ -422,85 +422,6 @@
         "ParticleCount": 0,
         "TextureMemory": 482264,
         "ModelMemory": 222354,
-        "AudioMemory": 0
-      }
-    },
-    {
-      "_entityName": "Direction Sign",
-      "_tag": {
-        "type": "SceneEditEntity",
-        "resourceId": "Primitive/Empty"
-      },
-      "_entityId": "WRMqXwsH",
-      "children": [],
-      "prefabVariant": null,
-      "activeValue": {
-        "selfValue": true,
-        "valueTag": "activeValue"
-      },
-      "unlockedValue": null,
-      "editorLockValue": false,
-      "editorVisibleValue": true,
-      "position": {
-        "x": 1223.284912109375,
-        "y": 0.027000000700354576,
-        "z": 20.995620727539062
-      },
-      "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      },
-      "rotation": {
-        "x": 0,
-        "y": 347,
-        "z": 0
-      },
-      "BTPath": [
-        null
-      ],
-      "visible": true,
-      "VisibilityLayer": 0,
-      "modelOptimization": 0,
-      "streamingLayer": "",
-      "attributes": [
-        2,
-        4
-      ],
-      "isTrigger": false,
-      "collidable": true,
-      "physicalLayer": 0,
-      "aoiSetting": 0,
-      "initialTypes": {},
-      "componentList": [],
-      "entityTagData": {
-        "tagPointers": []
-      },
-      "tempIndex": 11,
-      "itemID": 137,
-      "seParent": null,
-      "ecaScripts": [
-        null
-      ],
-      "ecaProps": {
-        "DummyLevelObject": {},
-        "LevelObject": {},
-        "Transform": {},
-        "Entity": {},
-        "Visibility": {},
-        "Collider": {}
-      },
-      "_performanceConfigData": {
-        "ItemID": 137,
-        "MeshCount": 164,
-        "ColliderMeshCount": 0,
-        "MaterialCount": 1,
-        "AnimationCount": 0,
-        "BoneCount": 0,
-        "ParticleEmitterCount": 0,
-        "ParticleCount": 0,
-        "TextureMemory": 306656,
-        "ModelMemory": 11436,
         "AudioMemory": 0
       }
     },
@@ -620,7 +541,16 @@
                 "FreezePosZ": false,
                 "FreezeRotZ": false
               },
-              "ecaScripts": [],
+              "ecaScripts": [
+                {
+                  "fileId": "210ak131yz6-mx5uykfc-f266wsbwz4",
+                  "filePath": "Assets\\Scripts\\Server\\PassengerSystem_Server.fcg",
+                  "_tag": {
+                    "type": "GFileRefer"
+                  },
+                  "fileType": "ugcscript"
+                }
+              ],
               "ecaProps": {
                 "CustomLevelObject": {},
                 "LevelObject": {},
@@ -1109,7 +1039,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 3,
+              "tempIndex": 40,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -1403,7 +1333,16 @@
                 "FreezePosZ": false,
                 "FreezeRotZ": false
               },
-              "ecaScripts": [],
+              "ecaScripts": [
+                {
+                  "fileId": "210ak131yz6-mx5uykfc-f266wsbwz4",
+                  "filePath": "Assets\\Scripts\\Server\\PassengerSystem_Server.fcg",
+                  "_tag": {
+                    "type": "GFileRefer"
+                  },
+                  "fileType": "ugcscript"
+                }
+              ],
               "ecaProps": {
                 "CustomLevelObject": {},
                 "LevelObject": {},
@@ -1858,9 +1797,9 @@
               },
               "unlockedValue": null,
               "position": {
-                "x": -0.07699893414974213,
-                "y": -1.2309956550598145,
-                "z": 0.02400018274784088
+                "x": -0.07699833810329437,
+                "y": -1.2310032844543457,
+                "z": -0.052363865077495575
               },
               "scale": {
                 "x": 1,
@@ -1892,7 +1831,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 8,
+              "tempIndex": 41,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -2189,7 +2128,16 @@
                 "FreezePosZ": false,
                 "FreezeRotZ": false
               },
-              "ecaScripts": [],
+              "ecaScripts": [
+                {
+                  "fileId": "210ak131yz6-mx5uykfc-f266wsbwz4",
+                  "filePath": "Assets\\Scripts\\Server\\PassengerSystem_Server.fcg",
+                  "_tag": {
+                    "type": "GFileRefer"
+                  },
+                  "fileType": "ugcscript"
+                }
+              ],
               "ecaProps": {
                 "CustomLevelObject": {},
                 "LevelObject": {},
@@ -2644,9 +2592,9 @@
               },
               "unlockedValue": null,
               "position": {
-                "x": -0.076995849609375,
-                "y": -1.231002926826477,
-                "z": 0.024000048637390137
+                "x": -0.07698631286621094,
+                "y": -1.2309952974319458,
+                "z": -0.010352730751037598
               },
               "scale": {
                 "x": 1,
@@ -2678,7 +2626,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 9,
+              "tempIndex": 42,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -2975,7 +2923,16 @@
                 "FreezePosZ": false,
                 "FreezeRotZ": false
               },
-              "ecaScripts": [],
+              "ecaScripts": [
+                {
+                  "fileId": "210ak131yz6-mx5uykfc-f266wsbwz4",
+                  "filePath": "Assets\\Scripts\\Server\\PassengerSystem_Server.fcg",
+                  "_tag": {
+                    "type": "GFileRefer"
+                  },
+                  "fileType": "ugcscript"
+                }
+              ],
               "ecaProps": {
                 "CustomLevelObject": {},
                 "LevelObject": {},
@@ -3430,9 +3387,9 @@
               },
               "unlockedValue": null,
               "position": {
-                "x": -0.07700522243976593,
-                "y": -1.230994462966919,
-                "z": 0.024000048637390137
+                "x": -0.07700224220752716,
+                "y": -1.2310097217559814,
+                "z": -0.06249547004699707
               },
               "scale": {
                 "x": 1,
@@ -3464,7 +3421,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 10,
+              "tempIndex": 43,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3654,6 +3611,243 @@
           "editorLockValue": false,
           "editorVisibleValue": true,
           "prefabVariant": null
+        },
+        {
+          "_entityName": "Direction Sign (1)",
+          "_tag": {
+            "type": "SceneEditEntity",
+            "resourceId": "Primitive/Empty"
+          },
+          "_entityId": "b2I4ZXm3",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": null,
+          "position": {
+            "x": -150.5877685546875,
+            "y": 18.802936553955078,
+            "z": 200.7674560546875
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "rotation": {
+            "x": 0,
+            "y": 323,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "tempIndex": 44,
+          "itemID": 137,
+          "seParent": null,
+          "ecaScripts": [
+            null
+          ],
+          "ecaProps": {
+            "DummyLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "Collider": {}
+          },
+          "_performanceConfigData": {
+            "ItemID": 137,
+            "MeshCount": 164,
+            "ColliderMeshCount": 0,
+            "MaterialCount": 1,
+            "AnimationCount": 0,
+            "BoneCount": 0,
+            "ParticleEmitterCount": 0,
+            "ParticleCount": 0,
+            "TextureMemory": 306656,
+            "ModelMemory": 11436,
+            "AudioMemory": 0
+          },
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Direction Sign (2)",
+          "_tag": {
+            "type": "SceneEditEntity",
+            "resourceId": "Primitive/Empty"
+          },
+          "_entityId": "Cu1L1rGC",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": null,
+          "position": {
+            "x": -454.35107421875,
+            "y": 15.305098533630371,
+            "z": -157.3423614501953
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "rotation": {
+            "x": 0,
+            "y": 203.015625,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "tempIndex": 46,
+          "itemID": 137,
+          "seParent": null,
+          "ecaScripts": [
+            null
+          ],
+          "ecaProps": {
+            "DummyLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "Collider": {}
+          },
+          "_performanceConfigData": {
+            "ItemID": 137,
+            "MeshCount": 164,
+            "ColliderMeshCount": 0,
+            "MaterialCount": 1,
+            "AnimationCount": 0,
+            "BoneCount": 0,
+            "ParticleEmitterCount": 0,
+            "ParticleCount": 0,
+            "TextureMemory": 306656,
+            "ModelMemory": 11436,
+            "AudioMemory": 0
+          },
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Direction Sign",
+          "_tag": {
+            "type": "SceneEditEntity",
+            "resourceId": "Primitive/Empty"
+          },
+          "_entityId": "WRMqXwsH",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": null,
+          "editorLockValue": false,
+          "editorVisibleValue": true,
+          "position": {
+            "x": -2.0709228515625,
+            "y": 0.027000000700354576,
+            "z": 181.66600036621094
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "rotation": {
+            "x": 0,
+            "y": 347,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "tempIndex": 45,
+          "itemID": 137,
+          "seParent": null,
+          "ecaScripts": [
+            null
+          ],
+          "ecaProps": {
+            "DummyLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "Collider": {}
+          },
+          "_performanceConfigData": {
+            "ItemID": 137,
+            "MeshCount": 164,
+            "ColliderMeshCount": 0,
+            "MaterialCount": 1,
+            "AnimationCount": 0,
+            "BoneCount": 0,
+            "ParticleEmitterCount": 0,
+            "ParticleCount": 0,
+            "TextureMemory": 306656,
+            "ModelMemory": 11436,
+            "AudioMemory": 0
+          }
         }
       ],
       "prefabVariant": null,
