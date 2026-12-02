@@ -1,0 +1,679 @@
+{
+  "_entityName": "Passenger",
+  "_tag": {
+    "type": "Prefab"
+  },
+  "_entityId": "d85kXIdz",
+  "children": [
+    {
+      "_entityName": "NPC",
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": ""
+      },
+      "_entityId": "s3CCPFUk",
+      "children": [],
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": null,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [
+        "AvatarAble",
+        "AnimationControllerAble",
+        "Collider",
+        "ColliderShape"
+      ],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "mesh": null,
+      "materials": [],
+      "colliders": [
+        {
+          "enable": true,
+          "colliderType": "Capsule",
+          "position": {
+            "x": 0,
+            "y": 0.7,
+            "z": 0
+          },
+          "size": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "radius": 0.25,
+          "height": 1.4,
+          "isConvexIfMesh": false
+        }
+      ],
+      "IsNPC": true,
+      "isCreateAsEmpty": false,
+      "Rigidbody": {
+        "Type": 1,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezeRotX": false,
+        "FreezePosY": false,
+        "FreezeRotY": false,
+        "FreezePosZ": false,
+        "FreezeRotZ": false
+      },
+      "ecaScripts": [],
+      "ecaProps": {
+        "AnimationControllerAble": {
+          "acRef": {
+            "fileId": "NPC_AC_UMA-1",
+            "filePath": "Assets\\BuiltInAC\\FemaleDefault.ac",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ac"
+          }
+        },
+        "NPC": {},
+        "CustomLevelObject": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "AvatarAble": {},
+        "Collider": {},
+        "ColliderShape": {}
+      },
+      "propsData": {},
+      "entityVersion": 3,
+      "skeleton": {
+        "fileId": "UMA_101000006",
+        "filePath": "lib://ffuma/101000006",
+        "_tag": {
+          "type": "GFileRefer"
+        },
+        "fileType": "uma"
+      },
+      "boneEntity": {
+        "_entityName": "NPC",
+        "_tag": {
+          "type": "BoneContentEntity"
+        },
+        "_entityId": "lQMaeOks",
+        "children": [
+          {
+            "_entityName": "head",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "W1EI3GQ9",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "I27Z91by",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 1,
+                "causeAnimationTypeChange": false,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag50320028",
+            "enable": true,
+            "prefabVariant": null
+          },
+          {
+            "_entityName": "top",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "bzoymUwa",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "g1kGmF8K",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 1,
+                "causeAnimationTypeChange": false,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag34903933",
+            "enable": true,
+            "prefabVariant": null
+          },
+          {
+            "_entityName": "bottom",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "AgUFd2xQ",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "OpU557Nx",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 1,
+                "causeAnimationTypeChange": false,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag74721730",
+            "enable": true,
+            "prefabVariant": null
+          },
+          {
+            "_entityName": "hair",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "MvCYaSa0",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "VY99bTVc",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 1,
+                "causeAnimationTypeChange": false,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag81020176",
+            "enable": true,
+            "prefabVariant": null
+          },
+          {
+            "_entityName": "shoe",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "wQMF8ciL",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "z5DWo8Aa",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 1,
+                "causeAnimationTypeChange": false,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag21234458",
+            "enable": true,
+            "prefabVariant": null
+          },
+          {
+            "_entityName": "mask",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "PGQIXGYo",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "gsoUU3Yv",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 1,
+                "causeAnimationTypeChange": false,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag39054755",
+            "enable": true,
+            "prefabVariant": null
+          },
+          {
+            "_entityName": "onesie",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "Ucg9W6kG",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "gYbv9arO",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 1,
+                "causeAnimationTypeChange": false,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag32883213",
+            "enable": true,
+            "prefabVariant": null
+          },
+          {
+            "_entityName": "weapon",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "TFPpAvbp",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "JVgixqtk",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 2,
+                "causeAnimationTypeChange": true,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 1
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag35568987",
+            "enable": true,
+            "prefabVariant": null
+          },
+          {
+            "_entityName": "bag",
+            "_tag": {
+              "type": "BoneMeshGroupEntity"
+            },
+            "_entityId": "gBna7uG0",
+            "children": [
+              {
+                "_entityName": "Appearance",
+                "_tag": {
+                  "type": "BoneMeshEntity"
+                },
+                "_entityId": "LWKoFOCU",
+                "children": [],
+                "activeValue": null,
+                "unlockedValue": null,
+                "_mesh": null,
+                "_cloth": null,
+                "partType": 3,
+                "causeAnimationTypeChange": false,
+                "outwardType": 1,
+                "_renamed": false,
+                "materials": [
+                  null
+                ],
+                "avatarPartInfo": {
+                  "bone": "",
+                  "bindType": 0
+                },
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "scale": {
+                  "x": 1,
+                  "y": 1,
+                  "z": 1
+                },
+                "rotation": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "prefabVariant": null
+              }
+            ],
+            "activeValue": null,
+            "unlockedValue": null,
+            "groupId": "entityTag72256492",
+            "enable": true,
+            "prefabVariant": null
+          }
+        ],
+        "activeValue": null,
+        "unlockedValue": null,
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "BTPath": [
+          null
+        ],
+        "visible": true,
+        "VisibilityLayer": 0,
+        "modelOptimization": 0,
+        "streamingLayer": "",
+        "attributes": [
+          2,
+          4
+        ],
+        "isTrigger": false,
+        "collidable": true,
+        "physicalLayer": 0,
+        "aoiSetting": 0,
+        "initialTypes": {},
+        "componentList": [],
+        "discriminator": "ISceneLike",
+        "activeGroupMapping": {},
+        "prefabVariant": null
+      },
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "prefabVariant": null
+    }
+  ],
+  "prefabVariant": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": null,
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "IsUIRootLike": true,
+  "HintCraftlandCombineMesh": false,
+  "discriminator": "ISceneLike"
+}
+//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
