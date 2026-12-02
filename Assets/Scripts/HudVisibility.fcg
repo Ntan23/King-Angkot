@@ -1,0 +1,36 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+
+[platform_server]
+graph HudVisibility_Server {
+    event OnPlayerJoin(player entity<Player>) {
+        SetDefaultUIStatus(player, DefaultUIType.MiniMap, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.HP, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.EP, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.KillingTips, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Sprint, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Attack, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.WeaponSlot, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Bag, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.MedicalProps, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Crouch, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Prone, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.TeammatesInfo, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.AttackGrenade, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.DefenceGrenade, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Pickups, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Armor, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Reload, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.SweapWeaponQuick, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.ActiveSkill, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Crosshairs, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.PassiveSkill, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.FPPInspectionHUD, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.RequestHelp, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.HelpUpOthers, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.Attack2HUD, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.CombineWeaponHUD, ThreeStatusSwitch.Close)
+        SetDefaultUIStatus(player, DefaultUIType.PullThePin, ThreeStatusSwitch.Close)
+        LogInfo("Angkot combat and survival HUD hidden; movement and interaction controls remain enabled")
+    }
+}
