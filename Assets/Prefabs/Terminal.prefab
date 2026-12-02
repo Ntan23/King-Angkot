@@ -1,5 +1,5 @@
 {
-  "_entityName": "Prefab",
+  "_entityName": "Terminal",
   "_tag": {
     "type": "Prefab"
   },
@@ -111,7 +111,16 @@
             "FreezePosZ": false,
             "FreezeRotZ": false
           },
-          "ecaScripts": [],
+          "ecaScripts": [
+            {
+              "fileId": "210ak131yz6-mx5uykfc-f266wsbwz4",
+              "filePath": "Assets\\Scripts\\Server\\PassengerSystem_Server.fcg",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "ugcscript"
+            }
+          ],
           "ecaProps": {
             "CustomLevelObject": {},
             "LevelObject": {},
@@ -600,7 +609,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 3,
+          "tempIndex": 12,
           "itemID": 224,
           "seParent": null,
           "ecaScripts": [
@@ -793,7 +802,10 @@
     }
   ],
   "prefabVariant": null,
-  "activeValue": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
   "unlockedValue": null,
   "editorLockValue": false,
   "editorVisibleValue": true,
