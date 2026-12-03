@@ -54,7 +54,16 @@
   "editorVisibleValue": true,
   "ecaProps": {},
   "ecaScript": null,
-  "ecaScripts": [],
+  "ecaScripts": [
+    {
+      "fileId": "jrqqiglicoh-mx7afn7g-faxrlymqoo",
+      "filePath": "Assets\\Scripts\\Server\\PlayerVehicleBridge.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    }
+  ],
   "avatarInfo": null,
   "usePDV2": true,
   "sceneData": {
@@ -263,7 +272,8 @@
     "EnableCheckPlayerMatchState": false,
     "EnableDownloadOnDemand": false,
     "max_ugc_dash_speed_up_scale": 4.6,
-    "max_ugc_run_speed_up_scale": 4
+    "max_ugc_run_speed_up_scale": 4,
+    "receive_damage": 100
   },
   "physicsData": {
     "ECCTParam_Gravity": {
@@ -292,6 +302,7 @@
   "modOpen": true,
   "avatarType": 0,
   "genderType": 0,
-  "showSwitch": false
+  "showSwitch": false,
+  "genderText": ""
 }
 //"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

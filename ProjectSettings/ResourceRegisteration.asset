@@ -6,7 +6,57 @@
   "Resource": {
     "ui": {
       "id": "ui",
-      "children": []
+      "children": [
+        {
+          "refer": {
+            "fileId": "eo6qtgonq7a-mx72cya0-iwvk7b2tj9m",
+            "filePath": "Assets\\UI\\PassengerHUD.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "PassengerHUD",
+          "children": [
+            {
+              "id": "ZQ3GIr2h",
+              "scriptName": "PassengerAmountText"
+            },
+            {
+              "id": "oiU0IXSN",
+              "scriptName": "TerminalAWaitingAmount"
+            },
+            {
+              "id": "FaCMVR4y",
+              "scriptName": "TerminalADropAmount"
+            },
+            {
+              "id": "qog7pHY6",
+              "scriptName": "TerminalBWaitingAmount"
+            },
+            {
+              "id": "Y5LivzaB",
+              "scriptName": "TerminalBDropAmount"
+            },
+            {
+              "id": "Od1iMIfk",
+              "scriptName": "TerminalCWaitingAmount"
+            },
+            {
+              "id": "l1XH5aWb",
+              "scriptName": "TerminalCDropAmount"
+            },
+            {
+              "id": "vr4jn9Vx",
+              "scriptName": "TerminalDWaitingAmount"
+            },
+            {
+              "id": "z32t7dl4",
+              "scriptName": "TerminalDDropAmount"
+            }
+          ]
+        }
+      ]
     },
     "scene": {
       "id": "scene",

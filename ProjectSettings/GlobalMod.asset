@@ -58,7 +58,15 @@
   "globalGraphs": [
     {
       "fileId": "ck7mfgvl0nw-mx5uykcz-edd91u5u1z",
-      "filePath": "Assets\\Scripts\\Server\\HudVisibility_Server.fcg",
+      "filePath": "Assets\\Scripts\\HudVisibility.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    },
+    {
+      "fileId": "nkho30dbvb-mx77tntn-lk7isp5akr",
+      "filePath": "Assets\\Scripts\\Client\\PassengersHUD.fcg",
       "_tag": {
         "type": "GFileRefer"
       },

@@ -3,8 +3,117 @@
     "type": "ecaEventDesc"
   },
   "_entityId": "BmvZz8ma",
-  "customEventDefines": {},
-  "customName": {},
+  "customEventDefines": {
+    "signal_28417514": {
+      "name": "OnTerminalUpdated",
+      "enitityType": "Component",
+      "typeID": 100005,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "terminalId",
+          "value": "Int",
+          "key": 0
+        },
+        {
+          "name": "waitingCount",
+          "value": "Int",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "both",
+      "key": "signal_28417514",
+      "eventType": 0
+    },
+    "signal_77808853": {
+      "name": "OnVehiclePassengerUpdated",
+      "enitityType": "Component",
+      "typeID": 100006,
+      "propCount": 7,
+      "props": [
+        {
+          "name": "targetPlayer",
+          "value": "Entity",
+          "key": 0
+        },
+        {
+          "name": "currentPassengers",
+          "value": "Int",
+          "key": 1
+        },
+        {
+          "name": "maxPassengers",
+          "value": "Int",
+          "key": 2
+        },
+        {
+          "name": "dropA",
+          "value": "Int",
+          "key": 3
+        },
+        {
+          "name": "dropB",
+          "value": "Int",
+          "key": 4
+        },
+        {
+          "name": "dropC",
+          "value": "Int",
+          "key": 5
+        },
+        {
+          "name": "dropD",
+          "value": "Int",
+          "key": 6
+        }
+      ],
+      "apiTargetV2": "both",
+      "key": "signal_77808853",
+      "eventType": 0
+    },
+    "signal_90986146": {
+      "name": "OnClientHUDReady",
+      "enitityType": "Component",
+      "typeID": 100007,
+      "propCount": 1,
+      "props": [
+        {
+          "name": "player",
+          "value": "Entity",
+          "key": 0
+        }
+      ],
+      "apiTargetV2": "both",
+      "key": "signal_90986146",
+      "eventType": 0
+    },
+    "signal_89836067": {
+      "name": "OnPassengerHUDVisibilityChanged",
+      "enitityType": "Component",
+      "typeID": 100008,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "targetPlayer",
+          "value": "Entity",
+          "key": 0
+        },
+        {
+          "name": "isVisible",
+          "value": "Bool",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "both",
+      "key": "signal_89836067"
+    }
+  },
+  "customName": {
+    "OnTerminalUpdated": "signal_28417514",
+    "OnClientHUDReady": "signal_90986146",
+    "OnPassengerHUDVisibilityChanged": "signal_89836067",
+    "OnVehiclePassengerUpdated": "signal_77808853"
+  },
   "children": []
 }
 //"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
