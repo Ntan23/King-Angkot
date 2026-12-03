@@ -7,6 +7,7 @@ import "List.fcc" as ListLib
 import "Math.fcc" as MathLib
 import "Convert.fcc" as ConvertLib
 import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/AngkotVehicleState.fcc" as AngkotVehicleStateLib
 
 [platform_server]
 graph PassengerSystem_Server {
@@ -26,6 +27,58 @@ graph PassengerSystem_Server {
     activeVehicleCount int = 0
     // Current passenger cap for this terminal, from zero to four
     maxWaitingPassengers int = 0
+    
+    func BroadcastTerminalUpdatedEvent() {
+        var params = List<object>{}
+        ListLib.Append(params, terminalId)
+        ListLib.Append(params, CountWaitingPassengers())
+        BroadcastCustomEvent(OnTerminalUpdated, PlatformType.Client, params)
+    }
+
+    func SendTerminalUpdatedEventToPlayerEvent(player entity<Entity>) {
+        if terminalId < 0 || player == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, terminalId)
+        ListLib.Append(params, CountWaitingPassengers())
+        BroadcastCustomEvent(OnTerminalUpdated, PlatformType.Client, params)
+    }
+
+    func SendVehiclePassengerUpdatedEvent(vehicle entity<Vehicle>, driver entity<Player>) {
+        if driver == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, driver)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers)
+        ListLib.Append(params, GetDestinationCount(vehicle, 0))
+        ListLib.Append(params, GetDestinationCount(vehicle, 1))
+        ListLib.Append(params, GetDestinationCount(vehicle, 2))
+        ListLib.Append(params, GetDestinationCount(vehicle, 3))
+        BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
+    }
+
+    func SendPassengerHUDVisibilityChangedEvent(driver entity<Player>, isVisible bool) {
+        if driver == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, driver)
+        ListLib.Append(params, isVisible)
+        BroadcastCustomEvent(OnPassengerHUDVisibilityChanged, PlatformType.Client, params)
+    }
+
+    async func SendInitialTerminalUpdateEvent() {
+        wait WaitForMillisecond(500)
+        BroadcastTerminalUpdatedEvent()
+    }
+
+    // Respond to the client's ready handshake with this terminal's current count.
+    event OnClientHUDReady(player entity<Entity>) {
+        SendTerminalUpdatedEventToPlayerEvent(player)
+    }
 
     func ResolveTerminalId() int {
         if thisEntity<Entity> == EResSceneOldBermuda.TerminalATrigger as entity<Entity> {
@@ -77,44 +130,46 @@ graph PassengerSystem_Server {
     }
 
     func InitializeVehicleState(vehicle entity<Vehicle>) {
-        if !HasComponent(vehicle, typeof(AngkotVehicleState)) {
-            AddComponent(vehicle, typeof(AngkotVehicleState), out var added)
+        if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            AddComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState), out var added)
             if added {
-                vehicle<AngkotVehicleState>.currentPassengers = 0
-                vehicle<AngkotVehicleState>.destA = 0
-                vehicle<AngkotVehicleState>.destB = 0
-                vehicle<AngkotVehicleState>.destC = 0
-                vehicle<AngkotVehicleState>.destD = 0
-                vehicle<AngkotVehicleState>.activeTerminalId = -1
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destA = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destB = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destC = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destD = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = -1
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
             }
+        }
+        if HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) && vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers <= 0 {
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
         }
     }
 
     func GetDestinationCount(vehicle entity<Vehicle>, destinationId int) int {
+        var count int = 0
         if destinationId == 0 {
-            return vehicle<AngkotVehicleState>.destA
+            count = vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destA
+        } else if destinationId == 1 {
+            count = vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destB
+        } else if destinationId == 2 {
+            count = vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destC
+        } else if destinationId == 3 {
+            count = vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destD
         }
-        if destinationId == 1 {
-            return vehicle<AngkotVehicleState>.destB
-        }
-        if destinationId == 2 {
-            return vehicle<AngkotVehicleState>.destC
-        }
-        if destinationId == 3 {
-            return vehicle<AngkotVehicleState>.destD
-        }
-        return 0
+        return count
     }
 
     func SetDestinationCount(vehicle entity<Vehicle>, destinationId int, passengerCount int) {
         if destinationId == 0 {
-            vehicle<AngkotVehicleState>.destA = passengerCount
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destA = passengerCount
         } else if destinationId == 1 {
-            vehicle<AngkotVehicleState>.destB = passengerCount
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destB = passengerCount
         } else if destinationId == 2 {
-            vehicle<AngkotVehicleState>.destC = passengerCount
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destC = passengerCount
         } else if destinationId == 3 {
-            vehicle<AngkotVehicleState>.destD = passengerCount
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destD = passengerCount
         }
     }
 
@@ -178,7 +233,7 @@ graph PassengerSystem_Server {
 
     // Verifies the vehicle is still parked in the same arrival session before processing the next step
     func IsCurrentArrival(vehicle entity<Vehicle>, currentTerminalId int, generation int) bool {
-        return vehicle<AngkotVehicleState>.activeTerminalId == currentTerminalId &&
+        return vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId &&
             MapLib.ContainKey(arrivalGeneration, vehicle) && arrivalGeneration[vehicle] == generation
     }
 
@@ -219,11 +274,13 @@ graph PassengerSystem_Server {
                 spawnedCount += 1
                 LogInfo("Angkot waiting passenger wave spawned at terminal " + ConvertLib.ToString(terminalId + 1))
             }
+            // Broadcast the terminal count after each new wave is placed.
+            BroadcastTerminalUpdatedEvent()
         }
     }
 
     // Phase 1: Unloads passengers destined for this terminal (0.5s each)
-    // Phase 2: Boards available waiting passengers up to 7/7 capacity (0.5s each)
+    // Phase 2: Boards waiting passengers up to this vehicle's configured capacity (0.5s each)
     async func ProcessVehicle(vehicle entity<Vehicle>, currentTerminalId int, generation int) {
         while IsCurrentArrival(vehicle, currentTerminalId, generation) && GetDestinationCount(vehicle, currentTerminalId) > 0 {
             wait WaitForMillisecond(500)
@@ -231,14 +288,16 @@ graph PassengerSystem_Server {
                 return
             }
             SetDestinationCount(vehicle, currentTerminalId, GetDestinationCount(vehicle, currentTerminalId) - 1)
-            vehicle<AngkotVehicleState>.currentPassengers -= 1
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers -= 1
+            // Send the updated vehicle counts to its driver after each drop-off.
+            SendVehiclePassengerUpdatedEvent(vehicle, vehicle<Vehicle>.Driver)
             var exitingPassenger = SpawnPassenger(GetDropOffPoint(currentTerminalId))
             LogInfo("Angkot passenger dropped off at terminal " + ConvertLib.ToString(currentTerminalId + 1))
             wait WaitForMillisecond(1000)
             Destroy(exitingPassenger)
         }
 
-        while IsCurrentArrival(vehicle, currentTerminalId, generation) && vehicle<AngkotVehicleState>.currentPassengers < 7 {
+        while IsCurrentArrival(vehicle, currentTerminalId, generation) && vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers < vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers {
             var slotIndex = FindWaitingSlot()
             if slotIndex < 0 {
                 return
@@ -256,14 +315,18 @@ graph PassengerSystem_Server {
             waitingPassengers[slotIndex] = nil
             Destroy(passenger)
             MapLib.Remove(passengerStates, passenger)
+            // Broadcast the terminal count immediately after boarding removes a waiter.
+            BroadcastTerminalUpdatedEvent()
 
             var destinationId = MathLib.RandomInt(0, 4)
             while destinationId == currentTerminalId {
                 destinationId = MathLib.RandomInt(0, 4)
             }
-            vehicle<AngkotVehicleState>.currentPassengers += 1
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers += 1
             SetDestinationCount(vehicle, destinationId, GetDestinationCount(vehicle, destinationId) + 1)
-            LogInfo("Angkot passenger boarded; capacity " + ConvertLib.ToString(vehicle<AngkotVehicleState>.currentPassengers) + "/7")
+            // Send the updated vehicle counts to its driver after each boarding.
+            SendVehiclePassengerUpdatedEvent(vehicle, vehicle<Vehicle>.Driver)
+            LogInfo("Angkot passenger boarded; capacity " + ConvertLib.ToString(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers) + "/" + ConvertLib.ToString(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers))
         }
     }
 
@@ -290,6 +353,8 @@ graph PassengerSystem_Server {
             spawnedCount += 1
             LogInfo("Angkot initial waiting passenger spawned at terminal " + ConvertLib.ToString(terminalId))
         }
+        // Delay the initial count broadcast so client HUD listeners can start.
+        start SendInitialTerminalUpdateEvent()
         start MaintainWaitingPassengers()
     }
 
@@ -304,10 +369,10 @@ graph PassengerSystem_Server {
             return
         }
         InitializeVehicleState(vehicle)
-        if vehicle<AngkotVehicleState>.activeTerminalId == currentTerminalId {
+        if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId {
             return
         }
-        vehicle<AngkotVehicleState>.activeTerminalId = currentTerminalId
+        vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = currentTerminalId
         activeVehicleCount += 1
         var generation = 1
         if MapLib.ContainKey(arrivalGeneration, vehicle) {
@@ -325,11 +390,11 @@ graph PassengerSystem_Server {
             return
         }
         var vehicle = target as entity<Vehicle>
-        if vehicle == nil || vehicle<Vehicle>.Driver == nil || !HasComponent(vehicle, typeof(AngkotVehicleState)) {
+        if vehicle == nil || vehicle<Vehicle>.Driver == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
-        if vehicle<AngkotVehicleState>.activeTerminalId == currentTerminalId {
-            vehicle<AngkotVehicleState>.activeTerminalId = -1
+        if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId {
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = -1
             activeVehicleCount -= 1
             if MapLib.ContainKey(arrivalGeneration, vehicle) {
                 arrivalGeneration[vehicle] += 1

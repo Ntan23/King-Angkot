@@ -1,0 +1,218 @@
+import "StdLibrary.fcc" as StdLib
+import "Hud.fcc" as HudLib
+import "Player.fcc" as PlayerLib
+import "Convert.fcc" as ConvertLib
+import "List.fcc" as ListLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+graph PassengersHUD {
+    localPlayer entity<Player> = nil
+    hudUI entity<CustomUI> = nil
+    isInitializingHUD bool = false
+    isHUDReady bool = false
+    pendingTerminalACount int = -1
+    pendingTerminalBCount int = -1
+    pendingTerminalCCount int = -1
+    pendingTerminalDCount int = -1
+    hasPendingVehicleUpdate bool = false
+    pendingCurrentPassengers int = 0
+    pendingMaxPassengers int = 7
+    pendingDropA int = 0
+    pendingDropB int = 0
+    pendingDropC int = 0
+    pendingDropD int = 0
+    passengerAmountText entity<UIWidgetLabel> = nil
+    terminalAWaitingText entity<UIWidgetLabel> = nil
+    terminalADropText entity<UIWidgetLabel> = nil
+    terminalBWaitingText entity<UIWidgetLabel> = nil
+    terminalBDropText entity<UIWidgetLabel> = nil
+    terminalCWaitingText entity<UIWidgetLabel> = nil
+    terminalCDropText entity<UIWidgetLabel> = nil
+    terminalDWaitingText entity<UIWidgetLabel> = nil
+    terminalDDropText entity<UIWidgetLabel> = nil
+
+    func SetLabel(label entity<UIWidgetLabel>, content string, color Color) {
+        if label == nil {
+            return
+        }
+        label<UIWidgetLabel>.Content = content
+        label<UIWidgetLabel>.Color = color
+    }
+
+    func SetCountLabel(label entity<UIWidgetLabel>, count int) {
+        SetLabel(label, ConvertLib.ToString(count), ColorGet(150, 150, 150))
+        if count > 0 {
+            SetLabel(label, ConvertLib.ToString(count), ColorGet(255, 255, 255))
+        }
+    }
+
+    func ApplyVehiclePassengerUpdate(currentPassengers int, maxPassengers int, dropA int, dropB int, dropC int, dropD int) {
+        var passengerColor = ColorGet(255, 255, 255)
+        if currentPassengers >= maxPassengers {
+            passengerColor = ColorGet(255, 0, 0)
+        }
+        SetLabel(passengerAmountText, ConvertLib.ToString(currentPassengers) + "/" + ConvertLib.ToString(maxPassengers), passengerColor)
+        SetCountLabel(terminalADropText, dropA)
+        SetCountLabel(terminalBDropText, dropB)
+        SetCountLabel(terminalCDropText, dropC)
+        SetCountLabel(terminalDDropText, dropD)
+    }
+
+    func SendHUDReady() {
+        if localPlayer == nil {
+            localPlayer = GetLocalPlayer()
+        }
+        if localPlayer == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, localPlayer)
+        // Refresh all terminal counts whenever the HUD becomes visible.
+        BroadcastCustomEvent(OnClientHUDReady, PlatformType.Server, params)
+    }
+
+    async func ApplyHUDVisibility(isVisible bool) {
+        if !isHUDReady {
+            start InitHUD()
+            while !isHUDReady {
+                wait WaitForMillisecond(100)
+            }
+        }
+        if hudUI == nil {
+            return
+        }
+        hudUI<CustomUI>.IsVisible = isVisible
+        if isVisible {
+            SendHUDReady()
+        }
+    }
+
+    async func InitHUD() {
+        if isInitializingHUD || isHUDReady {
+            return
+        }
+        isInitializingHUD = true
+        while localPlayer == nil {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+
+        while hudUI == nil {
+            CreateCustomUIClient(out var createdHUD, EResUI.PassengerHUD)
+            hudUI = createdHUD
+            if hudUI == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+        hudUI<CustomUI>.IsVisible = false
+
+        passengerAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.PassengerAmountText) as entity<UIWidgetLabel>
+        terminalAWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalAWaitingAmount) as entity<UIWidgetLabel>
+        terminalADropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalADropAmount) as entity<UIWidgetLabel>
+        terminalBWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBWaitingAmount) as entity<UIWidgetLabel>
+        terminalBDropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBDropAmount) as entity<UIWidgetLabel>
+        terminalCWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCWaitingAmount) as entity<UIWidgetLabel>
+        terminalCDropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCDropAmount) as entity<UIWidgetLabel>
+        terminalDWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDWaitingAmount) as entity<UIWidgetLabel>
+        terminalDDropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDDropAmount) as entity<UIWidgetLabel>
+
+        SetLabel(passengerAmountText, "0/7", ColorGet(255, 255, 255))
+        SetCountLabel(terminalAWaitingText, 0)
+        SetCountLabel(terminalADropText, 0)
+        SetCountLabel(terminalBWaitingText, 0)
+        SetCountLabel(terminalBDropText, 0)
+        SetCountLabel(terminalCWaitingText, 0)
+        SetCountLabel(terminalCDropText, 0)
+        SetCountLabel(terminalDWaitingText, 0)
+        SetCountLabel(terminalDDropText, 0)
+
+        isHUDReady = true
+        if pendingTerminalACount >= 0 {
+            SetCountLabel(terminalAWaitingText, pendingTerminalACount)
+            pendingTerminalACount = -1
+        }
+        if pendingTerminalBCount >= 0 {
+            SetCountLabel(terminalBWaitingText, pendingTerminalBCount)
+            pendingTerminalBCount = -1
+        }
+        if pendingTerminalCCount >= 0 {
+            SetCountLabel(terminalCWaitingText, pendingTerminalCCount)
+            pendingTerminalCCount = -1
+        }
+        if pendingTerminalDCount >= 0 {
+            SetCountLabel(terminalDWaitingText, pendingTerminalDCount)
+            pendingTerminalDCount = -1
+        }
+        if hasPendingVehicleUpdate {
+            ApplyVehiclePassengerUpdate(pendingCurrentPassengers, pendingMaxPassengers, pendingDropA, pendingDropB, pendingDropC, pendingDropD)
+            hasPendingVehicleUpdate = false
+        }
+
+        isInitializingHUD = false
+    }
+
+    event OnAwake() {
+        start InitHUD()
+    }
+
+    event OnGameStart() {
+        start InitHUD()
+    }
+
+    event OnTerminalUpdated(terminalId int, waitingCount int) {
+        if !isHUDReady {
+            if terminalId == 0 {
+                pendingTerminalACount = waitingCount
+            } else if terminalId == 1 {
+                pendingTerminalBCount = waitingCount
+            } else if terminalId == 2 {
+                pendingTerminalCCount = waitingCount
+            } else if terminalId == 3 {
+                pendingTerminalDCount = waitingCount
+            }
+            if !isInitializingHUD {
+                start InitHUD()
+            }
+            return
+        }
+        if terminalId == 0 {
+            SetCountLabel(terminalAWaitingText, waitingCount)
+        } else if terminalId == 1 {
+            SetCountLabel(terminalBWaitingText, waitingCount)
+        } else if terminalId == 2 {
+            SetCountLabel(terminalCWaitingText, waitingCount)
+        } else if terminalId == 3 {
+            SetCountLabel(terminalDWaitingText, waitingCount)
+        }
+    }
+
+    event OnVehiclePassengerUpdated(targetPlayer entity<Entity>, currentPassengers int, maxPassengers int, dropA int, dropB int, dropC int, dropD int) {
+        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+            return
+        }
+        if !isHUDReady {
+            pendingCurrentPassengers = currentPassengers
+            pendingMaxPassengers = maxPassengers
+            pendingDropA = dropA
+            pendingDropB = dropB
+            pendingDropC = dropC
+            pendingDropD = dropD
+            hasPendingVehicleUpdate = true
+            if !isInitializingHUD {
+                start InitHUD()
+            }
+            return
+        }
+        ApplyVehiclePassengerUpdate(currentPassengers, maxPassengers, dropA, dropB, dropC, dropD)
+    }
+
+    event OnPassengerHUDVisibilityChanged(targetPlayer entity<Entity>, isVisible bool) {
+        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+            return
+        }
+        start ApplyHUDVisibility(isVisible)
+    }
+}

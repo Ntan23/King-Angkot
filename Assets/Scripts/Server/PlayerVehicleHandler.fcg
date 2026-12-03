@@ -1,0 +1,98 @@
+import "StdLibrary.fcc" as StdLib
+import "LevelObject.fcc" as LevelObjectLib
+import "Player.fcc" as PlayerLib
+import "List.fcc" as ListLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/AngkotVehicleState.fcc" as AngkotVehicleStateLib
+
+[platform_server]
+graph PlayerVehicleHandler {
+    func InitializeVehicleState(vehicle entity<Vehicle>) {
+        if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            AddComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState), out var added)
+            if added {
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destA = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destB = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destC = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destD = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = -1
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
+            }
+        }
+        if HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) && vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers <= 0 {
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
+        }
+    }
+
+    func BroadcastVehiclePassengerState(player entity<Player>, vehicle entity<Vehicle>) {
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destA)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destB)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destC)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destD)
+        BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
+    }
+
+    func BroadcastPassengerHUDVisibility(player entity<Player>, isVisible bool) {
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, isVisible)
+        BroadcastCustomEvent(OnPassengerHUDVisibilityChanged, PlatformType.Client, params)
+    }
+
+    async func HandleVehicleEntered(vehicle entity<Vehicle>) {
+        wait WaitForMillisecond(100)
+        var player = thisEntity as entity<Player>
+        if vehicle == nil || player == nil || vehicle<Vehicle>.Driver != player {
+            return
+        }
+
+        InitializeVehicleState(vehicle)
+        if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return
+        }
+        BroadcastVehiclePassengerState(player, vehicle)
+        BroadcastPassengerHUDVisibility(player, true)
+    }
+
+    async func HandleVehicleLeft(vehicle entity<Vehicle>) {
+        wait WaitForMillisecond(100)
+        var player = thisEntity as entity<Player>
+        if player == nil {
+            return
+        }
+        if vehicle != nil && vehicle<Vehicle>.Driver == player {
+            return
+        }
+
+        var maxPassengers = 7
+        if vehicle != nil && HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            maxPassengers = vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers
+            if maxPassengers <= 0 {
+                maxPassengers = 7
+            }
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, 0)
+        ListLib.Append(params, maxPassengers)
+        ListLib.Append(params, 0)
+        ListLib.Append(params, 0)
+        ListLib.Append(params, 0)
+        ListLib.Append(params, 0)
+        BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
+        BroadcastPassengerHUDVisibility(player, false)
+    }
+
+    event OnEnterVehicle(vehicle entity<Vehicle>) {
+        start HandleVehicleEntered(vehicle)
+    }
+
+    event OnLeaveVehicle(vehicle entity<Vehicle>) {
+        start HandleVehicleLeft(vehicle)
+    }
+}
