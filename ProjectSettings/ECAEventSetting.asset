@@ -106,13 +106,88 @@
       ],
       "apiTargetV2": "both",
       "key": "signal_89836067"
+    },
+    "signal_50978370": {
+      "name": "OnTerminalStopProcessed",
+      "enitityType": "Component",
+      "typeID": 100004,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "driverPlayer",
+          "value": "Entity",
+          "key": 0
+        },
+        {
+          "name": "terminalIndex",
+          "value": "Int",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_50978370"
+    },
+    "signal_50620582": {
+      "name": "OnMoneyBalanceUpdated",
+      "enitityType": "Component",
+      "typeID": 100009,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "TargetPlayer",
+          "value": "Entity",
+          "key": 0
+        },
+        {
+          "name": "Balance",
+          "value": "Float",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "both",
+      "key": "signal_50620582"
+    },
+    "signal_17163285": {
+      "name": "OnMoneyHUDReady",
+      "enitityType": "Component",
+      "typeID": 100011,
+      "propCount": 1,
+      "props": [
+        {
+          "name": "TargetPlayer",
+          "value": "Entity",
+          "key": 0
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_17163285",
+      "eventType": 0
+    },
+    "signal_37215924": {
+      "name": "OnPassengerDroppedOff",
+      "enitityType": "Component",
+      "typeID": 100012,
+      "propCount": 1,
+      "props": [
+        {
+          "name": "driverPlayer",
+          "value": "Entity",
+          "key": 0
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_37215924"
     }
   },
   "customName": {
     "OnTerminalUpdated": "signal_28417514",
+    "OnVehiclePassengerUpdated": "signal_77808853",
     "OnClientHUDReady": "signal_90986146",
     "OnPassengerHUDVisibilityChanged": "signal_89836067",
-    "OnVehiclePassengerUpdated": "signal_77808853"
+    "OnMoneyBalanceUpdated": "signal_50620582",
+    "OnMoneyHUDReady": "signal_17163285",
+    "OnPassengerDroppedOff": "signal_37215924",
+    "OnTerminalStopProcessed": "signal_50978370"
   },
   "children": []
 }

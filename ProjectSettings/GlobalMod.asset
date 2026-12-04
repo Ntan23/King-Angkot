@@ -71,6 +71,14 @@
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
+    },
+    {
+      "fileId": "omxvwd1vvbe-mx8ou8vb-yo4ob4pcoaa",
+      "filePath": "Assets\\Scripts\\Client\\MoneyHUD.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
     }
   ],
   "_entityName": "Global模组",

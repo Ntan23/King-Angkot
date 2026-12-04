@@ -55,6 +55,23 @@
               "scriptName": "TerminalDDropAmount"
             }
           ]
+        },
+        {
+          "refer": {
+            "fileId": "viar7c940qb-mx8nka33-2527whyjq3q",
+            "filePath": "Assets\\UI\\MoneyHUD.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "MoneyHUD",
+          "children": [
+            {
+              "id": "k810s9wL",
+              "scriptName": "MoneyAmountText"
+            }
+          ]
         }
       ]
     },

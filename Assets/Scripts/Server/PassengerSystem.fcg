@@ -279,28 +279,52 @@ graph PassengerSystem_Server {
         }
     }
 
-    // Phase 1: Unloads passengers destined for this terminal (0.5s each)
-    // Phase 2: Boards waiting passengers up to this vehicle's configured capacity (0.5s each)
+    // Phase 1: Check route progression.
+    // Phase 2: Unloads passengers destined for this terminal (0.5s each)
+    // Phase 3: Boards waiting passengers up to this vehicle's configured capacity (0.5s each)
     async func ProcessVehicle(vehicle entity<Vehicle>, currentTerminalId int, generation int) {
+        if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
+            return
+        }
+
+        var driver = vehicle<Vehicle>.Driver
+        if driver != nil {
+            var stopParams = List<object>{}
+            ListLib.Append(stopParams, driver)
+            ListLib.Append(stopParams, currentTerminalId)
+            // RouteSystem owns route progression and route completion rewards.
+            BroadcastCustomEvent(OnTerminalStopProcessed, PlatformType.Server, stopParams)
+        }
+
         while IsCurrentArrival(vehicle, currentTerminalId, generation) && GetDestinationCount(vehicle, currentTerminalId) > 0 {
             wait WaitForMillisecond(500)
             if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
-                return
+                break
             }
             SetDestinationCount(vehicle, currentTerminalId, GetDestinationCount(vehicle, currentTerminalId) - 1)
             vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers -= 1
+            var dropDriver = vehicle<Vehicle>.Driver
             // Send the updated vehicle counts to its driver after each drop-off.
             SendVehiclePassengerUpdatedEvent(vehicle, vehicle<Vehicle>.Driver)
             var exitingPassenger = SpawnPassenger(GetDropOffPoint(currentTerminalId))
             LogInfo("Angkot passenger dropped off at terminal " + ConvertLib.ToString(currentTerminalId + 1))
+            if dropDriver != nil {
+                var dropParams = List<object>{}
+                ListLib.Append(dropParams, dropDriver)
+                BroadcastCustomEvent(OnPassengerDroppedOff, PlatformType.Server, dropParams)
+            }
             wait WaitForMillisecond(1000)
             Destroy(exitingPassenger)
+        }
+
+        if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
+            return
         }
 
         while IsCurrentArrival(vehicle, currentTerminalId, generation) && vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers < vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers {
             var slotIndex = FindWaitingSlot()
             if slotIndex < 0 {
-                return
+                break
             }
             var passenger = waitingPassengers[slotIndex]
             passengerStates[passenger] = 1

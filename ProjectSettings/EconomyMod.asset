@@ -6,13 +6,34 @@
   "_entityId": "rD8By9pH",
   "children": [],
   "prefabVariant": null,
-  "activeValue": null,
-  "unlockedValue": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "modId": 25,
   "modOpen": true,
-  "customEconomyTypes": [],
-  "customEconomyShops": []
+  "customEconomyTypes": [
+    {
+      "id": "moneyType94069606",
+      "name": "Money",
+      "icon": {
+        "fileId": "753af8a45252b092c5ca58dd39b2d3ad",
+        "filePath": "lib://fftextures/WorkshopIconLibrary/HuntingGround_Icon_Coin.png",
+        "_tag": {
+          "type": "GFileRefer"
+        },
+        "fileType": "texture"
+      },
+      "color": "#F2AC0A"
+    }
+  ],
+  "customEconomyShops": [],
+  "showSwitch": true
 }
 //"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

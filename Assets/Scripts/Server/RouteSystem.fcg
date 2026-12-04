@@ -1,0 +1,127 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "Economy.fcc" as EconomyLib
+import "List.fcc" as ListLib
+import "Convert.fcc" as ConvertLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
+
+[platform_server]
+graph RouteSystem {
+    func InitializePlayerRoute(player entity<Player>) {
+        if player == nil {
+            return
+        }
+        if !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            AddComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress), out var added)
+            if !added {
+                return
+            }
+            player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = EResSceneOldBermuda.RouteA
+            player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
+        }
+    }
+
+    func GetOrCreatePlayerWallet(player entity<Player>) entity<Wallet> {
+        EconomyLib.GetWallet(player as entity, out var walletExists, out var wallet)
+        if !walletExists || wallet == nil {
+            EconomyLib.CreateWallet(player, player as entity<Entity>, out var createdWallet)
+            wallet = createdWallet
+        }
+        return wallet
+    }
+
+    func BroadcastMoneyBalance(player entity<Player>, wallet entity<Wallet>) {
+        if player == nil || wallet == nil {
+            return
+        }
+        var balance = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, balance)
+        BroadcastCustomEvent(OnMoneyBalanceUpdated, PlatformType.Client, params)
+    }
+
+    event OnGameStart() {
+        var player = thisEntity as entity<Player>
+        if player == nil {
+            return
+        }
+        InitializePlayerRoute(player)
+        var wallet = GetOrCreatePlayerWallet(player)
+        if wallet != nil {
+            BroadcastMoneyBalance(player, wallet)
+        }
+    }
+
+    event OnMoneyHUDReady(targetPlayer entity<Entity>) {
+        var player = thisEntity as entity<Player>
+        if player == nil || targetPlayer != (player as entity<Entity>) {
+            return
+        }
+        InitializePlayerRoute(player)
+        var wallet = GetOrCreatePlayerWallet(player)
+        BroadcastMoneyBalance(player, wallet)
+    }
+
+    event OnPassengerDroppedOff(driverPlayer entity<Entity>) {
+        var player = thisEntity as entity<Player>
+        if player == nil || driverPlayer != (player as entity<Entity>) {
+            return
+        }
+        InitializePlayerRoute(player)
+        var route = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as entity
+        if route == nil || !HasComponent(route, typeof(RouteConfigLib.RouteConfig)) {
+            return
+        }
+
+        var wallet = GetOrCreatePlayerWallet(player)
+        if wallet == nil {
+            return
+        }
+
+        var passengerReward = route<RouteConfigLib.RouteConfig>.CoinPerPassenger
+        if passengerReward > 0 {
+            EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, passengerReward)
+            LogInfo("King Angkot passenger reward: " + ConvertLib.ToString(passengerReward) + " Money")
+        }
+        BroadcastMoneyBalance(player, wallet)
+    }
+
+    event OnTerminalStopProcessed(driverPlayer entity<Entity>, terminalIndex int) {
+        var player = thisEntity as entity<Player>
+        if player == nil || driverPlayer != (player as entity<Entity>) || terminalIndex < 0 || terminalIndex > 3 {
+            return
+        }
+        InitializePlayerRoute(player)
+        var route = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as entity
+        if route == nil || !HasComponent(route, typeof(RouteConfigLib.RouteConfig)) {
+            return
+        }
+
+        var routeStep = player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep
+        if routeStep < 4 && terminalIndex == 0 {
+            routeStep = 1
+        } else if routeStep == 1 && terminalIndex == 1 {
+            routeStep = 2
+        } else if routeStep == 2 && terminalIndex == 2 {
+            routeStep = 3
+        } else if routeStep == 3 && terminalIndex == 3 {
+            routeStep = 4
+        } else if routeStep == 4 && terminalIndex == 0 {
+            var routeBonus = route<RouteConfigLib.RouteConfig>.RouteBonusCoins
+            if routeBonus > 0 {
+                var wallet = GetOrCreatePlayerWallet(player)
+                if wallet == nil {
+                    return
+                }
+                EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, routeBonus)
+                BroadcastMoneyBalance(player, wallet)
+            }
+            LogInfo("King Angkot full route completed; bonus " + ConvertLib.ToString(routeBonus))
+            routeStep = 1
+        }
+        player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = routeStep
+    }
+}

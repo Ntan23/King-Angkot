@@ -370,7 +370,9 @@
       "physicalLayer": 0,
       "aoiSetting": 0,
       "initialTypes": {},
-      "componentList": [],
+      "componentList": [
+        "4n7b3q2d7n2-mx7gcg11-bpy9npvnyij~AngkotVehicleState"
+      ],
       "entityTagData": {
         "tagPointers": []
       },
@@ -400,6 +402,15 @@
           "destD": 0,
           "activeTerminalId": -1,
           "maxPassengers": 7
+        },
+        "4n7b3q2d7n2-mx7gcg11-bpy9npvnyij~AngkotVehicleState": {
+          "maxPassengers": 7,
+          "currentPassengers": 0,
+          "destA": 0,
+          "destB": 0,
+          "destC": 0,
+          "destD": 0,
+          "activeTerminalId": -1
         }
       },
       "propsData": {
@@ -4037,7 +4048,10 @@
       "physicalLayer": 0,
       "aoiSetting": 0,
       "initialTypes": {},
-      "componentList": [],
+      "componentList": [
+        "MeshRender",
+        "v30vzq40mzf-mx8ollo2-kb9vziqobxh~RouteConfig"
+      ],
       "entityTagData": {
         "tagPointers": []
       },
@@ -4064,23 +4078,19 @@
         "FreezePosZ": false,
         "FreezeRotZ": false
       },
-      "ecaScripts": [
-        {
-          "fileId": "210ak131yz6-mx5uykfc-f266wsbwz4",
-          "filePath": "Assets\\Scripts\\Server\\PassengerSystem.fcg",
-          "_tag": {
-            "type": "GFileRefer"
-          },
-          "fileType": "ugcscript"
-        }
-      ],
+      "ecaScripts": [],
       "ecaProps": {
         "CustomLevelObject": {},
         "LevelObject": {},
         "Transform": {},
         "Entity": {},
         "Visibility": {},
-        "MeshRender": {}
+        "MeshRender": {},
+        "v30vzq40mzf-mx8ollo2-kb9vziqobxh~RouteConfig": {
+          "RouteId": 0,
+          "CoinPerPassenger": 10,
+          "RouteBonusCoins": 30
+        }
       },
       "propsData": {},
       "entityVersion": 3

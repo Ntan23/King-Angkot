@@ -1,0 +1,129 @@
+import "StdLibrary.fcc" as StdLib
+import "Hud.fcc" as HudLib
+import "Player.fcc" as PlayerLib
+import "Convert.fcc" as ConvertLib
+import "Math.fcc" as MathLib
+import "List.fcc" as ListLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+graph MoneyHUD {
+    localPlayer entity<Player> = nil
+    hudUI entity<CustomUI> = nil
+    moneyAmountText entity<UIWidgetLabel> = nil
+    isInitializingHUD bool = false
+    isHUDReady bool = false
+    pendingBalance float = 0
+
+    func FormatScaledBalance(scaledBalance int) string {
+        var formatted = ConvertLib.ToString(scaledBalance / 100)
+        var fraction = scaledBalance % 100
+        if fraction > 0 {
+            formatted = formatted + "."
+            if fraction < 10 {
+                formatted = formatted + "0"
+            }
+            if fraction % 10 == 0 {
+                formatted = formatted + ConvertLib.ToString(fraction / 10)
+            } else {
+                formatted = formatted + ConvertLib.ToString(fraction)
+            }
+        }
+        return formatted
+    }
+
+    func SetBalance(balance float) {
+        if moneyAmountText == nil {
+            return
+        }
+
+        var isNegative = balance < 0
+        var absoluteBalance = balance
+        if isNegative {
+            absoluteBalance = 0 - balance
+        }
+
+        var divisor float = 1
+        var suffix = ""
+        if absoluteBalance >= 1000000000 {
+            divisor = 1000000000
+            suffix = "B"
+        } else if absoluteBalance >= 1000000 {
+            divisor = 1000000
+            suffix = "M"
+        } else if absoluteBalance >= 1000 {
+            divisor = 1000
+            suffix = "K"
+        }
+
+        var scaledBalance = MathLib.Round((absoluteBalance / divisor) * 100)
+        var formatted = FormatScaledBalance(scaledBalance)
+        if isNegative && scaledBalance > 0 {
+            formatted = "-" + formatted
+        }
+        moneyAmountText<UIWidgetLabel>.Content = formatted + suffix
+    }
+
+    func SendMoneyHUDReady() {
+        if localPlayer == nil {
+            localPlayer = GetLocalPlayer()
+        }
+        if localPlayer == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, localPlayer)
+        BroadcastCustomEvent(OnMoneyHUDReady, PlatformType.Server, params)
+    }
+
+    async func InitHUD() {
+        if isInitializingHUD || isHUDReady {
+            return
+        }
+        isInitializingHUD = true
+        while localPlayer == nil {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+
+        while hudUI == nil {
+            CreateCustomUIClient(out var createdHUD, EResUI.MoneyHUD)
+            hudUI = createdHUD
+            if hudUI == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+
+        moneyAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIMoneyHUD.MoneyAmountText) as entity<UIWidgetLabel>
+        SetBalance(0)
+        hudUI<CustomUI>.IsVisible = true
+        isHUDReady = true
+        SetBalance(pendingBalance)
+        isInitializingHUD = false
+        SendMoneyHUDReady()
+    }
+
+    event OnAwake() {
+        start InitHUD()
+    }
+
+    event OnGameStart() {
+        start InitHUD()
+    }
+
+    event OnMoneyBalanceUpdated(targetPlayer entity<Entity>, balance float) {
+        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+            return
+        }
+        pendingBalance = balance
+        if !isHUDReady {
+            if !isInitializingHUD {
+                start InitHUD()
+            }
+            return
+        }
+        SetBalance(balance)
+    }
+}

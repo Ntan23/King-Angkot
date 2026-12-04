@@ -57,7 +57,15 @@
   "ecaScripts": [
     {
       "fileId": "jrqqiglicoh-mx7afn7g-faxrlymqoo",
-      "filePath": "Assets\\Scripts\\Server\\PlayerVehicleBridge.fcg",
+      "filePath": "Assets\\Scripts\\Server\\PlayerVehicleHandler.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    },
+    {
+      "fileId": "vzwmx4bykj-mx8ou91e-cuq0mwhbxv9",
+      "filePath": "Assets\\Scripts\\Server\\RouteSystem.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
