@@ -1,3 +1,6 @@
 Key,English,Traditional Chinese,Thai,Vietnamese,Indonesia,Brazilian Portuguese,Spanish,Russian,French,Turkish,Hindi,Arabic,Bengali,Malay
 GAME_NAME,,,,,,,,,,,,,,
 GAME_DESCRIPTION,,,,,,,,,,,,,,
+PassengerHUD_PassengersText,Passengers :,,,,Penumpang :,,,,,,,,,
+PassengersHUD_Waiting,Waiting,,,,Antri,,,,,,,,,
+PassengersHUD_Drop,Drop,,,,Turun,,,,,,,,,
