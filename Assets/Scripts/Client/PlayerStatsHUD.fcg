@@ -7,17 +7,19 @@ import "List.fcc" as ListLib
 import "EditorGenLib.fcc" as EditorLib
 
 [platform_client]
-graph MoneyHUD {
+graph PlayerStatsHUD {
     localPlayer entity<Player> = nil
     hudUI entity<CustomUI> = nil
     moneyAmountText entity<UIWidgetLabel> = nil
+    fameAmountText entity<UIWidgetLabel> = nil
     isInitializingHUD bool = false
     isHUDReady bool = false
     pendingBalance float = 0
+    pendingFame int = 0
 
-    func FormatScaledBalance(scaledBalance int) string {
-        var formatted = ConvertLib.ToString(scaledBalance / 100)
-        var fraction = scaledBalance % 100
+    func FormatScaledNumber(scaledValue int) string {
+        var formatted = ConvertLib.ToString(scaledValue / 100)
+        var fraction = scaledValue % 100
         if fraction > 0 {
             formatted = formatted + "."
             if fraction < 10 {
@@ -32,39 +34,49 @@ graph MoneyHUD {
         return formatted
     }
 
-    func SetBalance(balance float) {
-        if moneyAmountText == nil {
-            return
-        }
-
-        var isNegative = balance < 0
-        var absoluteBalance = balance
+    func FormatNumber(value float) string {
+        var isNegative = value < 0
+        var absoluteValue = value
         if isNegative {
-            absoluteBalance = 0 - balance
+            absoluteValue = 0 - value
         }
 
         var divisor float = 1
         var suffix = ""
-        if absoluteBalance >= 1000000000 {
+        if absoluteValue >= 1000000000 {
             divisor = 1000000000
             suffix = "B"
-        } else if absoluteBalance >= 1000000 {
+        } else if absoluteValue >= 1000000 {
             divisor = 1000000
             suffix = "M"
-        } else if absoluteBalance >= 1000 {
+        } else if absoluteValue >= 1000 {
             divisor = 1000
             suffix = "K"
         }
 
-        var scaledBalance = MathLib.Round((absoluteBalance / divisor) * 100)
-        var formatted = FormatScaledBalance(scaledBalance)
-        if isNegative && scaledBalance > 0 {
+        var scaledValue = MathLib.Round((absoluteValue / divisor) * 100)
+        var formatted = FormatScaledNumber(scaledValue)
+        if isNegative && scaledValue > 0 {
             formatted = "-" + formatted
         }
-        moneyAmountText<UIWidgetLabel>.Content = formatted + suffix
+        return formatted + suffix
     }
 
-    func SendMoneyHUDReady() {
+    func SetBalance(balance float) {
+        if moneyAmountText == nil {
+            return
+        }
+        moneyAmountText<UIWidgetLabel>.Content = FormatNumber(balance)
+    }
+
+    func SetFame(fame int) {
+        if fameAmountText == nil {
+            return
+        }
+        fameAmountText<UIWidgetLabel>.Content = FormatNumber(fame as float)
+    }
+
+    func SendPlayerStatsHUDReady() {
         if localPlayer == nil {
             localPlayer = GetLocalPlayer()
         }
@@ -73,7 +85,7 @@ graph MoneyHUD {
         }
         var params = List<object>{}
         ListLib.Append(params, localPlayer)
-        BroadcastCustomEvent(OnMoneyHUDReady, PlatformType.Server, params)
+        BroadcastCustomEvent(OnPlayerStatsHUDReady, PlatformType.Server, params)
     }
 
     async func InitHUD() {
@@ -89,20 +101,23 @@ graph MoneyHUD {
         }
 
         while hudUI == nil {
-            CreateCustomUIClient(out var createdHUD, EResUI.MoneyHUD)
+            CreateCustomUIClient(out var createdHUD, EResUI.PlayerStatsHUD)
             hudUI = createdHUD
             if hudUI == nil {
                 wait WaitForMillisecond(100)
             }
         }
 
-        moneyAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIMoneyHUD.MoneyAmountText) as entity<UIWidgetLabel>
+        moneyAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPlayerStatsHUD.MoneyAmount) as entity<UIWidgetLabel>
+        fameAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPlayerStatsHUD.FameAmount) as entity<UIWidgetLabel>
         SetBalance(0)
+        SetFame(0)
         hudUI<CustomUI>.IsVisible = true
         isHUDReady = true
         SetBalance(pendingBalance)
+        SetFame(pendingFame)
         isInitializingHUD = false
-        SendMoneyHUDReady()
+        SendPlayerStatsHUDReady()
     }
 
     event OnAwake() {
@@ -125,5 +140,19 @@ graph MoneyHUD {
             return
         }
         SetBalance(balance)
+    }
+
+    event OnFameUpdated(targetPlayer entity<Entity>, fame int) {
+        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+            return
+        }
+        pendingFame = fame
+        if !isHUDReady {
+            if !isInitializingHUD {
+                start InitHUD()
+            }
+            return
+        }
+        SetFame(fame)
     }
 }

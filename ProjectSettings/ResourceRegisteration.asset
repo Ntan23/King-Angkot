@@ -72,6 +72,27 @@
               "scriptName": "MoneyAmountText"
             }
           ]
+        },
+        {
+          "refer": {
+            "fileId": "wp0o86a0oy-mxcnj4h4-dt76y9j8vye",
+            "filePath": "Assets\\UI\\PlayerStatsHUD.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "PlayerStatsHUD",
+          "children": [
+            {
+              "id": "grzs9v2g",
+              "scriptName": "MoneyAmount"
+            },
+            {
+              "id": "Vm2biuja",
+              "scriptName": "FameAmount"
+            }
+          ]
         }
       ]
     },

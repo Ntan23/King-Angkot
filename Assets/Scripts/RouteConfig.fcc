@@ -2,4 +2,6 @@ component RouteConfig {
     RouteId int = 0
     CoinPerPassenger int = 10
     RouteBonusCoins int = 30
+    FamePerRoute int = 100
+    UnlockFame int = 0
 }

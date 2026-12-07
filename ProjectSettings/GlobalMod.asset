@@ -73,8 +73,8 @@
       "fileType": "ugcscript"
     },
     {
-      "fileId": "omxvwd1vvbe-mx8ou8vb-yo4ob4pcoaa",
-      "filePath": "Assets\\Scripts\\Client\\MoneyHUD.fcg",
+      "fileId": "vxd5yw1qhnb-mxcogrti-yf8myfrq0ho",
+      "filePath": "Assets\\Scripts\\PlayerStatsHUD.fcg",
       "_tag": {
         "type": "GFileRefer"
       },

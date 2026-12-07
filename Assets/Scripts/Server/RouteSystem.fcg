@@ -6,6 +6,7 @@ import "Convert.fcc" as ConvertLib
 import "EditorGenLib.fcc" as EditorLib
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
 import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
+import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
 
 [platform_server]
 graph RouteSystem {
@@ -20,6 +21,13 @@ graph RouteSystem {
             }
             player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = EResSceneOldBermuda.RouteA
             player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
+        }
+        if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+            AddComponent(player, typeof(PlayerFameLib.PlayerFame), out var fameAdded)
+            if !fameAdded {
+                return
+            }
+            player<PlayerFameLib.PlayerFame>.Fame = 0
         }
     }
 
@@ -43,6 +51,16 @@ graph RouteSystem {
         BroadcastCustomEvent(OnMoneyBalanceUpdated, PlatformType.Client, params)
     }
 
+    func BroadcastPlayerFame(player entity<Player>) {
+        if player == nil || !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, player<PlayerFameLib.PlayerFame>.Fame)
+        BroadcastCustomEvent(OnFameUpdated, PlatformType.Client, params)
+    }
+
     event OnGameStart() {
         var player = thisEntity as entity<Player>
         if player == nil {
@@ -55,7 +73,7 @@ graph RouteSystem {
         }
     }
 
-    event OnMoneyHUDReady(targetPlayer entity<Entity>) {
+    event OnPlayerStatsHUDReady(targetPlayer entity<Entity>) {
         var player = thisEntity as entity<Player>
         if player == nil || targetPlayer != (player as entity<Entity>) {
             return
@@ -63,6 +81,7 @@ graph RouteSystem {
         InitializePlayerRoute(player)
         var wallet = GetOrCreatePlayerWallet(player)
         BroadcastMoneyBalance(player, wallet)
+        BroadcastPlayerFame(player)
     }
 
     event OnPassengerDroppedOff(driverPlayer entity<Entity>) {
@@ -113,11 +132,16 @@ graph RouteSystem {
             var routeBonus = route<RouteConfigLib.RouteConfig>.RouteBonusCoins
             if routeBonus > 0 {
                 var wallet = GetOrCreatePlayerWallet(player)
-                if wallet == nil {
-                    return
+                if wallet != nil {
+                    EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, routeBonus)
+                    BroadcastMoneyBalance(player, wallet)
                 }
-                EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, routeBonus)
-                BroadcastMoneyBalance(player, wallet)
+            }
+            var fameReward = route<RouteConfigLib.RouteConfig>.FamePerRoute
+            if fameReward > 0 {
+                player<PlayerFameLib.PlayerFame>.Fame = player<PlayerFameLib.PlayerFame>.Fame + fameReward
+                BroadcastPlayerFame(player)
+                LogInfo("King Angkot full route completed; fame " + ConvertLib.ToString(fameReward))
             }
             LogInfo("King Angkot full route completed; bonus " + ConvertLib.ToString(routeBonus))
             routeStep = 1

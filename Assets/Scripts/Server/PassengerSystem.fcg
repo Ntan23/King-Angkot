@@ -273,6 +273,7 @@ graph PassengerSystem_Server {
                 passengerStates[passenger] = 0
                 spawnedCount += 1
                 LogInfo("Angkot waiting passenger wave spawned at terminal " + ConvertLib.ToString(terminalId + 1))
+                wait WaitForMillisecond(500)
             }
             // Broadcast the terminal count after each new wave is placed.
             BroadcastTerminalUpdatedEvent()
@@ -280,8 +281,8 @@ graph PassengerSystem_Server {
     }
 
     // Phase 1: Check route progression.
-    // Phase 2: Unloads passengers destined for this terminal (0.5s each)
-    // Phase 3: Boards waiting passengers up to this vehicle's configured capacity (0.5s each)
+    // Phase 2: Unloads passengers destined for this terminal
+    // Phase 3: Boards waiting passengers up to this vehicle's configured capacity
     async func ProcessVehicle(vehicle entity<Vehicle>, currentTerminalId int, generation int) {
         if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
             return
@@ -343,8 +344,8 @@ graph PassengerSystem_Server {
             BroadcastTerminalUpdatedEvent()
 
             var destinationId = MathLib.RandomInt(0, 4)
-            while destinationId == currentTerminalId {
-                destinationId = MathLib.RandomInt(0, 4)
+            if destinationId == currentTerminalId {
+                destinationId = (destinationId + 1) % 4
             }
             vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers += 1
             SetDestinationCount(vehicle, destinationId, GetDestinationCount(vehicle, destinationId) + 1)

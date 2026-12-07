@@ -148,13 +148,13 @@
       "key": "signal_50620582"
     },
     "signal_17163285": {
-      "name": "OnMoneyHUDReady",
+      "name": "OnPlayerStatsHUDReady",
       "enitityType": "Component",
       "typeID": 100011,
       "propCount": 1,
       "props": [
         {
-          "name": "TargetPlayer",
+          "name": "targetPlayer",
           "value": "Entity",
           "key": 0
         }
@@ -177,6 +177,26 @@
       ],
       "apiTargetV2": "server",
       "key": "signal_37215924"
+    },
+    "signal_12485521": {
+      "name": "OnFameUpdated",
+      "enitityType": "Component",
+      "typeID": 100010,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "targetPlayer",
+          "value": "Entity",
+          "key": 0
+        },
+        {
+          "name": "fame",
+          "value": "Int",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "both",
+      "key": "signal_12485521"
     }
   },
   "customName": {
@@ -184,10 +204,11 @@
     "OnVehiclePassengerUpdated": "signal_77808853",
     "OnClientHUDReady": "signal_90986146",
     "OnPassengerHUDVisibilityChanged": "signal_89836067",
+    "OnTerminalStopProcessed": "signal_50978370",
     "OnMoneyBalanceUpdated": "signal_50620582",
-    "OnMoneyHUDReady": "signal_17163285",
     "OnPassengerDroppedOff": "signal_37215924",
-    "OnTerminalStopProcessed": "signal_50978370"
+    "OnFameUpdated": "signal_12485521",
+    "OnPlayerStatsHUDReady": "signal_17163285"
   },
   "children": []
 }
