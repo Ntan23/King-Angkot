@@ -1,0 +1,10 @@
+import "StdLibrary.fcc" as StdLib
+
+[platform_server]
+graph VehicleManager_Server{
+    
+    
+    func damage() {
+
+    }
+}

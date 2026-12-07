@@ -1,0 +1,38 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "List.fcc" as ListLib
+
+graph VehicleSpawnServer {
+    
+    playerSpawners List<entity> = List<entity>{}
+    vehicleSpawners List<entity> = List<entity>{}
+
+    func SetupPlayerSpawners() {
+        ListLib.Clear(playerSpawners)
+        ListLib.Append(playerSpawners, EResKeyPlayerSpawnPoint.PlayerSpawnPointA as entity)
+        ListLib.Append(playerSpawners, EResKeyPlayerSpawnPoint.PlayerSpawnPointB as entity)
+        ListLib.Append(playerSpawners, EResKeyPlayerSpawnPoint.PlayerSpawnPointC as entity)
+        ListLib.Append(playerSpawners, EResKeyPlayerSpawnPoint.PlayerSpawnPointD as entity)
+    }
+    
+    func SetupVehicleSpawners() {
+        ListLib.Clear(vehicleSpawners)
+        ListLib.Append(vehicleSpawners, EResKeyVehicleSpawnPoint.VehicleSpawnPointA as entity)
+        ListLib.Append(vehicleSpawners, EResKeyVehicleSpawnPoint.VehicleSpawnPointB as entity)
+        ListLib.Append(vehicleSpawners, EResKeyVehicleSpawnPoint.VehicleSpawnPointC as entity)
+        ListLib.Append(vehicleSpawners, EResKeyVehicleSpawnPoint.VehicleSpawnPointD as entity)
+    }
+
+    func SetupWaitingPoints() {
+
+    }
+    func GetEmptySlot(){
+
+    }
+
+    
+    //Executed when entity is created
+    event OnAwake() {
+
+    }
+}
