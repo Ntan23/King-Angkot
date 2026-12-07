@@ -278,7 +278,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 1,
+      "tempIndex": 41,
       "itemID": 143,
       "seParent": null,
       "ecaScripts": [
@@ -376,7 +376,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 2,
+      "tempIndex": 42,
       "itemID": 129,
       "seParent": null,
       "ecaScripts": [
@@ -1093,7 +1093,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 3,
+              "tempIndex": 43,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -1137,6 +1137,152 @@
               },
               "_performanceConfigData": {
                 "ItemID": 224,
+                "MeshCount": 0,
+                "ColliderMeshCount": 0,
+                "MaterialCount": 0,
+                "AnimationCount": 0,
+                "BoneCount": 0,
+                "ParticleEmitterCount": 0,
+                "ParticleCount": 0,
+                "TextureMemory": 0,
+                "ModelMemory": 0,
+                "AudioMemory": 0
+              }
+            },
+            {
+              "_entityName": "TerminalNameText",
+              "_tag": {
+                "type": "SceneEditEntity",
+                "resourceId": "Primitive/Empty"
+              },
+              "_entityId": "GezdPon3",
+              "children": [],
+              "prefabVariant": null,
+              "activeValue": {
+                "selfValue": true,
+                "valueTag": "activeValue"
+              },
+              "unlockedValue": null,
+              "editorLockValue": false,
+              "editorVisibleValue": true,
+              "position": {
+                "x": 0.02126423269510269,
+                "y": 0.035885751247406006,
+                "z": 0.6087477803230286
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "BTPath": [
+                null
+              ],
+              "visible": true,
+              "VisibilityLayer": 0,
+              "modelOptimization": 0,
+              "streamingLayer": "",
+              "attributes": [
+                2,
+                4
+              ],
+              "isTrigger": false,
+              "collidable": true,
+              "physicalLayer": 0,
+              "aoiSetting": 0,
+              "initialTypes": {},
+              "componentList": [],
+              "entityTagData": {
+                "tagPointers": []
+              },
+              "tempIndex": 44,
+              "itemID": 222,
+              "seParent": null,
+              "ecaScripts": [
+                null
+              ],
+              "ecaProps": {
+                "TextEntity": {},
+                "LevelObject": {},
+                "Transform": {},
+                "Entity": {},
+                "Visibility": {}
+              },
+              "propsData": {
+                "TextKey": "A",
+                "fontColor": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "IsBillboard": true,
+                "fontStyleRef": {
+                  "bold": true,
+                  "italic": false,
+                  "underline": false
+                },
+                "FontSize": 70,
+                "IgnoreDepth": true,
+                "AlwaysInScreen": false,
+                "Depth": 0,
+                "Width": 100,
+                "Height": 100,
+                "FondOverFlowMod": 2,
+                "fontType": "UIFONT_LATIN",
+                "fontStyle": 1,
+                "_levelObjectID": 1,
+                "TextDisplay": "A",
+                "alignment": 2,
+                "alignmentVertical": 2,
+                "lineSpacing": 1,
+                "shadow": false,
+                "shadowColor": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "shadowOffset": {
+                  "x": 1,
+                  "y": 1
+                },
+                "shadowAlpha": 1,
+                "outline": true,
+                "outlineColor": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 1
+                },
+                "outlineAlpha": 1,
+                "outlineOffset": 1,
+                "gradient": 0,
+                "gradientTop": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "gradientBottom": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "fontTypeRef": "UIFONT_LATIN",
+                "alignmentRef": {
+                  "h": "center",
+                  "v": "middle"
+                }
+              },
+              "_performanceConfigData": {
+                "ItemID": 222,
                 "MeshCount": 0,
                 "ColliderMeshCount": 0,
                 "MaterialCount": 0,
@@ -1309,9 +1455,9 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.07300025224685669,
-                "y": -1.24000084400177,
-                "z": 0.5110006928443909
+                "x": -0.07300132513046265,
+                "y": -1.239985704421997,
+                "z": 0.5110045075416565
               },
               "scale": {
                 "x": 1,
@@ -1614,8 +1760,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.09999778121709824,
-                "y": -0.000002244953066110611,
+                "x": -0.10000264644622803,
+                "y": 0.000012710224837064743,
                 "z": 1.4901161193847656e-8
               },
               "scale": {
@@ -1703,8 +1849,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": 0.09999778121709824,
-                "y": 0.000002244953066110611,
+                "x": 0.10000051558017731,
+                "y": 0.00001773284748196602,
                 "z": -1.4901161193847656e-8
               },
               "scale": {
@@ -1792,8 +1938,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": 0.30000200867652893,
-                "y": -0.000007953494787216187,
+                "x": 0.300000935792923,
+                "y": 0.000007268041372299194,
                 "z": -2.9802322387695312e-8
               },
               "scale": {
@@ -1881,9 +2027,9 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.07699833810329437,
-                "y": -1.2310032844543457,
-                "z": -0.052363865077495575
+                "x": -0.07699893414974213,
+                "y": -1.2309956550598145,
+                "z": -0.022516712546348572
               },
               "scale": {
                 "x": 1,
@@ -1915,7 +2061,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 4,
+              "tempIndex": 45,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -1973,6 +2119,152 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "prefabVariant": null
+            },
+            {
+              "_entityName": "TerminalNameText",
+              "_tag": {
+                "type": "SceneEditEntity",
+                "resourceId": "Primitive/Empty"
+              },
+              "_entityId": "fnViPW20",
+              "children": [],
+              "prefabVariant": null,
+              "activeValue": {
+                "selfValue": true,
+                "valueTag": "activeValue"
+              },
+              "unlockedValue": null,
+              "position": {
+                "x": 0.02126423269510269,
+                "y": 0.035885751247406006,
+                "z": 0.6087477803230286
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "BTPath": [
+                null
+              ],
+              "visible": true,
+              "VisibilityLayer": 0,
+              "modelOptimization": 0,
+              "streamingLayer": "",
+              "attributes": [
+                2,
+                4
+              ],
+              "isTrigger": false,
+              "collidable": true,
+              "physicalLayer": 0,
+              "aoiSetting": 0,
+              "initialTypes": {},
+              "componentList": [],
+              "entityTagData": {
+                "tagPointers": []
+              },
+              "tempIndex": 46,
+              "itemID": 222,
+              "seParent": null,
+              "ecaScripts": [
+                null
+              ],
+              "ecaProps": {
+                "TextEntity": {},
+                "LevelObject": {},
+                "Transform": {},
+                "Entity": {},
+                "Visibility": {}
+              },
+              "propsData": {
+                "TextKey": "B",
+                "fontColor": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "IsBillboard": true,
+                "fontStyleRef": {
+                  "bold": true,
+                  "italic": false,
+                  "underline": false
+                },
+                "FontSize": 70,
+                "IgnoreDepth": true,
+                "AlwaysInScreen": false,
+                "Depth": 0,
+                "Width": 100,
+                "Height": 100,
+                "FondOverFlowMod": 2,
+                "fontType": "UIFONT_LATIN",
+                "fontStyle": 1,
+                "_levelObjectID": 2,
+                "TextDisplay": "B",
+                "alignment": 2,
+                "alignmentVertical": 2,
+                "lineSpacing": 1,
+                "shadow": false,
+                "shadowColor": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "shadowOffset": {
+                  "x": 1,
+                  "y": 1
+                },
+                "shadowAlpha": 1,
+                "outline": true,
+                "outlineColor": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 1
+                },
+                "outlineAlpha": 1,
+                "outlineOffset": 1,
+                "gradient": 0,
+                "gradientTop": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "gradientBottom": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "fontTypeRef": "UIFONT_LATIN",
+                "alignmentRef": {
+                  "h": "center",
+                  "v": "middle"
+                }
+              },
+              "_performanceConfigData": {
+                "ItemID": 222,
+                "MeshCount": 0,
+                "ColliderMeshCount": 0,
+                "MaterialCount": 0,
+                "AnimationCount": 0,
+                "BoneCount": 0,
+                "ParticleEmitterCount": 0,
+                "ParticleCount": 0,
+                "TextureMemory": 0,
+                "ModelMemory": 0,
+                "AudioMemory": 0
+              },
+              "editorLockValue": false,
+              "editorVisibleValue": true
             }
           ],
           "activeValue": {
@@ -1984,9 +2276,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -318.3787841796875,
-            "y": 19.945999145507812,
-            "z": 30.944076538085938
+            "x": -318.3790283203125,
+            "y": 19.833663940429688,
+            "z": 30.944000244140625
           },
           "scale": {
             "x": 4,
@@ -2135,8 +2427,8 @@
               },
               "position": {
                 "x": -0.072998046875,
-                "y": -1.2399981021881104,
-                "z": 0.5110020041465759
+                "y": -1.240005612373352,
+                "z": 0.5110021233558655
               },
               "scale": {
                 "x": 1,
@@ -2350,7 +2642,7 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.29998779296875,
+                "x": -0.300018310546875,
                 "y": 0,
                 "z": 0
               },
@@ -2706,9 +2998,9 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.07698631286621094,
-                "y": -1.2309952974319458,
-                "z": -0.010352730751037598
+                "x": -0.076995849609375,
+                "y": -1.231002926826477,
+                "z": -0.009999990463256836
               },
               "scale": {
                 "x": 1,
@@ -2740,7 +3032,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 5,
+              "tempIndex": 47,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -2798,6 +3090,152 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "prefabVariant": null
+            },
+            {
+              "_entityName": "TerminalNameText",
+              "_tag": {
+                "type": "SceneEditEntity",
+                "resourceId": "Primitive/Empty"
+              },
+              "_entityId": "Z7AEA8x7",
+              "children": [],
+              "prefabVariant": null,
+              "activeValue": {
+                "selfValue": true,
+                "valueTag": "activeValue"
+              },
+              "unlockedValue": null,
+              "position": {
+                "x": 0.02126423269510269,
+                "y": 0.035885751247406006,
+                "z": 0.6087477803230286
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "BTPath": [
+                null
+              ],
+              "visible": true,
+              "VisibilityLayer": 0,
+              "modelOptimization": 0,
+              "streamingLayer": "",
+              "attributes": [
+                2,
+                4
+              ],
+              "isTrigger": false,
+              "collidable": true,
+              "physicalLayer": 0,
+              "aoiSetting": 0,
+              "initialTypes": {},
+              "componentList": [],
+              "entityTagData": {
+                "tagPointers": []
+              },
+              "tempIndex": 48,
+              "itemID": 222,
+              "seParent": null,
+              "ecaScripts": [
+                null
+              ],
+              "ecaProps": {
+                "TextEntity": {},
+                "LevelObject": {},
+                "Transform": {},
+                "Entity": {},
+                "Visibility": {}
+              },
+              "propsData": {
+                "TextKey": "C",
+                "fontColor": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "IsBillboard": true,
+                "fontStyleRef": {
+                  "bold": true,
+                  "italic": false,
+                  "underline": false
+                },
+                "FontSize": 70,
+                "IgnoreDepth": true,
+                "AlwaysInScreen": false,
+                "Depth": 0,
+                "Width": 100,
+                "Height": 100,
+                "FondOverFlowMod": 2,
+                "fontType": "UIFONT_LATIN",
+                "fontStyle": 1,
+                "_levelObjectID": 3,
+                "TextDisplay": "C",
+                "alignment": 2,
+                "alignmentVertical": 2,
+                "lineSpacing": 1,
+                "shadow": false,
+                "shadowColor": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "shadowOffset": {
+                  "x": 1,
+                  "y": 1
+                },
+                "shadowAlpha": 1,
+                "outline": true,
+                "outlineColor": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 1
+                },
+                "outlineAlpha": 1,
+                "outlineOffset": 1,
+                "gradient": 0,
+                "gradientTop": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "gradientBottom": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "fontTypeRef": "UIFONT_LATIN",
+                "alignmentRef": {
+                  "h": "center",
+                  "v": "middle"
+                }
+              },
+              "_performanceConfigData": {
+                "ItemID": 222,
+                "MeshCount": 0,
+                "ColliderMeshCount": 0,
+                "MaterialCount": 0,
+                "AnimationCount": 0,
+                "BoneCount": 0,
+                "ParticleEmitterCount": 0,
+                "ParticleCount": 0,
+                "TextureMemory": 0,
+                "ModelMemory": 0,
+                "AudioMemory": 0
+              },
+              "editorLockValue": false,
+              "editorVisibleValue": true
             }
           ],
           "activeValue": {
@@ -2809,9 +3247,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -113.3612060546875,
+            "x": -109.8028564453125,
             "y": 5.48799991607666,
-            "z": -303.95220947265625
+            "z": -303.9520263671875
           },
           "scale": {
             "x": 4,
@@ -2959,8 +3397,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.0729990005493164,
-                "y": -1.2399749755859375,
+                "x": -0.07299137860536575,
+                "y": -1.2399752140045166,
                 "z": 0.5110000371932983
               },
               "scale": {
@@ -3086,8 +3524,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.4020005762577057,
-                "y": -0.5580031275749207,
+                "x": -0.4019913375377655,
+                "y": -0.5579730272293091,
                 "z": 0
               },
               "scale": {
@@ -3353,8 +3791,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": 0.09999740868806839,
-                "y": -0.000015009194612503052,
+                "x": 0.10000663250684738,
+                "y": 0.00001506740227341652,
                 "z": 0
               },
               "scale": {
@@ -3442,8 +3880,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": 0.2999938130378723,
-                "y": -0.000014550983905792236,
+                "x": 0.3000030517578125,
+                "y": 0.000015525147318840027,
                 "z": 0
               },
               "scale": {
@@ -3531,9 +3969,9 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.07700224220752716,
-                "y": -1.2310097217559814,
-                "z": -0.06249547004699707
+                "x": -0.07699760049581528,
+                "y": -1.2309948205947876,
+                "z": -0.06200003623962402
               },
               "scale": {
                 "x": 1,
@@ -3565,7 +4003,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 6,
+              "tempIndex": 49,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3623,6 +4061,152 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "prefabVariant": null
+            },
+            {
+              "_entityName": "TerminalNameText",
+              "_tag": {
+                "type": "SceneEditEntity",
+                "resourceId": "Primitive/Empty"
+              },
+              "_entityId": "cdaqFEpc",
+              "children": [],
+              "prefabVariant": null,
+              "activeValue": {
+                "selfValue": true,
+                "valueTag": "activeValue"
+              },
+              "unlockedValue": null,
+              "position": {
+                "x": 0.02126423269510269,
+                "y": 0.035885751247406006,
+                "z": 0.6087477803230286
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "BTPath": [
+                null
+              ],
+              "visible": true,
+              "VisibilityLayer": 0,
+              "modelOptimization": 0,
+              "streamingLayer": "",
+              "attributes": [
+                2,
+                4
+              ],
+              "isTrigger": false,
+              "collidable": true,
+              "physicalLayer": 0,
+              "aoiSetting": 0,
+              "initialTypes": {},
+              "componentList": [],
+              "entityTagData": {
+                "tagPointers": []
+              },
+              "tempIndex": 50,
+              "itemID": 222,
+              "seParent": null,
+              "ecaScripts": [
+                null
+              ],
+              "ecaProps": {
+                "TextEntity": {},
+                "LevelObject": {},
+                "Transform": {},
+                "Entity": {},
+                "Visibility": {}
+              },
+              "propsData": {
+                "TextKey": "D",
+                "fontColor": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "IsBillboard": true,
+                "fontStyleRef": {
+                  "bold": true,
+                  "italic": false,
+                  "underline": false
+                },
+                "FontSize": 70,
+                "IgnoreDepth": true,
+                "AlwaysInScreen": false,
+                "Depth": 0,
+                "Width": 100,
+                "Height": 100,
+                "FondOverFlowMod": 2,
+                "fontType": "UIFONT_LATIN",
+                "fontStyle": 1,
+                "_levelObjectID": 4,
+                "TextDisplay": "D",
+                "alignment": 2,
+                "alignmentVertical": 2,
+                "lineSpacing": 1,
+                "shadow": false,
+                "shadowColor": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "shadowOffset": {
+                  "x": 1,
+                  "y": 1
+                },
+                "shadowAlpha": 1,
+                "outline": true,
+                "outlineColor": {
+                  "r": 0,
+                  "g": 0,
+                  "b": 0,
+                  "a": 1
+                },
+                "outlineAlpha": 1,
+                "outlineOffset": 1,
+                "gradient": 0,
+                "gradientTop": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "gradientBottom": {
+                  "r": 255,
+                  "g": 255,
+                  "b": 255,
+                  "a": 1
+                },
+                "fontTypeRef": "UIFONT_LATIN",
+                "alignmentRef": {
+                  "h": "center",
+                  "v": "middle"
+                }
+              },
+              "_performanceConfigData": {
+                "ItemID": 222,
+                "MeshCount": 0,
+                "ColliderMeshCount": 0,
+                "MaterialCount": 0,
+                "AnimationCount": 0,
+                "BoneCount": 0,
+                "ParticleEmitterCount": 0,
+                "ParticleCount": 0,
+                "TextureMemory": 0,
+                "ModelMemory": 0,
+                "AudioMemory": 0
+              },
+              "editorLockValue": false,
+              "editorVisibleValue": true
             }
           ],
           "activeValue": {
@@ -3634,9 +4218,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 41.7110595703125,
+            "x": 41.7109375,
             "y": 6.400000095367432,
-            "z": -103.24591064453125
+            "z": -105.25035095214844
           },
           "scale": {
             "x": 4,
@@ -3811,7 +4395,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 7,
+          "tempIndex": 51,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -3893,7 +4477,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 8,
+          "tempIndex": 52,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -3977,7 +4561,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 9,
+          "tempIndex": 53,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -4088,8 +4672,10 @@
         "MeshRender": {},
         "v30vzq40mzf-mx8ollo2-kb9vziqobxh~RouteConfig": {
           "RouteId": 0,
-          "CoinPerPassenger": 10,
-          "RouteBonusCoins": 30
+          "CoinPerPassenger": 100,
+          "RouteBonusCoins": 1000,
+          "FamePerRoute": 500,
+          "UnlockFame": 0
         }
       },
       "propsData": {},
