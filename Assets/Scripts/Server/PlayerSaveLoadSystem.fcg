@@ -1,0 +1,350 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "Database.fcc" as DatabaseLib
+import "Economy.fcc" as EconomyLib
+import "Strings.fcc" as StringsLib
+import "Convert.fcc" as ConvertLib
+import "List.fcc" as ListLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
+
+[platform_server]
+graph PlayerSaveLoadSystem {
+    // True once initial cloud read succeeds. Blocks SavePlayerData() until ready
+    // so a disconnected player can never overwrite existing data with defaults.
+    isDataLoaded bool = false
+
+    // Prevents duplicate concurrent LoadPlayerData() calls (OnAwake + OnGameStart).
+    isLoadingData bool = false
+
+    // Prevents overlapping cloud writes; queues a follow-up save if triggered mid-write.
+    isSavingData bool = false
+    saveRequested bool = false
+
+    // Keep true so this script saves/loads the Economy Wallet "Money" currency.
+    // Turn this off only if native Money persistence is enabled in the Economy module.
+    saveMoneyManually bool = true
+
+    debugResetDataOnStart bool = false
+
+    // -------------------------------------------------------------------------
+    // WALLET & JSON PARSING HELPERS
+    // -------------------------------------------------------------------------
+    // Retrieves the player's Economy Wallet, or creates one if it does not exist yet.
+    func GetOrCreatePlayerWallet(player entity<Player>) entity<Wallet> {
+        EconomyLib.GetWallet(player as entity, out var walletExists, out var wallet)
+        if !walletExists || wallet == nil {
+            EconomyLib.CreateWallet(player, player as entity<Entity>, out var createdWallet)
+            wallet = createdWallet
+        }
+        return wallet
+    }
+
+    // Extracts the raw numeric substring for a given JSON key (e.g., "Fame" -> "10").
+    // Returns "" if the key is missing or malformed.
+    func ExtractJsonNumber(jsonData string, fieldName string) string {
+        var fieldMarker = "\"" + fieldName + "\""
+        var fieldIndex = StringsLib.Find(jsonData, fieldMarker, 0)
+        if fieldIndex < 0 {
+            return ""
+        }
+
+        var colonIndex = StringsLib.Find(jsonData, ":", fieldIndex + StringsLib.Length(fieldMarker))
+        if colonIndex < 0 {
+            return ""
+        }
+
+        var valueStart = colonIndex + 1
+        while valueStart < StringsLib.Length(jsonData) && StringsLib.Sub(jsonData, valueStart, 1) == " " {
+            valueStart = valueStart + 1
+        }
+
+        var commaIndex = StringsLib.Find(jsonData, ",", valueStart)
+        var objectEndIndex = StringsLib.Find(jsonData, "}", valueStart)
+        if objectEndIndex < 0 {
+            return ""
+        }
+        if commaIndex >= 0 && commaIndex < objectEndIndex {
+            objectEndIndex = commaIndex
+        }
+        if objectEndIndex <= valueStart {
+            return ""
+        }
+        return StringsLib.Strip(StringsLib.Sub(jsonData, valueStart, objectEndIndex - valueStart))
+    }
+
+    // Reads an integer field from the JSON string (defaults to 0 if missing/invalid).
+    // Use this helper when loading new int fields (e.g., SelectedCar, CarColorID, UnlockedRoute).
+    func ReadJsonInt(jsonData string, fieldName string) int {
+        var numberText = ExtractJsonNumber(jsonData, fieldName)
+        if numberText == "" {
+            return 0
+        }
+        ConvertLib.StringToInt(numberText, out var parsedValue, out var parseSucceeded)
+        if !parseSucceeded || parsedValue < 0 {
+            return 0
+        }
+        return parsedValue
+    }
+
+    // Reads a float field from the JSON string (defaults to 0 if missing/invalid).
+    // Use this helper when loading new float fields.
+    func ReadJsonFloat(jsonData string, fieldName string) float {
+        var numberText = ExtractJsonNumber(jsonData, fieldName)
+        if numberText == "" {
+            return 0
+        }
+        ConvertLib.StringToFloat(numberText, out var parsedValue, out var parseSucceeded)
+        if !parseSucceeded || parsedValue < 0 {
+            return 0
+        }
+        return parsedValue
+    }
+
+    // -------------------------------------------------------------------------
+    // CLIENT HUD SYNC HELPERS
+    // -------------------------------------------------------------------------
+    // Broadcasts the loaded Fame value to client HUD scripts listening to OnFameUpdated.
+    func SendFameHUDUpdateEvent(player entity<Player>, fame int) {
+        if player == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, fame)
+        BroadcastCustomEvent(OnFameUpdated, PlatformType.Client, params)
+    }
+
+    // Broadcasts the loaded Money balance to client HUD scripts listening to OnMoneyBalanceUpdated.
+    func SendMoneyHUDUpdateEvent(player entity<Player>, balance float) {
+        if player == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, balance)
+        BroadcastCustomEvent(OnMoneyBalanceUpdated, PlatformType.Client, params)
+    }
+
+    // --------------------
+    // LOAD PLAYER DATA 
+    // --------------------
+    async func LoadPlayerData() {
+        // Guard against duplicate loads
+        if isDataLoaded || isLoadingData {
+            return
+        }
+        isLoadingData = true
+
+        // Wait until the Player entity and its cloud UserUID are initialized
+        var player = thisEntity as entity<Player>
+        if player == nil {
+            isLoadingData = false
+            return
+        }
+        while player<Player>.UserUID == nil {
+            wait WaitForMillisecond(100)
+        }
+
+        // Ensure the PlayerFame component exists on this Player before assigning values
+        if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+            AddComponent(player, typeof(PlayerFameLib.PlayerFame), out var fameAdded)
+            if fameAdded {
+                player<PlayerFameLib.PlayerFame>.Fame = 0
+            }
+        }
+        while !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+            wait WaitForMillisecond(100)
+        }
+
+        // Fetch stored JSON string from Data Store ("PlayerData" -> UserUID -> "Data")
+        wait DatabaseLib.ReadFromDataStore("PlayerData", player<Player>.UserUID, "Data", out var storedData, "", out var readStatus)
+
+        if readStatus != StdLib.StatusCode.NoError {
+            isLoadingData = false
+            return
+        }
+
+        var jsonData = "{}"
+        if storedData != nil {
+            jsonData = storedData as string
+        }
+
+        LogInfo("[LOAD JSON] " + jsonData)
+
+        // --- Load & Apply Fame ---
+        var loadedFame = ReadJsonInt(jsonData, "Fame")
+        player<PlayerFameLib.PlayerFame>.Fame = loadedFame
+
+        // --- Load & Apply Money ---
+        var wallet = GetOrCreatePlayerWallet(player)
+        var currentMoney float = 0
+        if wallet != nil {
+            currentMoney = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+            if saveMoneyManually {
+                var loadedMoney = ReadJsonFloat(jsonData, "Money")
+                if loadedMoney > currentMoney {
+                    EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, loadedMoney - currentMoney)
+                } else if loadedMoney < currentMoney {
+                    EconomyLib.CostMoney(wallet, EconomyLib.MoneyType.Money, currentMoney - loadedMoney)
+                }
+                currentMoney = loadedMoney
+            }
+        }
+
+        // =====================================================================
+        // [ADD NEW FIELD - LOAD]
+        // Read new fields from `jsonData` using ReadJsonInt() or ReadJsonFloat(),
+        // then assign them to your target component on `player`.
+        // Example (for an int field named "CarColorID"):
+        //   var loadedCarColor = ReadJsonInt(jsonData, "CarColorID")
+        //   player<CarCustomLib.CarCustomization>.CarColorID = loadedCarColor
+        // =====================================================================
+
+        // Mark load complete and push updated values to the player's HUD
+        isDataLoaded = true
+        isLoadingData = false
+        SendFameHUDUpdateEvent(player, loadedFame)
+        SendMoneyHUDUpdateEvent(player, currentMoney)
+    }
+
+    // -------------------
+    // SAVE PLAYER DATA  
+    // -------------------
+    async func SavePlayerData() {
+        // Never write to cloud if initial data hasn't finished loading yet
+        if !isDataLoaded {
+            return
+        }
+        // If a save is already running, flag another pass so the latest values aren't missed
+        if isSavingData {
+            saveRequested = true
+            return
+        }
+
+        isSavingData = true
+        while true {
+            saveRequested = false
+            var player = thisEntity as entity<Player>
+            if player == nil || !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+                isSavingData = false
+                return
+            }
+
+            // --- Serialize Fame ---
+            var jsonData = "{\"Fame\":" + ConvertLib.ToString(player<PlayerFameLib.PlayerFame>.Fame)
+
+            // --- Serialize Money ---
+            if saveMoneyManually {
+                EconomyLib.GetWallet(player as entity, out var walletExists, out var wallet)
+                if !walletExists || wallet == nil {
+                    isSavingData = false
+                    return
+                }
+                var currentMoney = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+                jsonData = jsonData + ",\"Money\":" + ConvertLib.ToString(currentMoney)
+            }
+
+            // =================================================================
+            // [ADD NEW FIELD - SAVE]
+            // Append new key-value pairs to `jsonData` BEFORE the closing "}".
+            // Keep the exact same field name used in ReadJsonInt/ReadJsonFloat above.
+            // Example (for an int field named "CarColorID"):
+            //   var carColor = player<CarCustomLib.CarCustomization>.CarColorID
+            //   jsonData = jsonData + ",\"CarColorID\":" + ConvertLib.ToString(carColor)
+            // =================================================================
+
+            jsonData = jsonData + "}"
+            
+            LogInfo("[SAVE JSON] " + jsonData)
+
+            // Write serialized JSON string to Data Store ("PlayerData" -> UserUID -> "Data")
+            wait DatabaseLib.WriteToDataStoreV2("PlayerData", player<Player>.UserUID, "Data", jsonData, "", out var writeStatus)
+
+            if writeStatus != StdLib.StatusCode.NoError {
+                LogWarning("Failed to save PlayerData, status: " + ConvertLib.ToString(writeStatus))
+            }
+
+            if !saveRequested {
+                break
+            }
+        }
+        isSavingData = false
+    }
+
+    // DEBUG ONLY: Resets Fame, Money, and cloud Data Store back to 0
+    async func ResetPlayerData() {
+        var player = thisEntity as entity<Player>
+        if player == nil {
+            return
+        }
+
+        // Reset Fame
+        if HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+            player<PlayerFameLib.PlayerFame>.Fame = 0
+        }
+
+        // Reset Money
+        var wallet = GetOrCreatePlayerWallet(player)
+        if wallet != nil {
+            var currentMoney = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+            if currentMoney > 0 {
+                EconomyLib.CostMoney(wallet, EconomyLib.MoneyType.Money, currentMoney)
+            }
+        }
+
+        // Update HUD & overwrite cloud JSON with defaults
+        SendFameHUDUpdateEvent(player, 0)
+        SendMoneyHUDUpdateEvent(player, 0)
+        isDataLoaded = true
+        isSavingData = false
+        wait SavePlayerData()
+        LogWarning("[DEBUG] PlayerData has been reset!")
+    }
+
+    // Waits 150ms so reward scripts finish updating Fame & Money before saving.
+    async func SaveAfterTerminalStop(player entity<Entity>) {
+        wait WaitForMillisecond(150)
+        var currentPlayer = thisEntity as entity<Player>
+        if currentPlayer != nil && player == (currentPlayer as entity<Entity>) {
+            wait SavePlayerData()
+        }
+    }
+
+    event OnAwake() {
+        start LoadPlayerData()
+
+        if debugResetDataOnStart {
+            start ResetPlayerData()
+        }
+    }
+
+    // Auto-save whenever a passenger is dropped off by this driver
+    event OnPassengerDroppedOff(driverPlayer entity<Entity>) {
+        var player = thisEntity as entity<Player>
+        if player == nil || driverPlayer != (player as entity<Entity>) {
+            return
+        }
+        start SaveAfterTerminalStop(driverPlayer)
+    }
+
+    // Auto-save whenever a terminal stop / route completion reward is processed
+    event OnTerminalStopProcessed(driverPlayer entity<Entity>, terminalIndex int) {
+        var player = thisEntity as entity<Player>
+        if player == nil || driverPlayer != (player as entity<Entity>) {
+            return
+        }
+        start SaveAfterTerminalStop(driverPlayer)
+    }
+
+    // =========================================================================
+    // [ADD NEW SAVE TRIGGER - EVENTS]
+    // To trigger an auto-save from a new feature (e.g., buying a car paint or
+    // unlocking a new route), add a custom event listener here that calls
+    // =========================================================================
+
+    // Final safety save when the player entity is destroyed / leaves the room
+    event OnDestroy() {
+        start SavePlayerData()
+    }
+}

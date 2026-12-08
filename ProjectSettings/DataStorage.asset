@@ -6,18 +6,32 @@
   "_entityId": "LkNv0PHl",
   "children": [],
   "prefabVariant": null,
-  "activeValue": null,
-  "unlockedValue": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "modId": 31,
   "storageOpen": true,
   "rankSheets": [],
-  "dataSheets": [],
+  "dataSheets": [
+    {
+      "sheetName": "PlayerData",
+      "sheetId": "mRD6rgGE",
+      "type": "String",
+      "keyType": "String"
+    }
+  ],
   "dataSheetsClient": [],
   "statisticalSheets": [],
   "multicolumnSheets": [],
   "multicolumnSheetsClient": [],
-  "craftlandLeadboard": null
+  "craftlandLeadboard": null,
+  "showSwitch": true
 }
 //"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

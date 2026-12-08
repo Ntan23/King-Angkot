@@ -70,6 +70,14 @@
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
+    },
+    {
+      "fileId": "im8uvuw05ac-mxe4yaow-ullm1ssk9o",
+      "filePath": "Assets\\Scripts\\Server\\PlayerSaveLoadData.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
     }
   ],
   "avatarInfo": null,
