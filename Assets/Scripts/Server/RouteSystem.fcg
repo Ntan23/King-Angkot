@@ -19,7 +19,7 @@ graph RouteSystem {
             if !added {
                 return
             }
-            player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = EResSceneOldBermuda.RouteA
+            player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = 0
             player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
         }
         if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
@@ -61,6 +61,36 @@ graph RouteSystem {
         BroadcastCustomEvent(OnFameUpdated, PlatformType.Client, params)
     }
 
+    func GetRouteEntity(routeId int) entity<Entity> {
+        if routeId == 0 {
+            return EResSceneOldBermuda.RouteA
+        }
+        return EResSceneOldBermuda.RouteA
+    }
+
+    func BroadcastActiveRoute(player entity<Entity>) {
+        if player == nil {
+            return
+        }
+        var routeId int = 0
+        if HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, routeId)
+        BroadcastCustomEvent(OnRouteUpdated, PlatformType.Client, params)
+    }
+
+    event OnClientHUDReady(targetPlayer entity<Entity>) {
+        var player = thisEntity as entity<Player>
+        if player == nil || targetPlayer != (player as entity<Entity>) {
+            return
+        }
+        InitializePlayerRoute(player)
+        BroadcastActiveRoute(targetPlayer)
+    }
+
     event OnGameStart() {
         var player = thisEntity as entity<Player>
         if player == nil {
@@ -90,7 +120,8 @@ graph RouteSystem {
             return
         }
         InitializePlayerRoute(player)
-        var route = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as entity
+        var routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
+        var route = GetRouteEntity(routeId)
         if route == nil || !HasComponent(route, typeof(RouteConfigLib.RouteConfig)) {
             return
         }
@@ -114,7 +145,8 @@ graph RouteSystem {
             return
         }
         InitializePlayerRoute(player)
-        var route = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as entity
+        var routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
+        var route = GetRouteEntity(routeId)
         if route == nil || !HasComponent(route, typeof(RouteConfigLib.RouteConfig)) {
             return
         }
@@ -147,5 +179,16 @@ graph RouteSystem {
             routeStep = 1
         }
         player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = routeStep
+    }
+
+    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
+        var player = thisEntity as entity<Player>
+        if player == nil || targetPlayer != (player as entity<Entity>) {
+            return
+        }
+        InitializePlayerRoute(player)
+        player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = routeId
+        player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
+        BroadcastActiveRoute(targetPlayer)
     }
 }

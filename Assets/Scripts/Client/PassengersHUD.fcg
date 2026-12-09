@@ -11,6 +11,7 @@ graph PassengersHUD {
     hudUI entity<CustomUI> = nil
     isInitializingHUD bool = false
     isHUDReady bool = false
+    // A B C D just for naming variables (it represent 1 - 4)
     pendingTerminalACount int = -1
     pendingTerminalBCount int = -1
     pendingTerminalCCount int = -1
@@ -31,6 +32,12 @@ graph PassengersHUD {
     terminalCDropText entity<UIWidgetLabel> = nil
     terminalDWaitingText entity<UIWidgetLabel> = nil
     terminalDDropText entity<UIWidgetLabel> = nil
+    terminalANameText entity<UIWidgetLabel> = nil
+    terminalBNameText entity<UIWidgetLabel> = nil
+    terminalCNameText entity<UIWidgetLabel> = nil
+    terminalDNameText entity<UIWidgetLabel> = nil
+
+    pendingRouteId int = -1
 
     func SetLabel(label entity<UIWidgetLabel>, content string, color Color) {
         if label == nil {
@@ -57,6 +64,20 @@ graph PassengersHUD {
         SetCountLabel(terminalBDropText, dropB)
         SetCountLabel(terminalCDropText, dropC)
         SetCountLabel(terminalDDropText, dropD)
+    }
+
+    func UpdateRouteTerminalNames(routeId int) {
+        if routeId == 0 {
+            SetLabel(terminalANameText, "1A", ColorGet(255, 255, 255))
+            SetLabel(terminalBNameText, "1B", ColorGet(255, 255, 255))
+            SetLabel(terminalCNameText, "1C", ColorGet(255, 255, 255))
+            SetLabel(terminalDNameText, "1D", ColorGet(255, 255, 255))
+        } else if routeId == 1 {
+            SetLabel(terminalANameText, "2A", ColorGet(255, 255, 255))
+            SetLabel(terminalBNameText, "2B", ColorGet(255, 255, 255))
+            SetLabel(terminalCNameText, "2C", ColorGet(255, 255, 255))
+            SetLabel(terminalDNameText, "2D", ColorGet(255, 255, 255))
+        }
     }
 
     func SendHUDReady() {
@@ -118,6 +139,20 @@ graph PassengersHUD {
         terminalCDropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCDropAmount) as entity<UIWidgetLabel>
         terminalDWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDWaitingAmount) as entity<UIWidgetLabel>
         terminalDDropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDDropAmount) as entity<UIWidgetLabel>
+        
+        //Temporary later will be fixed by MCP (Terminal Name Text)
+        var panel = GetChildByName(hudUI, "Panel")
+        var textGroup = GetChildByName(panel, "TextGroup")
+
+        var termA = GetChildByName(textGroup, "TerminalAInfoText")
+        var termB = GetChildByName(textGroup, "TerminalBInfoText")
+        var termC = GetChildByName(textGroup, "TerminalCInfoText")
+        var termD = GetChildByName(textGroup, "TerminalDInfoText")
+        
+        terminalANameText = GetChildren(termA)[0] as entity<UIWidgetLabel>
+        terminalBNameText = GetChildren(termB)[0] as entity<UIWidgetLabel>
+        terminalCNameText = GetChildren(termC)[0] as entity<UIWidgetLabel>
+        terminalDNameText = GetChildren(termD)[0] as entity<UIWidgetLabel>
 
         SetLabel(passengerAmountText, "0/7", ColorGet(255, 255, 255))
         SetCountLabel(terminalAWaitingText, 0)
@@ -149,6 +184,12 @@ graph PassengersHUD {
         if hasPendingVehicleUpdate {
             ApplyVehiclePassengerUpdate(pendingCurrentPassengers, pendingMaxPassengers, pendingDropA, pendingDropB, pendingDropC, pendingDropD)
             hasPendingVehicleUpdate = false
+        }
+
+        UpdateRouteTerminalNames(0)
+        if pendingRouteId >= 0 {
+            UpdateRouteTerminalNames(pendingRouteId)
+            pendingRouteId = -1
         }
 
         isInitializingHUD = false
@@ -214,5 +255,19 @@ graph PassengersHUD {
             return
         }
         start ApplyHUDVisibility(isVisible)
+    }
+
+    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
+        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+            return
+        }
+        if !isHUDReady {
+            pendingRouteId = routeId
+            if !isInitializingHUD {
+                start InitHUD()
+            }
+            return
+        }
+        UpdateRouteTerminalNames(routeId)
     }
 }

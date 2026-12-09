@@ -1,5 +1,5 @@
 component PlayerRouteProgress {
     // RouteSystem assigns the registered RouteA scene entity on player join.
-    ActiveRoute entity = nil
+    ActiveRoute int = 0
     RouteStep int = 0
 }

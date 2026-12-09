@@ -199,6 +199,28 @@
       ],
       "apiTargetV2": "both",
       "key": "signal_12485521"
+    },
+    "signal_23631334": {
+      "name": "OnRouteUpdated",
+      "eventType": 0,
+      "enitityType": "Component",
+      "typeID": 100016,
+      "props": [
+        {
+          "name": "targetPlayer",
+          "value": "Entity",
+          "key": 1
+        },
+        {
+          "name": "routeID",
+          "value": "Int",
+          "key": 2
+        }
+      ],
+      "propCount": 2,
+      "apiTargetV2": "both",
+      "version": 45,
+      "key": "signal_23631334"
     }
   },
   "customName": {
@@ -210,7 +232,8 @@
     "OnPlayerStatsHUDReady": "signal_17163285",
     "OnFameUpdated": "signal_12485521",
     "OnPassengerDroppedOff": "signal_37215924",
-    "OnMoneyBalanceUpdated": "signal_50620582"
+    "OnMoneyBalanceUpdated": "signal_50620582",
+    "OnRouteUpdated": "signal_23631334"
   },
   "children": []
 }
