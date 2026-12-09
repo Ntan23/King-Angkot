@@ -1,0 +1,152 @@
+{
+  "fileId": "3lmuwnizc92-mxfjgwj5-l22qhjgktbq",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "ban blk.~@FFFUB",
+        "MeshName": "ban blk",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "ban.~@FFFUB",
+        "MeshName": "ban",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "body.~@FFFUB",
+        "MeshName": "body",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "angkotlow2",
+      "ImportSucceeded": true,
+      "MaterialCount": 7,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "hitam"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "putih"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "hitam.006"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "putih.006"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "body"
+        },
+        {
+          "Index": 5,
+          "MaterialName": "kaca"
+        },
+        {
+          "Index": 6,
+          "MaterialName": "lampu"
+        }
+      ],
+      "MeshCount": 3,
+      "MeshDetail": [
+        {
+          "MeshName": "ban",
+          "MaterialIndex": [
+            0,
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        {
+          "MeshName": "ban blk",
+          "MaterialIndex": [
+            2,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        {
+          "MeshName": "body",
+          "MaterialIndex": [
+            4,
+            0,
+            5,
+            1,
+            6
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-ban blk.~@FFFUB": 0,
+    "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-ban.~@FFFUB": 0,
+    "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-body.~@FFFUB": 0
+  }
+}

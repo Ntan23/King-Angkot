@@ -278,7 +278,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 41,
+      "tempIndex": 14,
       "itemID": 143,
       "seParent": null,
       "ecaScripts": [
@@ -376,7 +376,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 42,
+      "tempIndex": 15,
       "itemID": 129,
       "seParent": null,
       "ecaScripts": [
@@ -450,6 +450,568 @@
         "ModelMemory": 222354,
         "AudioMemory": 0
       }
+    },
+    {
+      "_entityName": "Angkot",
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": ""
+      },
+      "_entityId": "XXQoJsAF",
+      "children": [
+        {
+          "_entityName": "ban blk",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "shSqELSf",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": null,
+          "editorLockValue": false,
+          "editorVisibleValue": true,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": -90,
+            "y": 0,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-ban blk.~@FFFUB",
+            "filePath": "Assets\\Assets\\Angkot\\Angkot\\angkotlow2.fbx\\ban blk.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "faxeuxphzzq-mxfk0zcb-cmyj9ckfwta",
+              "filePath": "Assets\\Assets\\Angkot\\tires.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "v3fcpq620hn-mxfk1fcx-md61hvcfpqp",
+              "filePath": "Assets\\Assets\\Angkot\\rims.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-ban blk.~@FFFUB",
+                "filePath": "Assets\\Assets\\Angkot\\Angkot\\angkotlow2.fbx\\ban blk.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3
+        },
+        {
+          "_entityName": "ban",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "ymDZTWmL",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": null,
+          "editorLockValue": false,
+          "editorVisibleValue": true,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": -90,
+            "y": 0,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-ban.~@FFFUB",
+            "filePath": "Assets\\Assets\\Angkot\\Angkot\\angkotlow2.fbx\\ban.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "faxeuxphzzq-mxfk0zcb-cmyj9ckfwta",
+              "filePath": "Assets\\Assets\\Angkot\\tires.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "v3fcpq620hn-mxfk1fcx-md61hvcfpqp",
+              "filePath": "Assets\\Assets\\Angkot\\rims.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-ban.~@FFFUB",
+                "filePath": "Assets\\Assets\\Angkot\\Angkot\\angkotlow2.fbx\\ban.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3
+        },
+        {
+          "_entityName": "body",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "nA3MuJWi",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": null,
+          "editorLockValue": false,
+          "editorVisibleValue": true,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "scale": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": -90,
+            "y": 0,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-body.~@FFFUB",
+            "filePath": "Assets\\Assets\\Angkot\\Angkot\\angkotlow2.fbx\\body.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "h17sph5lupq-mxfjsijo-rv0fbvck8v",
+              "filePath": "Assets\\Assets\\Angkot\\body.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "est51r4gh8o-mxfjya60-i5omuqeyg0d",
+              "filePath": "Assets\\Assets\\Angkot\\hud.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "0q6oqrlaniob-mxfjxiys-zt90437irn7",
+              "filePath": "Assets\\Assets\\Angkot\\window.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "qcymvqjs22r-mxfjyxzn-u3kwjvtbtuf",
+              "filePath": "Assets\\Assets\\Angkot\\headlights.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "gccatsqoysb-mxfjzoeq-cv61misuesl",
+              "filePath": "Assets\\Assets\\Angkot\\backlights.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-body.~@FFFUB",
+                "filePath": "Assets\\Assets\\Angkot\\Angkot\\angkotlow2.fbx\\body.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3
+        }
+      ],
+      "prefabVariant": null,
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": null,
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 1263.72802734375,
+        "y": -0.039000000804662704,
+        "z": 208.17999267578125
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": -25,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "mesh": null,
+      "materials": [],
+      "colliders": [],
+      "IsNPC": false,
+      "isCreateAsEmpty": false,
+      "Rigidbody": {
+        "Type": 1,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezeRotX": false,
+        "FreezePosY": false,
+        "FreezeRotY": false,
+        "FreezePosZ": false,
+        "FreezeRotZ": false
+      },
+      "ecaScripts": [],
+      "ecaProps": {
+        "CustomLevelObject": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "FightingEntity": {},
+        "AimableEntity": {},
+        "4n7b3q2d7n2-mx7gcg11-bpy9npvnyij~AngkotVehicleState": {
+          "maxPassengers": 7,
+          "currentPassengers": 0,
+          "destA": 0,
+          "destB": 0,
+          "destC": 0,
+          "destD": 0,
+          "activeTerminalId": -1
+        }
+      },
+      "propsData": {},
+      "entityVersion": 3
     },
     {
       "_entityName": "Route A",
@@ -614,8 +1176,8 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "position": {
-                "x": -0.4019968807697296,
-                "y": -0.5580155849456787,
+                "x": -0.4019934833049774,
+                "y": -0.558013916015625,
                 "z": 0
               },
               "scale": {
@@ -703,8 +1265,8 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "position": {
-                "x": -0.3000018298625946,
-                "y": -0.000013209879398345947,
+                "x": -0.29999497532844543,
+                "y": -0.000009864568710327148,
                 "z": 0
               },
               "scale": {
@@ -790,8 +1352,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -0.09999958425760269,
-                "y": -0.000015217810869216919,
+                "x": -0.09999272227287292,
+                "y": -0.00001187250018119812,
                 "z": 0
               },
               "scale": {
@@ -968,8 +1530,8 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": 0.3000049293041229,
-                "y": -0.000019244849681854248,
+                "x": 0.3000083565711975,
+                "y": -0.000017568469047546387,
                 "z": 0
               },
               "scale": {
@@ -1093,7 +1655,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 43,
+              "tempIndex": 16,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -1162,13 +1724,16 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "position": {
-                "x": 0.02126423269510269,
-                "y": 0.035885751247406006,
-                "z": 0.6087477803230286
+                "x": 0.02100853994488716,
+                "y": 0.03598356246948242,
+                "z": 0.609000027179718
               },
               "scale": {
                 "x": 1,
@@ -1200,7 +1765,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 44,
+              "tempIndex": 17,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -1308,9 +1873,9 @@
           "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
-            "x": 8.830810546875,
+            "x": 8.8310546875,
             "y": -0.039000000804662704,
-            "z": 190.77789306640625
+            "z": 190.7779998779297
           },
           "scale": {
             "x": 4,
@@ -2061,7 +2626,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 45,
+              "tempIndex": 18,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -2133,7 +2698,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "position": {
                 "x": 0.02126423269510269,
                 "y": 0.035885751247406006,
@@ -2169,7 +2737,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 46,
+              "tempIndex": 19,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -3032,7 +3600,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 47,
+              "tempIndex": 20,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3104,7 +3672,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "position": {
                 "x": 0.02126423269510269,
                 "y": 0.035885751247406006,
@@ -3140,7 +3711,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 48,
+              "tempIndex": 21,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -4003,7 +4574,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 49,
+              "tempIndex": 22,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -4075,7 +4646,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "position": {
                 "x": 0.02126423269510269,
                 "y": 0.035885751247406006,
@@ -4111,7 +4685,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 50,
+              "tempIndex": 23,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -4395,7 +4969,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 51,
+          "tempIndex": 24,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -4477,7 +5051,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 52,
+          "tempIndex": 25,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -4561,7 +5135,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 53,
+          "tempIndex": 26,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
