@@ -2,42 +2,45 @@ import "StdLibrary.fcc" as StdLib
 import "Hud.fcc" as HudLib
 import "Player.fcc" as PlayerLib
 import "Convert.fcc" as ConvertLib
+import "Strings.fcc" as StringLib
 import "List.fcc" as ListLib
 import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
 
 [platform_client]
 graph PassengersHUD {
+    maxSlots int = 12
     localPlayer entity<Player> = nil
     hudUI entity<CustomUI> = nil
     isInitializingHUD bool = false
     isHUDReady bool = false
-    // A B C D just for naming variables (it represent 1 - 4)
-    pendingTerminalACount int = -1
-    pendingTerminalBCount int = -1
-    pendingTerminalCCount int = -1
-    pendingTerminalDCount int = -1
+    hasSentHUDReady bool = false
+
+    pendingTerminalCounts List<int> = List<int>{}
     hasPendingVehicleUpdate bool = false
     pendingCurrentPassengers int = 0
     pendingMaxPassengers int = 7
-    pendingDropA int = 0
-    pendingDropB int = 0
-    pendingDropC int = 0
-    pendingDropD int = 0
-    passengerAmountText entity<UIWidgetLabel> = nil
-    terminalAWaitingText entity<UIWidgetLabel> = nil
-    terminalADropText entity<UIWidgetLabel> = nil
-    terminalBWaitingText entity<UIWidgetLabel> = nil
-    terminalBDropText entity<UIWidgetLabel> = nil
-    terminalCWaitingText entity<UIWidgetLabel> = nil
-    terminalCDropText entity<UIWidgetLabel> = nil
-    terminalDWaitingText entity<UIWidgetLabel> = nil
-    terminalDDropText entity<UIWidgetLabel> = nil
-    terminalANameText entity<UIWidgetLabel> = nil
-    terminalBNameText entity<UIWidgetLabel> = nil
-    terminalCNameText entity<UIWidgetLabel> = nil
-    terminalDNameText entity<UIWidgetLabel> = nil
+    pendingDropCountsCsv string = ""
 
+    panelWidget entity<UIWidget> = nil
+    // The authored 128px panel covers the four base terminal rows (A-D).
+    baseTerminalCount int = 4
+    basePanelAnchorPos Vector3 = Vector3{0, 0, 0}
+    rowStepHeight float = 16.0
+
+    passengerAmountText entity<UIWidgetLabel> = nil
+    terminalRows List<entity<UIWidget>> = List<entity<UIWidget>>{}
+    terminalWaitingTexts List<entity<UIWidgetLabel>> = List<entity<UIWidgetLabel>>{}
+    terminalDropTexts List<entity<UIWidgetLabel>> = List<entity<UIWidgetLabel>>{}
+    terminalNameTexts List<entity<UIWidgetLabel>> = List<entity<UIWidgetLabel>>{}
+    terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"}
+
+    activeRouteId int = 0
+    activeTerminalCount int = 4
     pendingRouteId int = -1
+    pendingTerminalCount int = 4
+
+    basePanelSize Vector2 = Vector2{0, 0}
 
     func SetLabel(label entity<UIWidgetLabel>, content string, color Color) {
         if label == nil {
@@ -54,33 +57,170 @@ graph PassengersHUD {
         }
     }
 
-    func ApplyVehiclePassengerUpdate(currentPassengers int, maxPassengers int, dropA int, dropB int, dropC int, dropD int) {
+    func SetRowVisible(row entity<UIWidget>, visible bool) {
+        if row != nil {
+            row<UIWidget>.IsVisible = visible
+        }
+    }
+
+    func GetRouteEntity(targetRouteId int) entity<Entity> {
+        if targetRouteId == 0 {
+            return EResSceneOldBermuda.RouteA as entity<Entity>
+        }
+        if targetRouteId == 1 {
+            return EResSceneOldBermuda.RouteB as entity<Entity>
+        }
+        return nil
+    }
+
+    func GetRouteTerminalCount(targetRouteId int) int {
+        var result int = 4
+        var routeEntity = GetRouteEntity(targetRouteId)
+        if routeEntity != nil && HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
+            var configuredCount = routeEntity<RouteConfigLib.RouteConfig>.TerminalCount as int
+            if configuredCount > 1 {
+                result = configuredCount
+            }
+        }
+        return result
+    }
+
+    func EnsurePendingTerminalList() {
+        while ListLib.Length(pendingTerminalCounts) < maxSlots {
+            ListLib.Append(pendingTerminalCounts, -1)
+        }
+    }
+
+    func SetPendingTerminalCount(terminalId int, waitingCount int) {
+        if terminalId < 0 || terminalId >= maxSlots {
+            return
+        }
+        EnsurePendingTerminalList()
+        var updated = List<int>{}
+        for i, val in pendingTerminalCounts {
+            if i == terminalId {
+                ListLib.Append(updated, waitingCount)
+            } else {
+                ListLib.Append(updated, val)
+            }
+        }
+        pendingTerminalCounts = updated
+    }
+
+    func SetTerminalWaitingByIndex(terminalId int, waitingCount int) {
+        if terminalId < 0 || terminalId >= activeTerminalCount {
+            return
+        }
+        for i, label in terminalWaitingTexts {
+            if i == terminalId {
+                SetCountLabel(label, waitingCount)
+            }
+        }
+    }
+
+    func ReadDestinationCountFromCsv(destCsv string, destinationId int) int {
+        if destinationId < 0 {
+            return 0
+        }
+        var cursor = 0
+        var tokenIndex = 0
+        var csvLength = StringLib.Length(destCsv)
+        while tokenIndex <= destinationId {
+            var separatorIndex = StringLib.Find(destCsv, ",", cursor)
+            if separatorIndex < 0 {
+                if tokenIndex != destinationId {
+                    return 0
+                }
+                var lastToken = StringLib.Sub(destCsv, cursor, csvLength - cursor)
+                ConvertLib.StringToInt(lastToken, out var lastValue, out var lastValid)
+                if lastValid && lastValue > 0 {
+                    return lastValue
+                }
+                return 0
+            }
+            if tokenIndex == destinationId {
+                var token = StringLib.Sub(destCsv, cursor, separatorIndex - cursor)
+                ConvertLib.StringToInt(token, out var value, out var valid)
+                if valid && value > 0 {
+                    return value
+                }
+                return 0
+            }
+            cursor = separatorIndex + 1
+            tokenIndex += 1
+        }
+        return 0
+    }
+
+    func GetTerminalLetter(targetIndex int) string {
+        for i, letter in terminalLetters {
+            if i == targetIndex {
+                return letter
+            }
+        }
+        return ""
+    }
+
+    func ApplyVehiclePassengerUpdate(currentPassengers int, maxPassengers int, destCountsCsv string) {
         var passengerColor = ColorGet(255, 255, 255)
         if currentPassengers >= maxPassengers {
             passengerColor = ColorGet(255, 0, 0)
         }
         SetLabel(passengerAmountText, ConvertLib.ToString(currentPassengers) + "/" + ConvertLib.ToString(maxPassengers), passengerColor)
-        SetCountLabel(terminalADropText, dropA)
-        SetCountLabel(terminalBDropText, dropB)
-        SetCountLabel(terminalCDropText, dropC)
-        SetCountLabel(terminalDDropText, dropD)
-    }
 
-    func UpdateRouteTerminalNames(routeId int) {
-        if routeId == 0 {
-            SetLabel(terminalANameText, "1A", ColorGet(255, 255, 255))
-            SetLabel(terminalBNameText, "1B", ColorGet(255, 255, 255))
-            SetLabel(terminalCNameText, "1C", ColorGet(255, 255, 255))
-            SetLabel(terminalDNameText, "1D", ColorGet(255, 255, 255))
-        } else if routeId == 1 {
-            SetLabel(terminalANameText, "2A", ColorGet(255, 255, 255))
-            SetLabel(terminalBNameText, "2B", ColorGet(255, 255, 255))
-            SetLabel(terminalCNameText, "2C", ColorGet(255, 255, 255))
-            SetLabel(terminalDNameText, "2D", ColorGet(255, 255, 255))
+        for i, dropLabel in terminalDropTexts {
+            SetCountLabel(dropLabel, ReadDestinationCountFromCsv(destCountsCsv, i))
         }
     }
 
+    func UpdatePanelHeight(resolvedCount int) {
+        if panelWidget == nil || basePanelSize.Y <= 0.0 {
+            return
+        }
+        var rowDiff = resolvedCount - baseTerminalCount
+        var deltaHeight = (rowDiff as float) * rowStepHeight
+        var targetHeight = basePanelSize.Y + deltaHeight
+        if targetHeight < 60.0 {
+            targetHeight = 60.0
+        }
+
+        var pivotY = panelWidget<UIWidget>.Pivot.Y
+        var offsetY = deltaHeight * (1.0 - pivotY)
+        panelWidget<UIWidget>.Size = Vector2{basePanelSize.X, targetHeight}
+        panelWidget<UIWidget>.AnchorPosition = Vector3{basePanelAnchorPos.X, basePanelAnchorPos.Y - offsetY, basePanelAnchorPos.Z}
+    }
+
+    func UpdateRouteTerminalNames(routeId int, terminalCount int) {
+        var resolvedCount = terminalCount
+        if resolvedCount <= 0 {
+            resolvedCount = GetRouteTerminalCount(routeId)
+        }
+        if resolvedCount > maxSlots {
+            resolvedCount = maxSlots
+        }
+        if resolvedCount < 2 {
+            resolvedCount = 2
+        }
+
+        activeRouteId = routeId
+        activeTerminalCount = resolvedCount
+        var routePrefix = ConvertLib.ToString(routeId + 1)
+
+        for i, row in terminalRows {
+            SetRowVisible(row, i < resolvedCount)
+        }
+        for i, nameLabel in terminalNameTexts {
+            if i < resolvedCount {
+                SetLabel(nameLabel, routePrefix + GetTerminalLetter(i), ColorGet(255, 255, 255))
+            }
+        }
+        UpdatePanelHeight(resolvedCount)
+    }
+
     func SendHUDReady() {
+        if hasSentHUDReady {
+            return
+        }
         if localPlayer == nil {
             localPlayer = GetLocalPlayer()
         }
@@ -89,8 +229,8 @@ graph PassengersHUD {
         }
         var params = List<object>{}
         ListLib.Append(params, localPlayer)
-        // Refresh all terminal counts whenever the HUD becomes visible.
         BroadcastCustomEvent(OnClientHUDReady, PlatformType.Server, params)
+        hasSentHUDReady = true
     }
 
     async func ApplyHUDVisibility(isVisible bool) {
@@ -104,9 +244,15 @@ graph PassengersHUD {
             return
         }
         hudUI<CustomUI>.IsVisible = isVisible
-        if isVisible {
-            SendHUDReady()
-        }
+    }
+
+    func AddTerminalRow(row entity<UIWidget>, nameLabel entity<UIWidgetLabel>, waitingLabel entity<UIWidgetLabel>, dropLabel entity<UIWidgetLabel>) {
+        ListLib.Append(terminalRows, row)
+        ListLib.Append(terminalNameTexts, nameLabel)
+        ListLib.Append(terminalWaitingTexts, waitingLabel)
+        ListLib.Append(terminalDropTexts, dropLabel)
+        SetCountLabel(waitingLabel, 0)
+        SetCountLabel(dropLabel, 0)
     }
 
     async func InitHUD() {
@@ -114,13 +260,14 @@ graph PassengersHUD {
             return
         }
         isInitializingHUD = true
+        EnsurePendingTerminalList()
+
         while localPlayer == nil {
             localPlayer = GetLocalPlayer()
             if localPlayer == nil {
                 wait WaitForMillisecond(100)
             }
         }
-
         while hudUI == nil {
             CreateCustomUIClient(out var createdHUD, EResUI.PassengerHUD)
             hudUI = createdHUD
@@ -131,68 +278,93 @@ graph PassengersHUD {
         hudUI<CustomUI>.IsVisible = false
 
         passengerAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.PassengerAmountText) as entity<UIWidgetLabel>
-        terminalAWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalAWaitingAmount) as entity<UIWidgetLabel>
-        terminalADropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalADropAmount) as entity<UIWidgetLabel>
-        terminalBWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBWaitingAmount) as entity<UIWidgetLabel>
-        terminalBDropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBDropAmount) as entity<UIWidgetLabel>
-        terminalCWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCWaitingAmount) as entity<UIWidgetLabel>
-        terminalCDropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCDropAmount) as entity<UIWidgetLabel>
-        terminalDWaitingText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDWaitingAmount) as entity<UIWidgetLabel>
-        terminalDDropText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDDropAmount) as entity<UIWidgetLabel>
-        
-        //Temporary later will be fixed by MCP (Terminal Name Text)
-        var panel = GetChildByName(hudUI, "Panel")
-        var textGroup = GetChildByName(panel, "TextGroup")
+        panelWidget = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.Panel) as entity<UIWidget>
+        if panelWidget != nil {
+            basePanelSize = panelWidget<UIWidget>.Size
+            basePanelAnchorPos = panelWidget<UIWidget>.AnchorPosition
+        }
 
-        var termA = GetChildByName(textGroup, "TerminalAInfoText")
-        var termB = GetChildByName(textGroup, "TerminalBInfoText")
-        var termC = GetChildByName(textGroup, "TerminalCInfoText")
-        var termD = GetChildByName(textGroup, "TerminalDInfoText")
-        
-        terminalANameText = GetChildren(termA)[0] as entity<UIWidgetLabel>
-        terminalBNameText = GetChildren(termB)[0] as entity<UIWidgetLabel>
-        terminalCNameText = GetChildren(termC)[0] as entity<UIWidgetLabel>
-        terminalDNameText = GetChildren(termD)[0] as entity<UIWidgetLabel>
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalAInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalANameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalAWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalADropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalEInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalENameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalEWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalEDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalFInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalFNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalFWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalFDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalGInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalGNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalGWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalGDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalHInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalHNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalHWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalHDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalIInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalINameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalIWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalIDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalJInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalJNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalJWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalJDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalKInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalKNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalKWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalKDropAmount) as entity<UIWidgetLabel>)
+        AddTerminalRow(
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLInfoText) as entity<UIWidget>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLNameText) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLWaitingAmount) as entity<UIWidgetLabel>,
+            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLDropAmount) as entity<UIWidgetLabel>)
 
         SetLabel(passengerAmountText, "0/7", ColorGet(255, 255, 255))
-        SetCountLabel(terminalAWaitingText, 0)
-        SetCountLabel(terminalADropText, 0)
-        SetCountLabel(terminalBWaitingText, 0)
-        SetCountLabel(terminalBDropText, 0)
-        SetCountLabel(terminalCWaitingText, 0)
-        SetCountLabel(terminalCDropText, 0)
-        SetCountLabel(terminalDWaitingText, 0)
-        SetCountLabel(terminalDDropText, 0)
-
         isHUDReady = true
-        if pendingTerminalACount >= 0 {
-            SetCountLabel(terminalAWaitingText, pendingTerminalACount)
-            pendingTerminalACount = -1
+        for i, pendingCount in pendingTerminalCounts {
+            if pendingCount >= 0 {
+                SetTerminalWaitingByIndex(i, pendingCount)
+                SetPendingTerminalCount(i, -1)
+            }
         }
-        if pendingTerminalBCount >= 0 {
-            SetCountLabel(terminalBWaitingText, pendingTerminalBCount)
-            pendingTerminalBCount = -1
-        }
-        if pendingTerminalCCount >= 0 {
-            SetCountLabel(terminalCWaitingText, pendingTerminalCCount)
-            pendingTerminalCCount = -1
-        }
-        if pendingTerminalDCount >= 0 {
-            SetCountLabel(terminalDWaitingText, pendingTerminalDCount)
-            pendingTerminalDCount = -1
-        }
-        if hasPendingVehicleUpdate {
-            ApplyVehiclePassengerUpdate(pendingCurrentPassengers, pendingMaxPassengers, pendingDropA, pendingDropB, pendingDropC, pendingDropD)
-            hasPendingVehicleUpdate = false
-        }
-
-        UpdateRouteTerminalNames(0)
+        var defaultTerminalCount = GetRouteTerminalCount(0)
+        UpdateRouteTerminalNames(0, defaultTerminalCount)
         if pendingRouteId >= 0 {
-            UpdateRouteTerminalNames(pendingRouteId)
+            UpdateRouteTerminalNames(pendingRouteId, pendingTerminalCount)
             pendingRouteId = -1
         }
-
+        if hasPendingVehicleUpdate {
+            ApplyVehiclePassengerUpdate(pendingCurrentPassengers, pendingMaxPassengers, pendingDropCountsCsv)
+            hasPendingVehicleUpdate = false
+        }
         isInitializingHUD = false
+        SendHUDReady()
     }
 
     event OnAwake() {
@@ -205,49 +377,30 @@ graph PassengersHUD {
 
     event OnTerminalUpdated(terminalId int, waitingCount int) {
         if !isHUDReady {
-            if terminalId == 0 {
-                pendingTerminalACount = waitingCount
-            } else if terminalId == 1 {
-                pendingTerminalBCount = waitingCount
-            } else if terminalId == 2 {
-                pendingTerminalCCount = waitingCount
-            } else if terminalId == 3 {
-                pendingTerminalDCount = waitingCount
-            }
+            SetPendingTerminalCount(terminalId, waitingCount)
             if !isInitializingHUD {
                 start InitHUD()
             }
             return
         }
-        if terminalId == 0 {
-            SetCountLabel(terminalAWaitingText, waitingCount)
-        } else if terminalId == 1 {
-            SetCountLabel(terminalBWaitingText, waitingCount)
-        } else if terminalId == 2 {
-            SetCountLabel(terminalCWaitingText, waitingCount)
-        } else if terminalId == 3 {
-            SetCountLabel(terminalDWaitingText, waitingCount)
-        }
+        SetTerminalWaitingByIndex(terminalId, waitingCount)
     }
 
-    event OnVehiclePassengerUpdated(targetPlayer entity<Entity>, currentPassengers int, maxPassengers int, dropA int, dropB int, dropC int, dropD int) {
+    event OnVehiclePassengerUpdated(targetPlayer entity<Entity>, currentPassengers int, maxPassengers int, destCountsCsv string) {
         if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
             return
         }
         if !isHUDReady {
             pendingCurrentPassengers = currentPassengers
             pendingMaxPassengers = maxPassengers
-            pendingDropA = dropA
-            pendingDropB = dropB
-            pendingDropC = dropC
-            pendingDropD = dropD
+            pendingDropCountsCsv = destCountsCsv
             hasPendingVehicleUpdate = true
             if !isInitializingHUD {
                 start InitHUD()
             }
             return
         }
-        ApplyVehiclePassengerUpdate(currentPassengers, maxPassengers, dropA, dropB, dropC, dropD)
+        ApplyVehiclePassengerUpdate(currentPassengers, maxPassengers, destCountsCsv)
     }
 
     event OnPassengerHUDVisibilityChanged(targetPlayer entity<Entity>, isVisible bool) {
@@ -261,13 +414,15 @@ graph PassengersHUD {
         if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
             return
         }
+        var terminalCount = GetRouteTerminalCount(routeId)
         if !isHUDReady {
             pendingRouteId = routeId
+            pendingTerminalCount = terminalCount
             if !isInitializingHUD {
                 start InitHUD()
             }
             return
         }
-        UpdateRouteTerminalNames(routeId)
+        UpdateRouteTerminalNames(routeId, terminalCount)
     }
 }

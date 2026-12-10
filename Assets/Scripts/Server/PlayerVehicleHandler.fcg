@@ -1,39 +1,137 @@
 import "StdLibrary.fcc" as StdLib
 import "LevelObject.fcc" as LevelObjectLib
 import "Player.fcc" as PlayerLib
+import "Convert.fcc" as ConvertLib
+import "Strings.fcc" as StringLib
 import "List.fcc" as ListLib
 import "EditorGenLib.fcc" as EditorLib
 import "../../../Assets/Scripts/AngkotVehicleState.fcc" as AngkotVehicleStateLib
+import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
 
 [platform_server]
 graph PlayerVehicleHandler {
-    func InitializeVehicleState(vehicle entity<Vehicle>) {
+    activeVehicle entity<Vehicle> = nil
+    activeVehicleTerminalCount int = 4
+
+    func CreateZeroDestCsv(count int) string {
+        var result = ""
+        var i = 0
+        while i < count {
+            if i > 0 {
+                result = result + ","
+            }
+            result = result + "0"
+            i += 1
+        }
+        return result
+    }
+
+    func GetPlayerRouteId(player entity<Player>) int {
+        var routeId = 0
+        if player != nil && HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
+        }
+        return routeId
+    }
+
+    func GetRouteTerminalCount(routeId int) int {
+        var terminalCount = 4
+        var route entity<Entity> = nil
+        if routeId == 0 {
+            route = EResSceneOldBermuda.RouteA as entity<Entity>
+        }
+        if route != nil && HasComponent(route, typeof(RouteConfigLib.RouteConfig)) {
+            var configuredCount = route<RouteConfigLib.RouteConfig>.TerminalCount as int
+            if configuredCount > 1 {
+                terminalCount = configuredCount
+            }
+        }
+        return terminalCount
+    }
+
+    func ReadDestinationCountFromCsv(destCsv string, destinationId int) int {
+        if destinationId < 0 {
+            return 0
+        }
+        var cursor = 0
+        var tokenIndex = 0
+        var csvLength = StringLib.Length(destCsv)
+        while tokenIndex <= destinationId {
+            var separatorIndex = StringLib.Find(destCsv, ",", cursor)
+            if separatorIndex < 0 {
+                if tokenIndex != destinationId {
+                    return 0
+                }
+                var lastToken = StringLib.Sub(destCsv, cursor, csvLength - cursor)
+                ConvertLib.StringToInt(lastToken, out var lastValue, out var lastValid)
+                if lastValid && lastValue > 0 {
+                    return lastValue
+                }
+                return 0
+            }
+            if tokenIndex == destinationId {
+                var token = StringLib.Sub(destCsv, cursor, separatorIndex - cursor)
+                ConvertLib.StringToInt(token, out var value, out var valid)
+                if valid && value > 0 {
+                    return value
+                }
+                return 0
+            }
+            cursor = separatorIndex + 1
+            tokenIndex += 1
+        }
+        return 0
+    }
+
+    func NormalizeDestinationCsv(destCsv string, count int) string {
+        var terminalCount = count
+        if terminalCount < 0 {
+            terminalCount = 0
+        }
+        var normalized = ""
+        var i = 0
+        while i < terminalCount {
+            if i > 0 {
+                normalized = normalized + ","
+            }
+            normalized = normalized + ConvertLib.ToString(ReadDestinationCountFromCsv(destCsv, i))
+            i += 1
+        }
+        return normalized
+    }
+
+    func SerializeDestinationCounts(vehicle entity<Vehicle>, count int) string {
+        if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return CreateZeroDestCsv(count)
+        }
+        return NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, count)
+    }
+
+    func InitializeVehicleState(vehicle entity<Vehicle>, terminalCount int) {
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             AddComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState), out var added)
             if added {
                 vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers = 0
-                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destA = 0
-                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destB = 0
-                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destC = 0
-                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destD = 0
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest = CreateZeroDestCsv(terminalCount)
                 vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = -1
                 vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
             }
         }
-        if HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) && vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers <= 0 {
-            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
+        if HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers <= 0 {
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
+            }
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest = NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, terminalCount)
         }
     }
 
-    func BroadcastVehiclePassengerState(player entity<Player>, vehicle entity<Vehicle>) {
+    func BroadcastVehiclePassengerState(player entity<Player>, vehicle entity<Vehicle>, terminalCount int) {
         var params = List<object>{}
         ListLib.Append(params, player)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers)
-        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destA)
-        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destB)
-        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destC)
-        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.destD)
+        ListLib.Append(params, SerializeDestinationCounts(vehicle, terminalCount))
         BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
     }
 
@@ -44,6 +142,19 @@ graph PlayerVehicleHandler {
         BroadcastCustomEvent(OnPassengerHUDVisibilityChanged, PlatformType.Client, params)
     }
 
+    event OnClientHUDReady(player entity<Entity>) {
+        var owner = thisEntity as entity<Player>
+        if owner == nil || player != (owner as entity<Entity>) {
+            return
+        }
+        if activeVehicle != nil && activeVehicle<Vehicle>.Driver == owner {
+            BroadcastVehiclePassengerState(owner, activeVehicle, activeVehicleTerminalCount)
+            BroadcastPassengerHUDVisibility(owner, true)
+        } else {
+            BroadcastPassengerHUDVisibility(owner, false)
+        }
+    }
+
     async func HandleVehicleEntered(vehicle entity<Vehicle>) {
         wait WaitForMillisecond(100)
         var player = thisEntity as entity<Player>
@@ -51,24 +162,29 @@ graph PlayerVehicleHandler {
             return
         }
 
-        InitializeVehicleState(vehicle)
+        var terminalCount = GetRouteTerminalCount(GetPlayerRouteId(player))
+        activeVehicle = vehicle
+        activeVehicleTerminalCount = terminalCount
+        InitializeVehicleState(vehicle, terminalCount)
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
-        BroadcastVehiclePassengerState(player, vehicle)
+        BroadcastVehiclePassengerState(player, vehicle, terminalCount)
         BroadcastPassengerHUDVisibility(player, true)
     }
 
     async func HandleVehicleLeft(vehicle entity<Vehicle>) {
         wait WaitForMillisecond(100)
         var player = thisEntity as entity<Player>
-        if player == nil {
-            return
-        }
-        if vehicle != nil && vehicle<Vehicle>.Driver == player {
+        if player == nil || (vehicle != nil && vehicle<Vehicle>.Driver == player) {
             return
         }
 
+        if vehicle == nil || activeVehicle == vehicle {
+            activeVehicle = nil
+        }
+
+        var terminalCount = GetRouteTerminalCount(GetPlayerRouteId(player))
         var maxPassengers = 7
         if vehicle != nil && HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             maxPassengers = vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers
@@ -80,10 +196,7 @@ graph PlayerVehicleHandler {
         ListLib.Append(params, player)
         ListLib.Append(params, 0)
         ListLib.Append(params, maxPassengers)
-        ListLib.Append(params, 0)
-        ListLib.Append(params, 0)
-        ListLib.Append(params, 0)
-        ListLib.Append(params, 0)
+        ListLib.Append(params, CreateZeroDestCsv(terminalCount))
         BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
         BroadcastPassengerHUDVisibility(player, false)
     }

@@ -53,6 +53,170 @@
             {
               "id": "z32t7dl4",
               "scriptName": "TerminalDDropAmount"
+            },
+            {
+              "id": "zhowxLj7",
+              "scriptName": "Panel"
+            },
+            {
+              "id": "EloLQvIU",
+              "scriptName": "TerminalANameText"
+            },
+            {
+              "id": "zcmi2k8r",
+              "scriptName": "TerminalBNameText"
+            },
+            {
+              "id": "DTtRi1dH",
+              "scriptName": "TerminalCNameText"
+            },
+            {
+              "id": "V612fQVV",
+              "scriptName": "TerminalDNameText"
+            },
+            {
+              "id": "FqCrF4Fl",
+              "scriptName": "TerminalENameText"
+            },
+            {
+              "id": "PaXLByhZ",
+              "scriptName": "TerminalEWaitingAmount"
+            },
+            {
+              "id": "bgc2RxSD",
+              "scriptName": "TerminalEDropAmount"
+            },
+            {
+              "id": "PSP6Fcii",
+              "scriptName": "TerminalFNameText"
+            },
+            {
+              "id": "pWS7Yhon",
+              "scriptName": "TerminalFWaitingAmount"
+            },
+            {
+              "id": "o3uibOng",
+              "scriptName": "TerminalFDropAmount"
+            },
+            {
+              "id": "QWDcYhxp",
+              "scriptName": "TerminalGNameText"
+            },
+            {
+              "id": "dgrvPwze",
+              "scriptName": "TerminalGWaitingAmount"
+            },
+            {
+              "id": "vYXNJ1gw",
+              "scriptName": "TerminalGDropAmount"
+            },
+            {
+              "id": "bJ3N1ltp",
+              "scriptName": "TerminalHNameText"
+            },
+            {
+              "id": "mZL8AlAZ",
+              "scriptName": "TerminalHWaitingAmount"
+            },
+            {
+              "id": "GnSMjH8R",
+              "scriptName": "TerminalHDropAmount"
+            },
+            {
+              "id": "EJzXVvau",
+              "scriptName": "TerminalINameText"
+            },
+            {
+              "id": "Sv7pH6xa",
+              "scriptName": "TerminalIWaitingAmount"
+            },
+            {
+              "id": "GQhMdk1x",
+              "scriptName": "TerminalIDropAmount"
+            },
+            {
+              "id": "zltWuhFT",
+              "scriptName": "TerminalJNameText"
+            },
+            {
+              "id": "D5m6CWot",
+              "scriptName": "TerminalJWaitingAmount"
+            },
+            {
+              "id": "VLWtMbAN",
+              "scriptName": "TerminalJDropAmount"
+            },
+            {
+              "id": "qni9xx5c",
+              "scriptName": "TerminalKNameText"
+            },
+            {
+              "id": "mE0SzRtk",
+              "scriptName": "TerminalKWaitingAmount"
+            },
+            {
+              "id": "Ddr3gT9g",
+              "scriptName": "TerminalKDropAmount"
+            },
+            {
+              "id": "WlYcqxSq",
+              "scriptName": "TerminalLNameText"
+            },
+            {
+              "id": "GPUYwjVv",
+              "scriptName": "TerminalLWaitingAmount"
+            },
+            {
+              "id": "CWiLWGWf",
+              "scriptName": "TerminalLDropAmount"
+            },
+            {
+              "id": "uZrbbzAG",
+              "scriptName": "TerminalAInfoText"
+            },
+            {
+              "id": "c97W655B",
+              "scriptName": "TerminalBInfoText"
+            },
+            {
+              "id": "Nh911hTv",
+              "scriptName": "TerminalCInfoText"
+            },
+            {
+              "id": "QXAf5GTg",
+              "scriptName": "TerminalDInfoText"
+            },
+            {
+              "id": "kD0xtrzN",
+              "scriptName": "TerminalEInfoText"
+            },
+            {
+              "id": "Gbr4XBpB",
+              "scriptName": "TerminalFInfoText"
+            },
+            {
+              "id": "J4huX0Ax",
+              "scriptName": "TerminalGInfoText"
+            },
+            {
+              "id": "acEIvteb",
+              "scriptName": "TerminalHInfoText"
+            },
+            {
+              "id": "mtRQZNAT",
+              "scriptName": "TerminalIInfoText"
+            },
+            {
+              "id": "vL5MY8VC",
+              "scriptName": "TerminalJInfoText"
+            },
+            {
+              "id": "DI7WV4PV",
+              "scriptName": "TerminalKInfoText"
+            },
+            {
+              "id": "ePEXpGIO",
+              "scriptName": "TerminalLInfoText"
             }
           ]
         },
@@ -209,6 +373,34 @@
             {
               "id": "Je44nnhM",
               "scriptName": "RouteA"
+            },
+            {
+              "id": "Gj2QPU9V",
+              "scriptName": "RouteB"
+            },
+            {
+              "id": "dg1m1Ynx",
+              "scriptName": "RouteBTerminalATrigger"
+            },
+            {
+              "id": "A3Fqd92M",
+              "scriptName": "RouteBTerminalADropOffPoint"
+            },
+            {
+              "id": "XJHAdHMo",
+              "scriptName": "RouteBTerminalAPassengerWaitingPointA"
+            },
+            {
+              "id": "DKJP3csJ",
+              "scriptName": "RouteBTerminalAPassengerWaitingPointB"
+            },
+            {
+              "id": "LBCJps8g",
+              "scriptName": "RouteBTerminalAPassengerWaitingPointC"
+            },
+            {
+              "id": "Q0HgEUSI",
+              "scriptName": "RouteBTerminalAPassengerWaitingPointD"
             }
           ]
         }

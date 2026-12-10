@@ -1,5 +1,6 @@
 component RouteConfig {
     RouteId int = 0
+    TerminalCount int = 4
     CoinPerPassenger int = 10
     RouteBonusCoins int = 30
     FamePerRoute int = 100
