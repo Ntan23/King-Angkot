@@ -11,6 +11,7 @@ import "EditorGenLib.fcc" as EditorLib
 import Res from "EditorGenLib.fcc"
 import "../../../Assets/Scripts/AngkotVehicleState.fcc" as AngkotVehicleStateLib
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
 
 [platform_server]
 graph PassengerSystem_Server {
@@ -20,6 +21,8 @@ graph PassengerSystem_Server {
     terminalId int = -1
     // Total terminals in the active route (loaded from RouteConfig.TerminalCount)
     terminalCount int = 0
+    // Reserve one HUD index range per route (the HUD supports up to 12 rows per route).
+    queueRouteStride int = 12
     terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
     // Waiting points belonging to this terminal
     waitingPoints List<entity> = List<entity>{}
@@ -37,18 +40,21 @@ graph PassengerSystem_Server {
     maxWaitingPassengers int = 0
 
     func BroadcastTerminalUpdatedEvent() {
+        if terminalId < 0 || !thisEntity<Entity>.ActiveInHierarchy {
+            return
+        }
         var params = List<object>{}
-        ListLib.Append(params, terminalId)
+        ListLib.Append(params, routeId * queueRouteStride + terminalId)
         ListLib.Append(params, CountWaitingPassengers())
         BroadcastCustomEvent(OnTerminalUpdated, PlatformType.Client, params)
     }
 
     func SendTerminalUpdatedEventToPlayerEvent(player entity<Entity>) {
-        if terminalId < 0 || player == nil {
+        if terminalId < 0 || player == nil || !thisEntity<Entity>.ActiveInHierarchy {
             return
         }
         var params = List<object>{}
-        ListLib.Append(params, terminalId)
+        ListLib.Append(params, routeId * queueRouteStride + terminalId)
         ListLib.Append(params, CountWaitingPassengers())
         BroadcastCustomEvent(OnTerminalUpdated, PlatformType.Client, params)
     }
@@ -61,14 +67,19 @@ graph PassengerSystem_Server {
     }
 
     func SendVehiclePassengerUpdatedEvent(vehicle entity<Vehicle>, driver entity<Player>) {
-        if driver == nil {
+        if driver == nil || !HasComponent(driver, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return
+        }
+        var playerRouteId = driver<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
+        var playerTerminalCount = GetRouteTerminalCount(playerRouteId)
+        if playerTerminalCount < 1 {
             return
         }
         var params = List<object>{}
         ListLib.Append(params, driver)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers)
-        ListLib.Append(params, SerializeDestinationCounts(vehicle, GetRouteTerminalCount(routeId)))
+        ListLib.Append(params, SerializeDestinationCounts(vehicle, playerTerminalCount))
         BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
     }
 
@@ -160,34 +171,48 @@ graph PassengerSystem_Server {
     }
 
     func GetRouteTerminalCount(targetRouteId int) int {
-        var result int = 4
+        var result int = 0
         var routeEntity = GetRouteEntity(targetRouteId)
         if routeEntity != nil && HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
             var configuredCount int = routeEntity<RouteConfigLib.RouteConfig>.TerminalCount as int
-            if configuredCount > 1 {
+            if configuredCount > 0 {
                 result = configuredCount
             }
         }
         return result
     }
 
+    func GetPlayerActiveRouteId(player entity<Player>) int {
+        if player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return -1
+        }
+        var progress = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+        return progress
+    }
 
     func SetupWaitingPoints() {
         ListLib.Clear(waitingPoints)
-        if routeId == 0 {
-            var waitingSlotLetters = List<string>{"A", "B", "C", "D"}
-            for i, slotLetter in waitingSlotLetters {
-                var point = GetTerminalEntity(routeId, terminalId, "PassengerWaitingPoint" + slotLetter)
-                if point != nil {
-                    ListLib.Append(waitingPoints, point)
-                }
+        if routeId < 0 || !thisEntity<Entity>.ActiveInHierarchy {
+            return
+        }
+        var waitingSlotLetters = List<string>{"A", "B", "C", "D"}
+        for i, slotLetter in waitingSlotLetters {
+            var point = GetTerminalEntity(routeId, terminalId, "PassengerWaitingPoint" + slotLetter)
+            if point != nil && point<Entity>.ActiveInHierarchy {
+                ListLib.Append(waitingPoints, point)
             }
         }
     }
 
     func SpawnPassenger(point entity<Transform>) entity<NPC> {
         InstantiatePrefab(out var createdPassenger, EResPrefab.PassengerPrefab, false)
+        if createdPassenger == nil {
+            return nil
+        }
         var passenger = createdPassenger as entity<NPC>
+        if passenger == nil {
+            return nil
+        }
         passenger<Transform>.Position = point<Transform>.Position
         passenger<Transform>.Rotation = Vector3{0, point<Transform>.Rotation.Y, 0}
         return passenger
@@ -332,7 +357,7 @@ graph PassengerSystem_Server {
     func FindRandomEmptyWaitingSlot() int {
         var emptySlots = List<int>{}
         for slotIndex, passenger in waitingPassengers {
-            if passenger == nil {
+            if passenger == nil && slotIndex < ListLib.Length(waitingPoints) && waitingPoints[slotIndex] != nil && waitingPoints[slotIndex]<Entity>.ActiveInHierarchy {
                 ListLib.Append(emptySlots, slotIndex)
             }
         }
@@ -346,11 +371,25 @@ graph PassengerSystem_Server {
     func CountWaitingPassengers() int {
         var waitingCount = 0
         for slotIndex, passenger in waitingPassengers {
-            if passenger != nil && passengerStates[passenger] == 0 {
+            if passenger != nil && passenger<Entity>.ActiveInHierarchy && passengerStates[passenger] == 0 {
                 waitingCount += 1
             }
         }
         return waitingCount
+    }
+
+    func ClearInactiveWaitingPassengerSlots() {
+        for slotIndex, passenger in waitingPassengers {
+            if passenger != nil && !passenger<Entity>.ActiveInHierarchy {
+                waitingPassengers[slotIndex] = nil
+                if MapLib.ContainKey(passengerStates, passenger) {
+                    MapLib.Remove(passengerStates, passenger)
+                }
+                if MapLib.ContainKey(reservedByVehicle, passenger) {
+                    MapLib.Remove(reservedByVehicle, passenger)
+                }
+            }
+        }
     }
 
     func HasReservedPassengers() bool {
@@ -364,6 +403,13 @@ graph PassengerSystem_Server {
 
     // Verifies the vehicle is still parked in the same arrival session before processing the next step
     func IsCurrentArrival(vehicle entity<Vehicle>, currentTerminalId int, generation int) bool {
+        if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return false
+        }
+        var driver = vehicle<Vehicle>.Driver
+        if GetPlayerActiveRouteId(driver) != routeId {
+            return false
+        }
         return vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId &&
             MapLib.ContainKey(arrivalGeneration, vehicle) && arrivalGeneration[vehicle] == generation
     }
@@ -383,6 +429,10 @@ graph PassengerSystem_Server {
         while true {
             var intervalMilliseconds = MathLib.RandomInt(15000, 20001)
             wait WaitForMillisecond(intervalMilliseconds)
+            if !thisEntity<Entity>.ActiveInHierarchy {
+                continue
+            }
+            ClearInactiveWaitingPassengerSlots()
             if activeVehicleCount > 0 || HasReservedPassengers() {
                 continue
             }
@@ -395,11 +445,17 @@ graph PassengerSystem_Server {
             maxWaitingPassengers = MathLib.RandomInt(0, ListLib.Length(waitingPoints) + 1)
             var spawnedCount = 0
             while spawnedCount < maxWaitingPassengers {
+                if !thisEntity<Entity>.ActiveInHierarchy {
+                    break
+                }
                 var emptySlot = FindRandomEmptyWaitingSlot()
                 if emptySlot < 0 {
                     break
                 }
                 var passenger = SpawnPassenger(waitingPoints[emptySlot] as entity<Transform>)
+                if passenger == nil {
+                    break
+                }
                 waitingPassengers[emptySlot] = passenger
                 passengerStates[passenger] = 0
                 spawnedCount += 1
@@ -502,6 +558,9 @@ graph PassengerSystem_Server {
     }
 
     event OnGameStart() {
+        if !thisEntity<Entity>.ActiveInHierarchy {
+            return
+        }
         routeId = ResolveRouteId()
         if routeId < 0 {
             return
@@ -512,6 +571,9 @@ graph PassengerSystem_Server {
             return
         }
         SetupWaitingPoints()
+        if ListLib.Length(waitingPoints) == 0 {
+            return
+        }
         for slotIndex, point in waitingPoints {
             ListLib.Append(waitingPassengers, nil)
         }
@@ -519,11 +581,17 @@ graph PassengerSystem_Server {
         maxWaitingPassengers = MathLib.RandomInt(0, ListLib.Length(waitingPoints) + 1)
         var spawnedCount = 0
         while spawnedCount < maxWaitingPassengers {
+            if !thisEntity<Entity>.ActiveInHierarchy {
+                break
+            }
             var slotIndex = FindRandomEmptyWaitingSlot()
             if slotIndex < 0 {
                 break
             }
             var passenger = SpawnPassenger(waitingPoints[slotIndex] as entity<Transform>)
+            if passenger == nil {
+                break
+            }
             waitingPassengers[slotIndex] = passenger
             passengerStates[passenger] = 0
             spawnedCount += 1
@@ -536,6 +604,9 @@ graph PassengerSystem_Server {
 
     // Starts the unload/board loop when a vehicle with an active driver enters the trigger
     event OnTriggerEnter(target entity<Entity>) {
+        if !thisEntity<Entity>.ActiveInHierarchy {
+            return
+        }
         var currentRouteId = ResolveRouteId()
         var currentTerminalId = ResolveTerminalId()
         if currentRouteId < 0 || currentTerminalId < 0 || !HasComponent(target, typeof(Vehicle)) {
@@ -545,7 +616,12 @@ graph PassengerSystem_Server {
         if vehicle == nil || vehicle<Vehicle>.Driver == nil {
             return
         }
-        terminalCount = GetRouteTerminalCount(currentRouteId)
+        var driver = vehicle<Vehicle>.Driver
+        var playerRouteId = GetPlayerActiveRouteId(driver)
+        if playerRouteId < 0 || playerRouteId != currentRouteId || GetRouteTerminalCount(playerRouteId) < 1 {
+            return
+        }
+        terminalCount = GetRouteTerminalCount(playerRouteId)
         InitializeVehicleState(vehicle)
         if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId {
             return
@@ -558,7 +634,7 @@ graph PassengerSystem_Server {
         }
         arrivalGeneration[vehicle] = generation
         LogInfo("Angkot vehicle entered route " + ConvertLib.ToString(currentRouteId) + " terminal " + ConvertLib.ToString(currentTerminalId))
-        start ProcessVehicle(vehicle, currentRouteId, currentTerminalId, generation)
+        start ProcessVehicle(vehicle, playerRouteId, currentTerminalId, generation)
     }
 
     // Cancels ongoing loops and releases unboarded NPC reservations when the vehicle leaves

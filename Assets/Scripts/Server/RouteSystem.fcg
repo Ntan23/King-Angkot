@@ -19,7 +19,6 @@ graph RouteSystem {
             if !added {
                 return
             }
-            player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = 0
             player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
         }
         if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
@@ -68,7 +67,7 @@ graph RouteSystem {
         if routeId == 1 {
             return EResSceneOldBermuda.RouteB
         }
-        return EResSceneOldBermuda.RouteA
+        return nil
     }
 
     func GetRouteTerminalCount(route entity<Entity>) int {
@@ -79,12 +78,12 @@ graph RouteSystem {
     }
 
     func BroadcastActiveRoute(player entity<Entity>) {
-        if player == nil {
+        if player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
             return
         }
-        var routeId int = 0
-        if HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
-            routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
+        var routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
+        if GetRouteEntity(routeId) == nil {
+            return
         }
         var params = List<object>{}
         ListLib.Append(params, player)
@@ -198,6 +197,9 @@ graph RouteSystem {
             return
         }
         InitializePlayerRoute(player)
+        if GetRouteEntity(routeId) == nil {
+            return
+        }
         player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = routeId
         player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
         BroadcastActiveRoute(targetPlayer)

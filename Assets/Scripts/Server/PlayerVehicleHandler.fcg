@@ -12,7 +12,7 @@ import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressL
 [platform_server]
 graph PlayerVehicleHandler {
     activeVehicle entity<Vehicle> = nil
-    activeVehicleTerminalCount int = 4
+    activeVehicleTerminalCount int = 0
 
     func CreateZeroDestCsv(count int) string {
         var result = ""
@@ -28,22 +28,25 @@ graph PlayerVehicleHandler {
     }
 
     func GetPlayerRouteId(player entity<Player>) int {
-        var routeId = 0
-        if player != nil && HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
-            routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
+        if player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return -1
         }
-        return routeId
+        var progress = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+        return progress
     }
 
     func GetRouteTerminalCount(routeId int) int {
-        var terminalCount = 4
+        var terminalCount = 0
         var route entity<Entity> = nil
         if routeId == 0 {
             route = EResSceneOldBermuda.RouteA as entity<Entity>
         }
+        if routeId == 1 {
+            route = EResSceneOldBermuda.RouteB as entity<Entity>
+        }
         if route != nil && HasComponent(route, typeof(RouteConfigLib.RouteConfig)) {
             var configuredCount = route<RouteConfigLib.RouteConfig>.TerminalCount as int
-            if configuredCount > 1 {
+            if configuredCount > 0 {
                 terminalCount = configuredCount
             }
         }
@@ -148,6 +151,13 @@ graph PlayerVehicleHandler {
             return
         }
         if activeVehicle != nil && activeVehicle<Vehicle>.Driver == owner {
+            var routeId = GetPlayerRouteId(owner)
+            var terminalCount = GetRouteTerminalCount(routeId)
+            if routeId < 0 || terminalCount < 1 {
+                BroadcastPassengerHUDVisibility(owner, false)
+                return
+            }
+            activeVehicleTerminalCount = terminalCount
             BroadcastVehiclePassengerState(owner, activeVehicle, activeVehicleTerminalCount)
             BroadcastPassengerHUDVisibility(owner, true)
         } else {
@@ -162,7 +172,11 @@ graph PlayerVehicleHandler {
             return
         }
 
-        var terminalCount = GetRouteTerminalCount(GetPlayerRouteId(player))
+        var routeId = GetPlayerRouteId(player)
+        var terminalCount = GetRouteTerminalCount(routeId)
+        if routeId < 0 || terminalCount < 1 {
+            return
+        }
         activeVehicle = vehicle
         activeVehicleTerminalCount = terminalCount
         InitializeVehicleState(vehicle, terminalCount)

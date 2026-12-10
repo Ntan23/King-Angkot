@@ -6,6 +6,7 @@ import "Strings.fcc" as StringLib
 import "List.fcc" as ListLib
 import "EditorGenLib.fcc" as EditorLib
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
 
 [platform_client]
 graph PassengersHUD {
@@ -35,10 +36,8 @@ graph PassengersHUD {
     terminalNameTexts List<entity<UIWidgetLabel>> = List<entity<UIWidgetLabel>>{}
     terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"}
 
-    activeRouteId int = 0
-    activeTerminalCount int = 4
-    pendingRouteId int = -1
-    pendingTerminalCount int = 4
+    activeRouteId int = -1
+    activeTerminalCount int = 0
 
     basePanelSize Vector2 = Vector2{0, 0}
 
@@ -74,31 +73,63 @@ graph PassengersHUD {
     }
 
     func GetRouteTerminalCount(targetRouteId int) int {
-        var result int = 4
+        var result int = 0
         var routeEntity = GetRouteEntity(targetRouteId)
         if routeEntity != nil && HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
             var configuredCount = routeEntity<RouteConfigLib.RouteConfig>.TerminalCount as int
-            if configuredCount > 1 {
+            if configuredCount > 0 {
                 result = configuredCount
             }
         }
         return result
     }
 
+    func GetLocalActiveRouteId() int {
+        if localPlayer == nil || !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return -1
+        }
+        var progress = localPlayer<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+        return progress
+    }
+
     func EnsurePendingTerminalList() {
-        while ListLib.Length(pendingTerminalCounts) < maxSlots {
+        while ListLib.Length(pendingTerminalCounts) < maxSlots * 2 {
             ListLib.Append(pendingTerminalCounts, -1)
         }
     }
 
-    func SetPendingTerminalCount(terminalId int, waitingCount int) {
-        if terminalId < 0 || terminalId >= maxSlots {
+    func GetQueueEventRouteId(queueTerminalId int) int {
+        if queueTerminalId < 0 {
+            return -1
+        }
+        var routeId = 0
+        var terminalId = queueTerminalId
+        while terminalId >= maxSlots {
+            terminalId -= maxSlots
+            routeId += 1
+        }
+        return routeId
+    }
+
+    func GetQueueEventTerminalId(queueTerminalId int) int {
+        if queueTerminalId < 0 {
+            return -1
+        }
+        var terminalId = queueTerminalId
+        while terminalId >= maxSlots {
+            terminalId -= maxSlots
+        }
+        return terminalId
+    }
+
+    func SetPendingTerminalCount(queueTerminalId int, waitingCount int) {
+        if queueTerminalId < 0 || queueTerminalId >= maxSlots * 2 {
             return
         }
         EnsurePendingTerminalList()
         var updated = List<int>{}
         for i, val in pendingTerminalCounts {
-            if i == terminalId {
+            if i == queueTerminalId {
                 ListLib.Append(updated, waitingCount)
             } else {
                 ListLib.Append(updated, val)
@@ -191,17 +222,23 @@ graph PassengersHUD {
     }
 
     func UpdateRouteTerminalNames(routeId int, terminalCount int) {
-        var resolvedCount = terminalCount
-        if resolvedCount <= 0 {
-            resolvedCount = GetRouteTerminalCount(routeId)
+        routeId = GetLocalActiveRouteId()
+        if routeId < 0 {
+            return
         }
+        var resolvedCount = GetRouteTerminalCount(routeId)
         if resolvedCount > maxSlots {
             resolvedCount = maxSlots
         }
-        if resolvedCount < 2 {
-            resolvedCount = 2
+        if resolvedCount < 1 {
+            return
         }
 
+        if routeId != activeRouteId {
+            for i, waitingLabel in terminalWaitingTexts {
+                SetCountLabel(waitingLabel, 0)
+            }
+        }
         activeRouteId = routeId
         activeTerminalCount = resolvedCount
         var routePrefix = ConvertLib.ToString(routeId + 1)
@@ -267,6 +304,9 @@ graph PassengersHUD {
             if localPlayer == nil {
                 wait WaitForMillisecond(100)
             }
+        }
+        while !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            wait WaitForMillisecond(100)
         }
         while hudUI == nil {
             CreateCustomUIClient(out var createdHUD, EResUI.PassengerHUD)
@@ -347,17 +387,15 @@ graph PassengersHUD {
 
         SetLabel(passengerAmountText, "0/7", ColorGet(255, 255, 255))
         isHUDReady = true
+        var localRouteId = GetLocalActiveRouteId()
+        UpdateRouteTerminalNames(localRouteId, GetRouteTerminalCount(localRouteId))
         for i, pendingCount in pendingTerminalCounts {
             if pendingCount >= 0 {
-                SetTerminalWaitingByIndex(i, pendingCount)
+                if GetQueueEventRouteId(i) == activeRouteId {
+                    SetTerminalWaitingByIndex(GetQueueEventTerminalId(i), pendingCount)
+                }
                 SetPendingTerminalCount(i, -1)
             }
-        }
-        var defaultTerminalCount = GetRouteTerminalCount(0)
-        UpdateRouteTerminalNames(0, defaultTerminalCount)
-        if pendingRouteId >= 0 {
-            UpdateRouteTerminalNames(pendingRouteId, pendingTerminalCount)
-            pendingRouteId = -1
         }
         if hasPendingVehicleUpdate {
             ApplyVehiclePassengerUpdate(pendingCurrentPassengers, pendingMaxPassengers, pendingDropCountsCsv)
@@ -375,15 +413,22 @@ graph PassengersHUD {
         start InitHUD()
     }
 
-    event OnTerminalUpdated(terminalId int, waitingCount int) {
+    event OnTerminalUpdated(queueTerminalId int, waitingCount int) {
         if !isHUDReady {
-            SetPendingTerminalCount(terminalId, waitingCount)
+            SetPendingTerminalCount(queueTerminalId, waitingCount)
             if !isInitializingHUD {
                 start InitHUD()
             }
             return
         }
-        SetTerminalWaitingByIndex(terminalId, waitingCount)
+        var localRouteId = GetLocalActiveRouteId()
+        if localRouteId < 0 || GetQueueEventRouteId(queueTerminalId) != localRouteId {
+            return
+        }
+        if localRouteId != activeRouteId {
+            UpdateRouteTerminalNames(localRouteId, GetRouteTerminalCount(localRouteId))
+        }
+        SetTerminalWaitingByIndex(GetQueueEventTerminalId(queueTerminalId), waitingCount)
     }
 
     event OnVehiclePassengerUpdated(targetPlayer entity<Entity>, currentPassengers int, maxPassengers int, destCountsCsv string) {
@@ -414,15 +459,15 @@ graph PassengersHUD {
         if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
             return
         }
-        var terminalCount = GetRouteTerminalCount(routeId)
         if !isHUDReady {
-            pendingRouteId = routeId
-            pendingTerminalCount = terminalCount
             if !isInitializingHUD {
                 start InitHUD()
             }
             return
         }
-        UpdateRouteTerminalNames(routeId, terminalCount)
+        var localRouteId = GetLocalActiveRouteId()
+        if localRouteId >= 0 {
+            UpdateRouteTerminalNames(localRouteId, GetRouteTerminalCount(localRouteId))
+        }
     }
 }

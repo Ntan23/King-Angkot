@@ -210,15 +210,15 @@
   },
   "customName": {
     "OnTerminalUpdated": "signal_28417514",
+    "OnVehiclePassengerUpdated": "signal_77808853",
+    "OnClientHUDReady": "signal_90986146",
     "OnPassengerHUDVisibilityChanged": "signal_89836067",
     "OnTerminalStopProcessed": "signal_50978370",
     "OnMoneyBalanceUpdated": "signal_50620582",
     "OnPlayerStatsHUDReady": "signal_17163285",
     "OnPassengerDroppedOff": "signal_37215924",
     "OnFameUpdated": "signal_12485521",
-    "OnRouteUpdated": "signal_23631334",
-    "OnClientHUDReady": "signal_90986146",
-    "OnVehiclePassengerUpdated": "signal_77808853"
+    "OnRouteUpdated": "signal_23631334"
   },
   "children": []
 }
