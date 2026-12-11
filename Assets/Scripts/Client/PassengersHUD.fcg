@@ -254,10 +254,7 @@ graph PassengersHUD {
         UpdatePanelHeight(resolvedCount)
     }
 
-    func SendHUDReady() {
-        if hasSentHUDReady {
-            return
-        }
+    func RequestTerminalCounts() {
         if localPlayer == nil {
             localPlayer = GetLocalPlayer()
         }
@@ -267,6 +264,13 @@ graph PassengersHUD {
         var params = List<object>{}
         ListLib.Append(params, localPlayer)
         BroadcastCustomEvent(OnClientHUDReady, PlatformType.Server, params)
+    }
+
+    func SendHUDReady() {
+        if hasSentHUDReady {
+            return
+        }
+        RequestTerminalCounts()
         hasSentHUDReady = true
     }
 
@@ -405,6 +409,25 @@ graph PassengersHUD {
         SendHUDReady()
     }
 
+    async func RefreshAfterRouteReplication(expectedRouteId int) {
+        if !isHUDReady {
+            start InitHUD()
+            while !isHUDReady {
+                wait WaitForMillisecond(100)
+            }
+        }
+        var waitCount = 0
+        while waitCount < 30 && GetLocalActiveRouteId() != expectedRouteId {
+            wait WaitForMillisecond(100)
+            waitCount += 1
+        }
+        var currentRouteId = GetLocalActiveRouteId()
+        if currentRouteId >= 0 {
+            UpdateRouteTerminalNames(currentRouteId, GetRouteTerminalCount(currentRouteId))
+            RequestTerminalCounts()
+        }
+    }
+
     event OnAwake() {
         start InitHUD()
     }
@@ -414,8 +437,11 @@ graph PassengersHUD {
     }
 
     event OnTerminalUpdated(queueTerminalId int, waitingCount int) {
+        SetPendingTerminalCount(queueTerminalId, waitingCount)
+        var currentRouteId = GetLocalActiveRouteId()
+        if currentRouteId >= 0 {
+        }
         if !isHUDReady {
-            SetPendingTerminalCount(queueTerminalId, waitingCount)
             if !isInitializingHUD {
                 start InitHUD()
             }
@@ -433,6 +459,9 @@ graph PassengersHUD {
 
     event OnVehiclePassengerUpdated(targetPlayer entity<Entity>, currentPassengers int, maxPassengers int, destCountsCsv string) {
         if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+            return
+        }
+        if currentPassengers < 0 {
             return
         }
         if !isHUDReady {
@@ -459,15 +488,6 @@ graph PassengersHUD {
         if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
             return
         }
-        if !isHUDReady {
-            if !isInitializingHUD {
-                start InitHUD()
-            }
-            return
-        }
-        var localRouteId = GetLocalActiveRouteId()
-        if localRouteId >= 0 {
-            UpdateRouteTerminalNames(localRouteId, GetRouteTerminalCount(localRouteId))
-        }
+        start RefreshAfterRouteReplication(routeId)
     }
 }

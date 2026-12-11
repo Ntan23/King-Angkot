@@ -413,7 +413,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -854,7 +857,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "propsData": {
             "activeSelf": true,
             "transform": {
@@ -995,7 +1001,7 @@
     "tagPointers": []
   },
   "IsUIRootLike": true,
-  "layer": 1,
+  "layer": 10,
   "discriminator": "ISceneLike",
   "version": 3,
   "editorLockValue": false,

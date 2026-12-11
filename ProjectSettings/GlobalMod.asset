@@ -74,7 +74,31 @@
     },
     {
       "fileId": "vxd5yw1qhnb-mxcogrti-yf8myfrq0ho",
-      "filePath": "Assets\\Scripts\\PlayerStatsHUD.fcg",
+      "filePath": "Assets\\Scripts\\Client\\PlayerStatsHUD.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    },
+    {
+      "fileId": "xifye8kvr2f-mxio34sh-aujp7gsxy46",
+      "filePath": "Assets\\Scripts\\Client\\ChooseRouteHUD.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    },
+    {
+      "fileId": "rz5z808tlq-mxitdg2h-xq8i6gxa5se",
+      "filePath": "Assets\\Scripts\\Client\\PassengerClient.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    },
+    {
+      "fileId": "1sqg48fniun-mxiwutz5-i97nwhugqr",
+      "filePath": "Assets\\Scripts\\Client\\RouteTerminalCollider.fcg",
       "_tag": {
         "type": "GFileRefer"
       },

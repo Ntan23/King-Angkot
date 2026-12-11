@@ -1,0 +1,50 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "Hud.fcc" as HudLib
+import "List.fcc" as ListLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_client]
+graph RouteSelectionCallbacks {
+    // Add a route by appending its ID and registered select-button widget ID.
+    routeIds List<int> = List<int>{0, 1}
+    routeSelectButtonIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteASelectButton, EResUIChooseRoutePopup.RouteBSelectButton}
+
+    func SendRouteSelectionUIAction(player entity<Player>, action int) {
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, action)
+        BroadcastCustomEvent(OnRouteSelectionUIAction, PlatformType.Client, params)
+    }
+
+    func OnChooseRouteButtonClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        SendRouteSelectionUIAction(player, 0)
+    }
+
+    func OnCloseRoutePopupClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        SendRouteSelectionUIAction(player, 1)
+    }
+
+    func OnRouteCardClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        var popupHUD = thisEntity as entity<CustomUI>
+        if popupHUD == nil {
+            return
+        }
+        for i, routeId in routeIds {
+            var routeButton = GetWidgetFromCustomUI(player, popupHUD, routeSelectButtonIds[i]) as entity<UIWidgetButton>
+            if routeButton == button {
+                var params = List<object>{}
+                ListLib.Append(params, player)
+                ListLib.Append(params, routeId)
+                BroadcastCustomEvent(OnRouteUpdated, PlatformType.Server, params)
+                return
+            }
+        }
+    }
+}

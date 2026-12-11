@@ -1,5 +1,6 @@
 import "StdLibrary.fcc" as StdLib
 import "Player.fcc" as PlayerLib
+import "Camera.fcc" as CameraLib
 import "Economy.fcc" as EconomyLib
 import "List.fcc" as ListLib
 import "Convert.fcc" as ConvertLib
@@ -10,6 +11,30 @@ import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
 
 [platform_server]
 graph RouteSystem {
+    routeAVisibilityLayer int = 14
+    routeBVisibilityLayer int = 15
+
+    async func RefreshPlayerRouteCamera(player entity<Player>) {
+        if player == nil {
+            return
+        }
+        var waitCount = 0
+        while (!HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) || CameraLib.GetCurrentCamera(player) == nil) && waitCount < 100 {
+            wait WaitForMillisecond(100)
+            waitCount += 1
+        }
+        if !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return
+        }
+        var camera = CameraLib.GetCurrentCamera(player)
+        if camera == nil {
+            return
+        }
+        var activeRouteId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+        CameraLib.SetCullingMaskLayer(camera, routeAVisibilityLayer, activeRouteId == 0)
+        CameraLib.SetCullingMaskLayer(camera, routeBVisibilityLayer, activeRouteId == 1)
+    }
+
     func InitializePlayerRoute(player entity<Player>) {
         if player == nil {
             return
@@ -91,12 +116,23 @@ graph RouteSystem {
         BroadcastCustomEvent(OnRouteUpdated, PlatformType.Client, params)
     }
 
+    func BroadcastRouteSwitchCommitted(player entity<Entity>, routeId int) {
+        if player == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, routeId)
+        BroadcastCustomEvent(OnRouteSwitchCommitted, PlatformType.Server, params)
+    }
+
     event OnClientHUDReady(targetPlayer entity<Entity>) {
         var player = thisEntity as entity<Player>
         if player == nil || targetPlayer != (player as entity<Entity>) {
             return
         }
         InitializePlayerRoute(player)
+        start RefreshPlayerRouteCamera(player)
         BroadcastActiveRoute(targetPlayer)
     }
 
@@ -106,6 +142,7 @@ graph RouteSystem {
             return
         }
         InitializePlayerRoute(player)
+        start RefreshPlayerRouteCamera(player)
         var wallet = GetOrCreatePlayerWallet(player)
         if wallet != nil {
             BroadcastMoneyBalance(player, wallet)
@@ -118,6 +155,7 @@ graph RouteSystem {
             return
         }
         InitializePlayerRoute(player)
+        start RefreshPlayerRouteCamera(player)
         var wallet = GetOrCreatePlayerWallet(player)
         BroadcastMoneyBalance(player, wallet)
         BroadcastPlayerFame(player)
@@ -197,11 +235,25 @@ graph RouteSystem {
             return
         }
         InitializePlayerRoute(player)
-        if GetRouteEntity(routeId) == nil {
+        var selectedRoute = GetRouteEntity(routeId)
+        if selectedRoute == nil || !HasComponent(selectedRoute, typeof(RouteConfigLib.RouteConfig)) {
+            return
+        }
+        if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+            return
+        }
+        var requiredFame = selectedRoute<RouteConfigLib.RouteConfig>.UnlockFame as int
+        if player<PlayerFameLib.PlayerFame>.Fame < requiredFame {
+            return
+        }
+        var previousRouteId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+        if previousRouteId == routeId {
             return
         }
         player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = routeId
         player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
+        start RefreshPlayerRouteCamera(player)
+        BroadcastRouteSwitchCommitted(targetPlayer, routeId)
         BroadcastActiveRoute(targetPlayer)
     }
 }

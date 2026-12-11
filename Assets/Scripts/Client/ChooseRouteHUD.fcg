@@ -1,0 +1,297 @@
+import "StdLibrary.fcc" as StdLib
+import "Hud.fcc" as HudLib
+import "Player.fcc" as PlayerLib
+import "Convert.fcc" as ConvertLib
+import "Math.fcc" as MathLib
+import "List.fcc" as ListLib
+import "Map.fcc" as MapLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
+import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
+
+[platform_client]
+graph ChooseRouteHUD {
+    registeredRouteIds List<int> = List<int>{0, 1}
+    // Add routes by appending aligned entries to these registration lists.
+    routeRegistrationNames List<string> = List<string>{"Route A", "Route B"}
+    routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
+    routeGroupWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAGroup, EResUIChooseRoutePopup.RouteBGroup}
+    routeUnlockedWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAUnlockedVersion, EResUIChooseRoutePopup.RouteBUnlockedVersion}
+    routeSelectButtonWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteASelectButton, EResUIChooseRoutePopup.RouteBSelectButton}
+    routeUnlockedLabelWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAUnlockedLabel, EResUIChooseRoutePopup.RouteBUnlockedLabel}
+    routeSelectedWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteASelectedVersion, EResUIChooseRoutePopup.RouteBSelectedVersion}
+    routeSelectedLabelWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteASelectedLabel, EResUIChooseRoutePopup.RouteBSelectedLabel}
+    routeLockedWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteALockedVersion, EResUIChooseRoutePopup.RouteBLockedVersion}
+    routeLockedLabelWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteALockedLabel, EResUIChooseRoutePopup.RouteBLockedLabel}
+    routeFameLabelWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAFameCount, EResUIChooseRoutePopup.RouteBFameCount}
+
+    routeButtonByPlayer Map<entity<Player>, entity<CustomUI>> = Map<entity<Player>, entity<CustomUI>>{}
+    routePopupByPlayer Map<entity<Player>, entity<CustomUI>> = Map<entity<Player>, entity<CustomUI>>{}
+    routeButtonLabelByPlayer Map<entity<Player>, entity<UIWidgetLabel>> = Map<entity<Player>, entity<UIWidgetLabel>>{}
+    routeReadyByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    routeInitializingByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    hubInsideByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    popupOpenByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+
+    func FormatScaledNumber(scaledValue int) string {
+        var formatted = ConvertLib.ToString(scaledValue / 100)
+        var fraction = scaledValue % 100
+        if fraction > 0 {
+            formatted = formatted + "."
+            if fraction < 10 {
+                formatted = formatted + "0"
+            }
+            if fraction % 10 == 0 {
+                formatted = formatted + ConvertLib.ToString(fraction / 10)
+            } else {
+                formatted = formatted + ConvertLib.ToString(fraction)
+            }
+        }
+        return formatted
+    }
+
+    func FormatNumber(value float) string {
+        var isNegative = value < 0
+        var absoluteValue = value
+        if isNegative {
+            absoluteValue = 0 - value
+        }
+
+        var divisor float = 1
+        var suffix = ""
+        if absoluteValue >= 1000000000 {
+            divisor = 1000000000
+            suffix = "B"
+        } else if absoluteValue >= 1000000 {
+            divisor = 1000000
+            suffix = "M"
+        } else if absoluteValue >= 1000 {
+            divisor = 1000
+            suffix = "K"
+        }
+
+        var scaledValue = MathLib.Round((absoluteValue / divisor) * 100)
+        var formatted = FormatScaledNumber(scaledValue)
+        if isNegative && scaledValue > 0 {
+            formatted = "-" + formatted
+        }
+        return formatted + suffix
+    }
+
+    func SetRouteWidgetVisible(widget entity<UIWidget>, visible bool) {
+        if widget != nil {
+            widget<UIWidget>.IsVisible = visible
+        }
+    }
+
+    func GetLocalActiveRouteId(player entity<Player>) int {
+        if player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return -1
+        }
+        return player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+    }
+
+    func GetPlayerFame(player entity<Player>) int {
+        if player == nil || !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+            return 0
+        }
+        return player<PlayerFameLib.PlayerFame>.Fame as int
+    }
+
+    func RefreshRouteSelectionState(player entity<Player>) {
+        if player == nil || !MapLib.ContainKey(routeReadyByPlayer, player) || !routeReadyByPlayer[player] {
+            return
+        }
+        var buttonHUD entity<CustomUI> = nil
+        if MapLib.ContainKey(routeButtonByPlayer, player) {
+            buttonHUD = routeButtonByPlayer[player]
+        }
+        var popupHUD entity<CustomUI> = nil
+        if MapLib.ContainKey(routePopupByPlayer, player) {
+            popupHUD = routePopupByPlayer[player]
+        }
+        var buttonLabel = routeButtonLabelByPlayer[player]
+        var activeRouteId = GetLocalActiveRouteId(player)
+        var playerFame = GetPlayerFame(player)
+
+        for i, routeId in registeredRouteIds {
+            var routeName = routeRegistrationNames[i]
+            var routeEntity = routeRegistrationEntities[i]
+            var requiredFame = 0
+            if routeEntity != nil && HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
+                requiredFame = routeEntity<RouteConfigLib.RouteConfig>.UnlockFame as int
+            }
+            if routeId == activeRouteId && buttonLabel != nil {
+                buttonLabel<UIWidgetLabel>.Content = routeName
+            }
+
+            SetRouteWidgetVisible(GetWidgetFromCustomUI(player, popupHUD, routeGroupWidgetIds[i]) as entity<UIWidget>, true)
+            var unlocked = GetWidgetFromCustomUI(player, popupHUD, routeUnlockedWidgetIds[i]) as entity<UIWidget>
+            var unlockedLabel = GetWidgetFromCustomUI(player, popupHUD, routeUnlockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            var selected = GetWidgetFromCustomUI(player, popupHUD, routeSelectedWidgetIds[i]) as entity<UIWidget>
+            var selectedLabel = GetWidgetFromCustomUI(player, popupHUD, routeSelectedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            var locked = GetWidgetFromCustomUI(player, popupHUD, routeLockedWidgetIds[i]) as entity<UIWidget>
+            var lockedLabel = GetWidgetFromCustomUI(player, popupHUD, routeLockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            var fameLabel = GetWidgetFromCustomUI(player, popupHUD, routeFameLabelWidgetIds[i]) as entity<UIWidgetLabel>
+
+            if unlockedLabel != nil {
+                unlockedLabel<UIWidgetLabel>.Content = routeName
+            }
+            if selectedLabel != nil {
+                selectedLabel<UIWidgetLabel>.Content = routeName
+            }
+            if lockedLabel != nil {
+                lockedLabel<UIWidgetLabel>.Content = routeName
+            }
+            if fameLabel != nil {
+                fameLabel<UIWidgetLabel>.Content = FormatNumber(requiredFame as float)
+            }
+
+            var isLocked = playerFame < requiredFame
+            var isSelected = !isLocked && routeId == activeRouteId
+            SetRouteWidgetVisible(locked, isLocked)
+            SetRouteWidgetVisible(selected, isSelected)
+            SetRouteWidgetVisible(unlocked, !isLocked && !isSelected)
+        }
+    }
+
+    async func InitRouteSelectionUI(player entity<Player>) {
+        if player == nil || (MapLib.ContainKey(routeReadyByPlayer, player) && routeReadyByPlayer[player]) {
+            return
+        }
+        if MapLib.ContainKey(routeInitializingByPlayer, player) && routeInitializingByPlayer[player] {
+            return
+        }
+        routeInitializingByPlayer[player] = true
+        while !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            wait WaitForMillisecond(100)
+        }
+
+        var buttonHUD entity<CustomUI> = nil
+        if MapLib.ContainKey(routeButtonByPlayer, player) {
+            buttonHUD = routeButtonByPlayer[player]
+        }
+        while buttonHUD == nil {
+            CreateCustomUIClient(out var createdButtonHUD, EResUI.ChooseRouteButtonHUD)
+            buttonHUD = createdButtonHUD
+            if buttonHUD == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+        routeButtonByPlayer[player] = buttonHUD
+
+        var popupHUD entity<CustomUI> = nil
+        if MapLib.ContainKey(routePopupByPlayer, player) {
+            popupHUD = routePopupByPlayer[player]
+        }
+        while popupHUD == nil {
+            CreateCustomUIClient(out var createdPopupHUD, EResUI.ChooseRoutePopup)
+            popupHUD = createdPopupHUD
+            if popupHUD == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+        routePopupByPlayer[player] = popupHUD
+        buttonHUD<CustomUI>.IsVisible = false
+        popupHUD<CustomUI>.IsVisible = false
+        routeButtonLabelByPlayer[player] = GetWidgetFromCustomUI(player, buttonHUD, EResUIChooseRouteButtonHUD.RouteLabel) as entity<UIWidgetLabel>
+
+        routeReadyByPlayer[player] = true
+        RefreshRouteSelectionState(player)
+        if MapLib.ContainKey(hubInsideByPlayer, player) && hubInsideByPlayer[player] {
+            buttonHUD<CustomUI>.IsVisible = true
+        }
+        routeInitializingByPlayer[player] = false
+    }
+
+    func OpenRouteSelectionPopup(player entity<Player>) {
+        if player == nil || !MapLib.ContainKey(routeReadyByPlayer, player) || !routeReadyByPlayer[player] {
+            return
+        }
+        if !MapLib.ContainKey(hubInsideByPlayer, player) || !hubInsideByPlayer[player] {
+            return
+        }
+        RefreshRouteSelectionState(player)
+        popupOpenByPlayer[player] = true
+        routeButtonByPlayer[player]<CustomUI>.IsVisible = false
+        routePopupByPlayer[player]<CustomUI>.IsVisible = true
+    }
+
+    func CloseRouteSelectionPopup(player entity<Player>) {
+        popupOpenByPlayer[player] = false
+        if player != nil && MapLib.ContainKey(routePopupByPlayer, player) && routePopupByPlayer[player] != nil {
+            routePopupByPlayer[player]<CustomUI>.IsVisible = false
+        }
+        if player != nil && MapLib.ContainKey(routeButtonByPlayer, player) && routeButtonByPlayer[player] != nil {
+            var shouldShowButton = MapLib.ContainKey(hubInsideByPlayer, player) && hubInsideByPlayer[player]
+            routeButtonByPlayer[player]<CustomUI>.IsVisible = shouldShowButton
+        }
+    }
+
+    event OnAwake() {
+        var player = GetLocalPlayer()
+        if player != nil {
+            start InitRouteSelectionUI(player)
+        }
+    }
+
+    event OnGameStart() {
+        var player = GetLocalPlayer()
+        if player != nil {
+            start InitRouteSelectionUI(player)
+        }
+    }
+
+    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
+        var player = targetPlayer as entity<Player>
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        if !MapLib.ContainKey(routeReadyByPlayer, player) || !routeReadyByPlayer[player] {
+            start InitRouteSelectionUI(player)
+            return
+        }
+        RefreshRouteSelectionState(player)
+    }
+
+    event OnFameUpdated(targetPlayer entity<Entity>, fame int) {
+        var player = targetPlayer as entity<Player>
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        RefreshRouteSelectionState(player)
+    }
+
+    event OnHubTriggerVisibilityChanged(targetPlayer entity<Entity>, isInside bool) {
+        var player = targetPlayer as entity<Player>
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        hubInsideByPlayer[player] = isInside
+        if !MapLib.ContainKey(routeReadyByPlayer, player) || !routeReadyByPlayer[player] {
+            start InitRouteSelectionUI(player)
+            return
+        }
+        if !isInside {
+            CloseRouteSelectionPopup(player)
+            routeButtonByPlayer[player]<CustomUI>.IsVisible = false
+            return
+        }
+        if !MapLib.ContainKey(popupOpenByPlayer, player) || !popupOpenByPlayer[player] {
+            routeButtonByPlayer[player]<CustomUI>.IsVisible = true
+        }
+    }
+
+    event OnRouteSelectionUIAction(targetPlayer entity<Entity>, action int) {
+        var player = targetPlayer as entity<Player>
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        if action == 0 {
+            OpenRouteSelectionPopup(player)
+        } else if action == 1 {
+            CloseRouteSelectionPopup(player)
+        }
+    }
+}

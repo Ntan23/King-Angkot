@@ -138,11 +138,43 @@ graph PlayerVehicleHandler {
         BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
     }
 
+    func ResetActiveVehicleForRouteSwitch(player entity<Player>, routeId int) {
+        if player == nil || activeVehicle == nil || activeVehicle<Vehicle>.Driver != player {
+            return
+        }
+        if !HasComponent(activeVehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return
+        }
+        var terminalCount = GetRouteTerminalCount(routeId)
+        if terminalCount < 1 {
+            return
+        }
+
+        activeVehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers = 0
+        activeVehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest = CreateZeroDestCsv(terminalCount)
+        if activeVehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers <= 0 {
+            activeVehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
+        }
+        activeVehicleTerminalCount = terminalCount
+        BroadcastVehiclePassengerState(player, activeVehicle, activeVehicleTerminalCount)
+    }
+
     func BroadcastPassengerHUDVisibility(player entity<Player>, isVisible bool) {
         var params = List<object>{}
         ListLib.Append(params, player)
         ListLib.Append(params, isVisible)
         BroadcastCustomEvent(OnPassengerHUDVisibilityChanged, PlatformType.Client, params)
+    }
+
+    func BroadcastHubVehicleDriverChanged(player entity<Player>, vehicle entity<Vehicle>, isDriving bool) {
+        if player == nil || vehicle == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, vehicle)
+        ListLib.Append(params, isDriving)
+        BroadcastCustomEvent(OnHubVehicleDriverChanged, PlatformType.Server, params)
     }
 
     event OnClientHUDReady(player entity<Entity>) {
@@ -165,6 +197,17 @@ graph PlayerVehicleHandler {
         }
     }
 
+    event OnRouteSwitchCommitted(targetPlayer entity<Entity>, routeId int) {
+        var owner = thisEntity as entity<Player>
+        if owner == nil || targetPlayer != (owner as entity<Entity>) {
+            return
+        }
+        if GetPlayerRouteId(owner) != routeId {
+            return
+        }
+        ResetActiveVehicleForRouteSwitch(owner, routeId)
+    }
+
     async func HandleVehicleEntered(vehicle entity<Vehicle>) {
         wait WaitForMillisecond(100)
         var player = thisEntity as entity<Player>
@@ -179,6 +222,7 @@ graph PlayerVehicleHandler {
         }
         activeVehicle = vehicle
         activeVehicleTerminalCount = terminalCount
+        BroadcastHubVehicleDriverChanged(player, vehicle, true)
         InitializeVehicleState(vehicle, terminalCount)
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
@@ -192,6 +236,10 @@ graph PlayerVehicleHandler {
         var player = thisEntity as entity<Player>
         if player == nil || (vehicle != nil && vehicle<Vehicle>.Driver == player) {
             return
+        }
+
+        if vehicle != nil {
+            BroadcastHubVehicleDriverChanged(player, vehicle, false)
         }
 
         if vehicle == nil || activeVehicle == vehicle {

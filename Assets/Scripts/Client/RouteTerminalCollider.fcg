@@ -1,0 +1,138 @@
+import "StdLibrary.fcc" as StdLib
+import "List.fcc" as ListLib
+import "Map.fcc" as MapLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
+
+[platform_client]
+graph RouteTerminalCollider {
+    routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
+    localShelterColliders Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
+    maxTerminalSlots int = 12
+    terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"}
+
+    func GetLocalActiveRouteId(player entity<Player>) int {
+        if player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return -1
+        }
+        return player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+    }
+
+    func GetShelterEntity(routeId int, terminalId int) entity<Entity> {
+        if terminalId < 0 || terminalId >= ListLib.Length(terminalLetters) {
+            return nil
+        }
+        var prefix = "Terminal"
+        if routeId == 1 {
+            prefix = "RouteBTerminal"
+        }
+        var key = prefix + terminalLetters[terminalId]
+        return Res.OldBermuda[key as EResKeyOldBermuda]
+    }
+
+    func GetShelterProxyKey(routeId int, terminalId int) int {
+        return routeId * maxTerminalSlots + terminalId
+    }
+
+    func ClearLocalShelterColliders(routeId int) {
+        var terminalId = 0
+        while terminalId < maxTerminalSlots {
+            var key = GetShelterProxyKey(routeId, terminalId)
+            if MapLib.ContainKey(localShelterColliders, key) {
+                var proxy = localShelterColliders[key]
+                if proxy != nil {
+                    Destroy(proxy)
+                }
+                MapLib.Remove(localShelterColliders, key)
+            }
+            terminalId += 1
+        }
+    }
+
+    func CreateLocalShelterCollider(routeId int, terminalId int) {
+        var sourceShelter = GetShelterEntity(routeId, terminalId) as entity<Transform>
+        if sourceShelter == nil {
+            return
+        }
+        InstantiatePrefab(out var proxy, EResPrefab.TerminalCollisionProxy, false)
+        if proxy == nil {
+            return
+        }
+        proxy<Transform>.Position = sourceShelter<Transform>.Position
+        proxy<Transform>.Rotation = sourceShelter<Transform>.Rotation
+        proxy<Transform>.Scale = sourceShelter<Transform>.Scale
+        localShelterColliders[GetShelterProxyKey(routeId, terminalId)] = proxy
+    }
+
+    func RefreshLocalShelterColliders(routeId int) {
+        var otherRouteId = 0
+        while otherRouteId < 2 {
+            if otherRouteId != routeId {
+                ClearLocalShelterColliders(otherRouteId)
+            }
+            otherRouteId += 1
+        }
+        if routeId < 0 || routeId >= ListLib.Length(routeRegistrationEntities) {
+            return
+        }
+        var routeEntity = routeRegistrationEntities[routeId]
+        if routeEntity == nil || !HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
+            return
+        }
+        var terminalCount = routeEntity<RouteConfigLib.RouteConfig>.TerminalCount as int
+        if terminalCount > maxTerminalSlots {
+            terminalCount = maxTerminalSlots
+        }
+        var terminalId = 0
+        while terminalId < terminalCount {
+            var key = GetShelterProxyKey(routeId, terminalId)
+            if !MapLib.ContainKey(localShelterColliders, key) || localShelterColliders[key] == nil {
+                CreateLocalShelterCollider(routeId, terminalId)
+            }
+            terminalId += 1
+        }
+    }
+
+    async func RefreshLocalShelterCollidersAfterReplication(expectedRouteId int) {
+        var player = GetLocalPlayer()
+        var tries = 0
+        while tries < 30 && GetLocalActiveRouteId(player) != expectedRouteId {
+            wait WaitForMillisecond(100)
+            tries += 1
+        }
+        var activeRouteId = GetLocalActiveRouteId(player)
+        if activeRouteId >= 0 {
+            RefreshLocalShelterColliders(activeRouteId)
+        }
+    }
+
+    async func InitLocalShelterColliders() {
+        var player = GetLocalPlayer()
+        while player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            player = GetLocalPlayer()
+            wait WaitForMillisecond(100)
+        }
+        var activeRouteId = GetLocalActiveRouteId(player)
+        if activeRouteId >= 0 {
+            RefreshLocalShelterColliders(activeRouteId)
+        }
+    }
+
+    event OnAwake() {
+        start InitLocalShelterColliders()
+    }
+
+    event OnGameStart() {
+        start InitLocalShelterColliders()
+    }
+
+    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
+        var player = targetPlayer as entity<Player>
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        start RefreshLocalShelterCollidersAfterReplication(routeId)
+    }
+}

@@ -636,7 +636,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 174,
+          "tempIndex": 95,
           "itemID": 224,
           "seParent": null,
           "ecaScripts": [
@@ -749,7 +749,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 175,
+          "tempIndex": 96,
           "itemID": 222,
           "seParent": null,
           "ecaScripts": [
@@ -857,7 +857,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
@@ -893,8 +896,8 @@
           "initialTypes": {},
           "componentList": [
             "MeshRender",
-            "ColliderShape",
-            "Collider"
+            "Collider",
+            "ColliderShape"
           ],
           "entityTagData": {
             "tagPointers": []

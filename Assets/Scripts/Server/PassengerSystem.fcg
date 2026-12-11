@@ -26,18 +26,18 @@ graph PassengerSystem_Server {
     terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
     // Waiting points belonging to this terminal
     waitingPoints List<entity> = List<entity>{}
-    // Active NPC entities occupying each waiting slot (nil while waiting to respawn)
-    waitingPassengers List<entity<NPC>> = List<entity<NPC>>{}
-    // Tracks NPC status at the stop: 0 = Waiting, 1 = Reserved (boarding), 2 = Boarded
-    passengerStates Map<entity<NPC>, int> = Map<entity<NPC>, int>{}
-    // Maps a reserved NPC to the vehicle boarding them so two vehicles can't claim the same NPC
-    reservedByVehicle Map<entity<NPC>, entity<Vehicle>> = Map<entity<NPC>, entity<Vehicle>>{}
+    // Slot states: 0 = empty, 1 = waiting, 2 = reserved for boarding.
+    waitingSlotStates List<int> = List<int>{}
+    // Maps a reserved slot to the vehicle boarding from it.
+    reservedBySlot Map<int, entity<Vehicle>> = Map<int, entity<Vehicle>>{}
     // Session counter per vehicle; increments on enter/leave to cancel stale async loops
     arrivalGeneration Map<entity<Vehicle>, int> = Map<entity<Vehicle>, int>{}
     // Number of vehicles currently parked inside this terminal trigger
     activeVehicleCount int = 0
     // Current passenger cap for this terminal
     maxWaitingPassengers int = 0
+    // Set after the initial NPC wave and slot state are fully populated.
+    isQueueInitialized bool = false
 
     func BroadcastTerminalUpdatedEvent() {
         if terminalId < 0 || !thisEntity<Entity>.ActiveInHierarchy {
@@ -49,8 +49,16 @@ graph PassengerSystem_Server {
         BroadcastCustomEvent(OnTerminalUpdated, PlatformType.Client, params)
     }
 
-    func SendTerminalUpdatedEventToPlayerEvent(player entity<Entity>) {
-        if terminalId < 0 || player == nil || !thisEntity<Entity>.ActiveInHierarchy {
+    async func SendTerminalUpdatedEventToPlayerEvent(player entity<Entity>) {
+        if terminalId < 0 || player == nil {
+            return
+        }
+        var waitCount = 0
+        while !isQueueInitialized && thisEntity<Entity>.ActiveInHierarchy && waitCount < 120 {
+            wait WaitForMillisecond(100)
+            waitCount += 1
+        }
+        if !isQueueInitialized || !thisEntity<Entity>.ActiveInHierarchy {
             return
         }
         var params = List<object>{}
@@ -83,6 +91,19 @@ graph PassengerSystem_Server {
         BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
     }
 
+    func SendPassengerDropOffVisualEvent(driver entity<Player>, terminalIndex int) {
+        if driver == nil || terminalIndex < 0 {
+            return
+        }
+        // OnPassengerDroppedOff is server-targeted; use a player-filtered client payload for the local exit visual.
+        var params = List<object>{}
+        ListLib.Append(params, driver)
+        ListLib.Append(params, -1)
+        ListLib.Append(params, terminalIndex)
+        ListLib.Append(params, "DROP_OFF")
+        BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
+    }
+
     func SendPassengerHUDVisibilityChangedEvent(driver entity<Player>, isVisible bool) {
         if driver == nil {
             return
@@ -93,14 +114,9 @@ graph PassengerSystem_Server {
         BroadcastCustomEvent(OnPassengerHUDVisibilityChanged, PlatformType.Client, params)
     }
 
-    async func SendInitialTerminalUpdateEvent() {
-        wait WaitForMillisecond(500)
-        BroadcastTerminalUpdatedEvent()
-    }
-
     // Respond to the client's ready handshake with this terminal's current count.
     event OnClientHUDReady(player entity<Entity>) {
-        SendTerminalUpdatedEventToPlayerEvent(player)
+        start SendTerminalUpdatedEventToPlayerEvent(player)
     }
 
     func ResolveRouteId() int {
@@ -204,18 +220,17 @@ graph PassengerSystem_Server {
         }
     }
 
-    func SpawnPassenger(point entity<Transform>) entity<NPC> {
-        InstantiatePrefab(out var createdPassenger, EResPrefab.PassengerPrefab, false)
-        if createdPassenger == nil {
-            return nil
+    func ResetWaitingSlots(waitingCount int) {
+        ListLib.Clear(waitingSlotStates)
+        var slotIndex = 0
+        while slotIndex < ListLib.Length(waitingPoints) {
+            if slotIndex < waitingCount {
+                ListLib.Append(waitingSlotStates, 1)
+            } else {
+                ListLib.Append(waitingSlotStates, 0)
+            }
+            slotIndex += 1
         }
-        var passenger = createdPassenger as entity<NPC>
-        if passenger == nil {
-            return nil
-        }
-        passenger<Transform>.Position = point<Transform>.Position
-        passenger<Transform>.Rotation = Vector3{0, point<Transform>.Rotation.Y, 0}
-        return passenger
     }
 
     func ReadDestinationCountFromCsv(destCsv string, destinationId int) int {
@@ -346,55 +361,27 @@ graph PassengerSystem_Server {
     }
 
     func FindWaitingSlot() int {
-        for slotIndex, passenger in waitingPassengers {
-            if passenger != nil && passengerStates[passenger] == 0 && !MapLib.ContainKey(reservedByVehicle, passenger) {
+        for slotIndex, slotState in waitingSlotStates {
+            if slotState == 1 {
                 return slotIndex
             }
         }
         return -1
     }
 
-    func FindRandomEmptyWaitingSlot() int {
-        var emptySlots = List<int>{}
-        for slotIndex, passenger in waitingPassengers {
-            if passenger == nil && slotIndex < ListLib.Length(waitingPoints) && waitingPoints[slotIndex] != nil && waitingPoints[slotIndex]<Entity>.ActiveInHierarchy {
-                ListLib.Append(emptySlots, slotIndex)
-            }
-        }
-        if ListLib.Length(emptySlots) == 0 {
-            return -1
-        }
-        var randomIndex = MathLib.RandomInt(0, ListLib.Length(emptySlots))
-        return emptySlots[randomIndex]
-    }
-
     func CountWaitingPassengers() int {
         var waitingCount = 0
-        for slotIndex, passenger in waitingPassengers {
-            if passenger != nil && passenger<Entity>.ActiveInHierarchy && passengerStates[passenger] == 0 {
+        for slotIndex, slotState in waitingSlotStates {
+            if slotState == 1 {
                 waitingCount += 1
             }
         }
         return waitingCount
     }
 
-    func ClearInactiveWaitingPassengerSlots() {
-        for slotIndex, passenger in waitingPassengers {
-            if passenger != nil && !passenger<Entity>.ActiveInHierarchy {
-                waitingPassengers[slotIndex] = nil
-                if MapLib.ContainKey(passengerStates, passenger) {
-                    MapLib.Remove(passengerStates, passenger)
-                }
-                if MapLib.ContainKey(reservedByVehicle, passenger) {
-                    MapLib.Remove(reservedByVehicle, passenger)
-                }
-            }
-        }
-    }
-
     func HasReservedPassengers() bool {
-        for slotIndex, passenger in waitingPassengers {
-            if passenger != nil && MapLib.ContainKey(reservedByVehicle, passenger) {
+        for slotIndex, slotState in waitingSlotStates {
+            if slotState == 2 {
                 return true
             }
         }
@@ -416,10 +403,10 @@ graph PassengerSystem_Server {
 
     // Unlocks any passengers reserved by this vehicle if it drives away mid-boarding
     func ReleaseReservations(vehicle entity<Vehicle>) {
-        for slotIndex, passenger in waitingPassengers {
-            if passenger != nil && MapLib.ContainKey(reservedByVehicle, passenger) && reservedByVehicle[passenger] == vehicle {
-                passengerStates[passenger] = 0
-                MapLib.Remove(reservedByVehicle, passenger)
+        for slotIndex, slotState in waitingSlotStates {
+            if slotState == 2 && MapLib.ContainKey(reservedBySlot, slotIndex) && reservedBySlot[slotIndex] == vehicle {
+                waitingSlotStates[slotIndex] = 1
+                MapLib.Remove(reservedBySlot, slotIndex)
             }
         }
     }
@@ -432,7 +419,6 @@ graph PassengerSystem_Server {
             if !thisEntity<Entity>.ActiveInHierarchy {
                 continue
             }
-            ClearInactiveWaitingPassengerSlots()
             if activeVehicleCount > 0 || HasReservedPassengers() {
                 continue
             }
@@ -443,26 +429,8 @@ graph PassengerSystem_Server {
             }
 
             maxWaitingPassengers = MathLib.RandomInt(0, ListLib.Length(waitingPoints) + 1)
-            var spawnedCount = 0
-            while spawnedCount < maxWaitingPassengers {
-                if !thisEntity<Entity>.ActiveInHierarchy {
-                    break
-                }
-                var emptySlot = FindRandomEmptyWaitingSlot()
-                if emptySlot < 0 {
-                    break
-                }
-                var passenger = SpawnPassenger(waitingPoints[emptySlot] as entity<Transform>)
-                if passenger == nil {
-                    break
-                }
-                waitingPassengers[emptySlot] = passenger
-                passengerStates[passenger] = 0
-                spawnedCount += 1
-                LogInfo("Angkot waiting passenger wave spawned at terminal " + ConvertLib.ToString(terminalId + 1))
-                wait WaitForMillisecond(500)
-            }
-            // Broadcast the terminal count after each new wave is placed.
+            ResetWaitingSlots(maxWaitingPassengers)
+            LogInfo("Angkot waiting passenger wave queued at terminal " + ConvertLib.ToString(terminalId + 1))
             BroadcastTerminalUpdatedEvent()
         }
     }
@@ -484,6 +452,7 @@ graph PassengerSystem_Server {
             BroadcastCustomEvent(OnTerminalStopProcessed, PlatformType.Server, stopParams)
         }
 
+        var hasDropOffVisuals bool = false
         while IsCurrentArrival(vehicle, currentTerminalId, generation) && GetDestinationCount(vehicle, currentTerminalId) > 0 {
             wait WaitForMillisecond(500)
             if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
@@ -496,15 +465,19 @@ graph PassengerSystem_Server {
             SendVehiclePassengerUpdatedEvent(vehicle, vehicle<Vehicle>.Driver)
             var dropOffPoint = GetDropOffPoint(currentRouteId, currentTerminalId)
             if dropOffPoint != nil {
-                var exitingPassenger = SpawnPassenger(dropOffPoint)
                 LogInfo("Angkot passenger dropped off at terminal " + ConvertLib.ToString(currentTerminalId + 1))
                 if dropDriver != nil {
                     var dropParams = List<object>{}
                     ListLib.Append(dropParams, dropDriver)
                     BroadcastCustomEvent(OnPassengerDroppedOff, PlatformType.Server, dropParams)
+                    SendPassengerDropOffVisualEvent(dropDriver, currentTerminalId)
+                    hasDropOffVisuals = true
+                    // Wait for this passenger's full 1.0s exit visual to finish before dropping off the next one.
+                    wait WaitForMillisecond(1000)
+                    if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
+                        return
+                    }
                 }
-                wait WaitForMillisecond(1000)
-                Destroy(exitingPassenger)
             } else {
                 if dropDriver != nil {
                     var dropParams = List<object>{}
@@ -519,6 +492,14 @@ graph PassengerSystem_Server {
             return
         }
 
+        // Brief pause after the final drop-off visual disappears before Phase 3 boarding starts.
+        if hasDropOffVisuals {
+            wait WaitForMillisecond(500)
+            if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
+                return
+            }
+        }
+
         var totalTerminals = GetRouteTerminalCount(currentRouteId)
         if totalTerminals < 2 {
             return
@@ -529,19 +510,15 @@ graph PassengerSystem_Server {
             if slotIndex < 0 {
                 break
             }
-            var passenger = waitingPassengers[slotIndex]
-            passengerStates[passenger] = 1
-            reservedByVehicle[passenger] = vehicle
+            waitingSlotStates[slotIndex] = 2
+            reservedBySlot[slotIndex] = vehicle
             wait WaitForMillisecond(500)
             if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
                 return
             }
 
-            passengerStates[passenger] = 2
-            MapLib.Remove(reservedByVehicle, passenger)
-            waitingPassengers[slotIndex] = nil
-            Destroy(passenger)
-            MapLib.Remove(passengerStates, passenger)
+            waitingSlotStates[slotIndex] = 0
+            MapLib.Remove(reservedBySlot, slotIndex)
             // Broadcast the terminal count immediately after boarding removes a waiter.
             BroadcastTerminalUpdatedEvent()
 
@@ -574,31 +551,12 @@ graph PassengerSystem_Server {
         if ListLib.Length(waitingPoints) == 0 {
             return
         }
-        for slotIndex, point in waitingPoints {
-            ListLib.Append(waitingPassengers, nil)
-        }
-
         maxWaitingPassengers = MathLib.RandomInt(0, ListLib.Length(waitingPoints) + 1)
-        var spawnedCount = 0
-        while spawnedCount < maxWaitingPassengers {
-            if !thisEntity<Entity>.ActiveInHierarchy {
-                break
-            }
-            var slotIndex = FindRandomEmptyWaitingSlot()
-            if slotIndex < 0 {
-                break
-            }
-            var passenger = SpawnPassenger(waitingPoints[slotIndex] as entity<Transform>)
-            if passenger == nil {
-                break
-            }
-            waitingPassengers[slotIndex] = passenger
-            passengerStates[passenger] = 0
-            spawnedCount += 1
-            LogInfo("Angkot initial waiting passenger spawned at terminal " + ConvertLib.ToString(terminalId))
-        }
-        // Delay the initial count broadcast so client HUD listeners can start.
-        start SendInitialTerminalUpdateEvent()
+        ResetWaitingSlots(maxWaitingPassengers)
+        LogInfo("Angkot initial waiting passenger queue initialized at terminal " + ConvertLib.ToString(terminalId))
+        // Publish only after the initial server queue count is populated.
+        isQueueInitialized = true
+        BroadcastTerminalUpdatedEvent()
         start MaintainWaitingPassengers()
     }
 

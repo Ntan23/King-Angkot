@@ -1,0 +1,139 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "LevelObject.fcc" as LevelObjectLib
+import "Map.fcc" as MapLib
+import "List.fcc" as ListLib
+import "Physics.fcc" as PhysicsLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_server]
+graph HubTrigger {
+    playersInside Map<entity<Player>, int> = Map<entity<Player>, int>{}
+    vehiclesInside Map<entity<Vehicle>, bool> = Map<entity<Vehicle>, bool>{}
+    vehicleDrivers Map<entity<Vehicle>, entity<Player>> = Map<entity<Vehicle>, entity<Player>>{}
+
+    func SendHubVisibility(player entity<Player>, isInside bool) {
+        if player == nil {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, isInside)
+        BroadcastCustomEvent(OnHubTriggerVisibilityChanged, PlatformType.Client, params)
+    }
+
+    func AddPlayerPresence(player entity<Player>) {
+        if player == nil {
+            return
+        }
+        var count = 0
+        if MapLib.ContainKey(playersInside, player) {
+            count = playersInside[player]
+        }
+        playersInside[player] = count + 1
+        if count == 0 {
+            SendHubVisibility(player, true)
+        }
+    }
+
+    func RemovePlayerPresence(player entity<Player>) {
+        if player == nil || !MapLib.ContainKey(playersInside, player) {
+            return
+        }
+        var count = playersInside[player]
+        if count <= 1 {
+            MapLib.Remove(playersInside, player)
+            SendHubVisibility(player, false)
+        } else {
+            playersInside[player] = count - 1
+        }
+    }
+
+    func SetVehicleDriver(vehicle entity<Vehicle>, player entity<Player>) {
+        if vehicle == nil || player == nil || !MapLib.ContainKey(vehiclesInside, vehicle) {
+            return
+        }
+        if MapLib.ContainKey(vehicleDrivers, vehicle) {
+            var previousDriver = vehicleDrivers[vehicle]
+            if previousDriver == player {
+                return
+            }
+            RemovePlayerPresence(previousDriver)
+        }
+        vehicleDrivers[vehicle] = player
+        AddPlayerPresence(player)
+    }
+
+    func ClearVehicleDriver(vehicle entity<Vehicle>) {
+        if vehicle == nil || !MapLib.ContainKey(vehicleDrivers, vehicle) {
+            return
+        }
+        var previousDriver = vehicleDrivers[vehicle]
+        MapLib.Remove(vehicleDrivers, vehicle)
+        RemovePlayerPresence(previousDriver)
+    }
+
+    func ResolvePlayer(target entity<Entity>) entity<Player> {
+        if target == nil {
+            return nil
+        }
+        var player = target as entity<Player>
+        if player != nil {
+            return player
+        }
+        if HasComponent(target, typeof(Vehicle)) {
+            var vehicle = target as entity<Vehicle>
+            if vehicle != nil {
+                return vehicle<Vehicle>.Driver
+            }
+        }
+        return nil
+    }
+
+    event OnTriggerEnter(target entity<Entity>) {
+        if target == nil {
+            return
+        }
+        if HasComponent(target, typeof(Vehicle)) {
+            var vehicle = target as entity<Vehicle>
+            vehiclesInside[vehicle] = true
+            SetVehicleDriver(vehicle, vehicle<Vehicle>.Driver)
+            return
+        }
+        AddPlayerPresence(target as entity<Player>)
+    }
+
+    event OnTriggerLeave(target entity<Entity>) {
+        if target == nil {
+            return
+        }
+        if HasComponent(target, typeof(Vehicle)) {
+            var vehicle = target as entity<Vehicle>
+            ClearVehicleDriver(vehicle)
+            if MapLib.ContainKey(vehiclesInside, vehicle) {
+                MapLib.Remove(vehiclesInside, vehicle)
+            }
+            return
+        }
+        RemovePlayerPresence(target as entity<Player>)
+    }
+
+    event OnHubVehicleDriverChanged(targetPlayer entity<Entity>, vehicle entity<Entity>, isDriving bool) {
+        if vehicle == nil || !HasComponent(vehicle, typeof(Vehicle)) {
+            return
+        }
+        var vehicleEntity = vehicle as entity<Vehicle>
+        if isDriving {
+            SetVehicleDriver(vehicleEntity, targetPlayer as entity<Player>)
+        } else if MapLib.ContainKey(vehicleDrivers, vehicleEntity) && vehicleDrivers[vehicleEntity] == (targetPlayer as entity<Player>) {
+            ClearVehicleDriver(vehicleEntity)
+        }
+    }
+
+    event OnClientHUDReady(targetPlayer entity<Entity>) {
+        var player = targetPlayer as entity<Player>
+        if player != nil && MapLib.ContainKey(playersInside, player) && playersInside[player] > 0 {
+            SendHubVisibility(player, true)
+        }
+    }
+}

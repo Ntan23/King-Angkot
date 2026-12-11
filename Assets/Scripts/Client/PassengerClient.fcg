@@ -1,0 +1,318 @@
+import "StdLibrary.fcc" as StdLib
+import "List.fcc" as ListLib
+import "Map.fcc" as MapLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
+
+[platform_client]
+graph PassengerClient {
+    maxSlots int = 12
+    localPlayer entity<Player> = nil
+    pendingTerminalCounts List<int> = List<int>{}
+    localWaitingPassengerVisuals Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
+    activeDropOffVisualCounts Map<int, int> = Map<int, int>{}
+    terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"}
+
+    func GetRouteEntity(targetRouteId int) entity<Entity> {
+        if targetRouteId == 0 {
+            return EResSceneOldBermuda.RouteA as entity<Entity>
+        }
+        if targetRouteId == 1 {
+            return EResSceneOldBermuda.RouteB as entity<Entity>
+        }
+        return nil
+    }
+
+    func GetRouteTerminalCount(targetRouteId int) int {
+        var routeEntity = GetRouteEntity(targetRouteId)
+        if routeEntity != nil && HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
+            return routeEntity<RouteConfigLib.RouteConfig>.TerminalCount as int
+        }
+        return 0
+    }
+
+    func GetLocalActiveRouteId() int {
+        if localPlayer == nil || !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return -1
+        }
+        return localPlayer<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+    }
+
+    func EnsurePendingTerminalList() {
+        while ListLib.Length(pendingTerminalCounts) < maxSlots * 2 {
+            ListLib.Append(pendingTerminalCounts, -1)
+        }
+    }
+
+    func SetPendingTerminalCount(queueTerminalId int, waitingCount int) {
+        if queueTerminalId < 0 || queueTerminalId >= maxSlots * 2 {
+            return
+        }
+        EnsurePendingTerminalList()
+        var updated = List<int>{}
+        for i, val in pendingTerminalCounts {
+            if i == queueTerminalId {
+                ListLib.Append(updated, waitingCount)
+            } else {
+                ListLib.Append(updated, val)
+            }
+        }
+        pendingTerminalCounts = updated
+    }
+
+    func GetQueueEventRouteId(queueTerminalId int) int {
+        if queueTerminalId < 0 {
+            return -1
+        }
+        var routeId = 0
+        var terminalId = queueTerminalId
+        while terminalId >= maxSlots {
+            terminalId -= maxSlots
+            routeId += 1
+        }
+        return routeId
+    }
+
+    func GetQueueEventTerminalId(queueTerminalId int) int {
+        if queueTerminalId < 0 {
+            return -1
+        }
+        var terminalId = queueTerminalId
+        while terminalId >= maxSlots {
+            terminalId -= maxSlots
+        }
+        return terminalId
+    }
+
+    func GetTerminalLetter(targetIndex int) string {
+        for i, letter in terminalLetters {
+            if i == targetIndex {
+                return letter
+            }
+        }
+        return ""
+    }
+
+    func GetTerminalEntity(targetRouteId int, targetTerminalId int, suffix string) entity<Entity> {
+        if targetTerminalId < 0 || targetTerminalId >= ListLib.Length(terminalLetters) {
+            return nil
+        }
+        var prefix = "Terminal"
+        if targetRouteId == 1 {
+            prefix = "RouteBTerminal"
+        }
+        var key = prefix + GetTerminalLetter(targetTerminalId) + suffix
+        return Res.OldBermuda[key as EResKeyOldBermuda]
+    }
+
+    func GetLocalPassengerVisualKey(queueTerminalId int, slotIndex int) int {
+        return queueTerminalId * 4 + slotIndex
+    }
+
+    func DestroyLocalPassengerVisual(key int) {
+        if !MapLib.ContainKey(localWaitingPassengerVisuals, key) {
+            return
+        }
+        var visual = localWaitingPassengerVisuals[key]
+        if visual != nil {
+            Destroy(visual)
+        }
+        MapLib.Remove(localWaitingPassengerVisuals, key)
+    }
+
+    func SpawnLocalPassengerVisual(point entity<Transform>) entity<Entity> {
+        if point == nil {
+            return nil
+        }
+        InstantiatePrefab(out var createdPassenger, EResPrefab.PassengerPrefab, false)
+        if createdPassenger == nil {
+            return nil
+        }
+        if HasComponent(createdPassenger, typeof(Collider)) {
+            createdPassenger<Collider>.Enable = false
+        }
+        createdPassenger<Transform>.Position = point<Transform>.Position
+        createdPassenger<Transform>.Rotation = Vector3{0, point<Transform>.Rotation.Y, 0}
+        return createdPassenger
+    }
+
+    func ReconcileTerminalPassengerVisuals(routeId int, terminalId int, waitingCount int) {
+        if routeId < 0 || terminalId < 0 || waitingCount < 0 {
+            return
+        }
+        var boundedCount = waitingCount
+        if boundedCount > 4 {
+            boundedCount = 4
+        }
+        var queueTerminalId = routeId * maxSlots + terminalId
+        var slotIndex = 0
+        while slotIndex < 4 {
+            var visualKey = GetLocalPassengerVisualKey(queueTerminalId, slotIndex)
+            if slotIndex < boundedCount {
+                var visualExists = MapLib.ContainKey(localWaitingPassengerVisuals, visualKey) && localWaitingPassengerVisuals[visualKey] != nil
+                if !visualExists {
+                    var waitingPoint = GetTerminalEntity(routeId, terminalId, "PassengerWaitingPoint" + GetTerminalLetter(slotIndex)) as entity<Transform>
+                    var visual = SpawnLocalPassengerVisual(waitingPoint)
+                    if visual != nil {
+                        localWaitingPassengerVisuals[visualKey] = visual
+                    }
+                }
+            } else {
+                DestroyLocalPassengerVisual(visualKey)
+            }
+            slotIndex += 1
+        }
+    }
+
+    func ClearLocalRoutePassengerVisuals(routeId int) {
+        var terminalId = 0
+        while terminalId < maxSlots {
+            var slotIndex = 0
+            var queueTerminalId = routeId * maxSlots + terminalId
+            while slotIndex < 4 {
+                DestroyLocalPassengerVisual(GetLocalPassengerVisualKey(queueTerminalId, slotIndex))
+                slotIndex += 1
+            }
+            terminalId += 1
+        }
+    }
+
+    func RefreshLocalPassengerVisuals(routeId int) {
+        if routeId < 0 {
+            return
+        }
+        EnsurePendingTerminalList()
+        var otherRouteId = 0
+        while otherRouteId < 2 {
+            if otherRouteId != routeId {
+                ClearLocalRoutePassengerVisuals(otherRouteId)
+            }
+            otherRouteId += 1
+        }
+        var terminalCount = GetRouteTerminalCount(routeId)
+        if terminalCount > maxSlots {
+            terminalCount = maxSlots
+        }
+        var terminalId = 0
+        while terminalId < terminalCount {
+            var queueTerminalId = routeId * maxSlots + terminalId
+            var waitingCount = pendingTerminalCounts[queueTerminalId]
+            if waitingCount >= 0 {
+                ReconcileTerminalPassengerVisuals(routeId, terminalId, waitingCount)
+            }
+            terminalId += 1
+        }
+    }
+
+    async func DestroyLocalPassengerVisualAfterDelay(visual entity<Entity>, queueTerminalId int, delayMilliseconds int) {
+        wait WaitForMillisecond(delayMilliseconds)
+        if visual != nil {
+            Destroy(visual)
+        }
+        if !MapLib.ContainKey(activeDropOffVisualCounts, queueTerminalId) {
+            return
+        }
+        var activeCount = activeDropOffVisualCounts[queueTerminalId]
+        if activeCount > 1 {
+            activeDropOffVisualCounts[queueTerminalId] = activeCount - 1
+            return
+        }
+        MapLib.Remove(activeDropOffVisualCounts, queueTerminalId)
+
+        // Apply the latest boarding queue update only after every local exit visual is gone.
+        var routeId = GetQueueEventRouteId(queueTerminalId)
+        var terminalId = GetQueueEventTerminalId(queueTerminalId)
+        if routeId == GetLocalActiveRouteId() && queueTerminalId >= 0 && queueTerminalId < ListLib.Length(pendingTerminalCounts) {
+            var waitingCount = pendingTerminalCounts[queueTerminalId]
+            if waitingCount >= 0 {
+                ReconcileTerminalPassengerVisuals(routeId, terminalId, waitingCount)
+            }
+        }
+    }
+
+    func SpawnLocalDropOffVisual(routeId int, terminalId int) {
+        var dropOffPoint = GetTerminalEntity(routeId, terminalId, "DropOffPoint") as entity<Transform>
+        var visual = SpawnLocalPassengerVisual(dropOffPoint)
+        if visual != nil {
+            var queueTerminalId = routeId * maxSlots + terminalId
+            var activeCount = 0
+            if MapLib.ContainKey(activeDropOffVisualCounts, queueTerminalId) {
+                activeCount = activeDropOffVisualCounts[queueTerminalId]
+            }
+            activeDropOffVisualCounts[queueTerminalId] = activeCount + 1
+            start DestroyLocalPassengerVisualAfterDelay(visual, queueTerminalId, 1000)
+        }
+    }
+
+    async func RefreshAfterRouteReplication(expectedRouteId int) {
+        if localPlayer == nil {
+            localPlayer = GetLocalPlayer()
+        }
+        var waitCount = 0
+        while waitCount < 30 && GetLocalActiveRouteId() != expectedRouteId {
+            wait WaitForMillisecond(100)
+            waitCount += 1
+        }
+        var routeId = GetLocalActiveRouteId()
+        if routeId >= 0 {
+            RefreshLocalPassengerVisuals(routeId)
+        }
+    }
+
+    async func InitPassengerClient() {
+        while localPlayer == nil {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+        while !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            wait WaitForMillisecond(100)
+        }
+        EnsurePendingTerminalList()
+        var routeId = GetLocalActiveRouteId()
+        if routeId >= 0 {
+            RefreshLocalPassengerVisuals(routeId)
+        }
+    }
+
+    event OnAwake() {
+        start InitPassengerClient()
+    }
+
+    event OnGameStart() {
+        start InitPassengerClient()
+    }
+
+    event OnTerminalUpdated(queueTerminalId int, waitingCount int) {
+        SetPendingTerminalCount(queueTerminalId, waitingCount)
+        var routeId = GetLocalActiveRouteId()
+        if routeId >= 0 && GetQueueEventRouteId(queueTerminalId) == routeId {
+            var exitInProgress = MapLib.ContainKey(activeDropOffVisualCounts, queueTerminalId) && activeDropOffVisualCounts[queueTerminalId] > 0
+            if !exitInProgress {
+                ReconcileTerminalPassengerVisuals(routeId, GetQueueEventTerminalId(queueTerminalId), waitingCount)
+            }
+        }
+    }
+
+    event OnVehiclePassengerUpdated(targetPlayer entity<Entity>, currentPassengers int, maxPassengers int, destCountsCsv string) {
+        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+            return
+        }
+        if currentPassengers == -1 && destCountsCsv == "DROP_OFF" {
+            var routeId = GetLocalActiveRouteId()
+            if routeId >= 0 && maxPassengers >= 0 && maxPassengers < GetRouteTerminalCount(routeId) {
+                SpawnLocalDropOffVisual(routeId, maxPassengers)
+            }
+        }
+    }
+
+    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
+        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+            return
+        }
+        start RefreshAfterRouteReplication(routeId)
+    }
+}

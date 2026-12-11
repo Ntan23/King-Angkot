@@ -222,23 +222,6 @@
         },
         {
           "refer": {
-            "fileId": "viar7c940qb-mx8nka33-2527whyjq3q",
-            "filePath": "Assets\\UI\\MoneyHUD.ui",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "ui"
-          },
-          "scriptName": "MoneyHUD",
-          "children": [
-            {
-              "id": "k810s9wL",
-              "scriptName": "MoneyAmountText"
-            }
-          ]
-        },
-        {
-          "refer": {
             "fileId": "wp0o86a0oy-mxcnj4h4-dt76y9j8vye",
             "filePath": "Assets\\UI\\PlayerStatsHUD.ui",
             "_tag": {
@@ -255,6 +238,116 @@
             {
               "id": "Vm2biuja",
               "scriptName": "FameAmount"
+            }
+          ]
+        },
+        {
+          "refer": {
+            "fileId": "ultjudnyggb-mxiacygd-xt1lv5ehks",
+            "filePath": "Assets\\UI\\ChooseRouteButtonHUD.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "ChooseRouteButtonHUD",
+          "children": [
+            {
+              "id": "gcg51vfj",
+              "scriptName": "Button"
+            },
+            {
+              "id": "qzqElLXR",
+              "scriptName": "RouteLabel"
+            }
+          ]
+        },
+        {
+          "refer": {
+            "fileId": "rlc7ddj596k-mxiav7n0-3y2sicu4b6i",
+            "filePath": "Assets\\UI\\ChooseRoutePopup.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "ChooseRoutePopup",
+          "children": [
+            {
+              "id": "GYiTVf6N",
+              "scriptName": "CloseButton"
+            },
+            {
+              "id": "TIPUhMV0",
+              "scriptName": "RouteAGroup"
+            },
+            {
+              "id": "Tcx8mpMT",
+              "scriptName": "RouteAUnlockedVersion"
+            },
+            {
+              "id": "KjclGfYK",
+              "scriptName": "RouteASelectButton"
+            },
+            {
+              "id": "qR9eTn7N",
+              "scriptName": "RouteAUnlockedLabel"
+            },
+            {
+              "id": "wMcmGJTQ",
+              "scriptName": "RouteASelectedVersion"
+            },
+            {
+              "id": "FbejjFEC",
+              "scriptName": "RouteASelectedLabel"
+            },
+            {
+              "id": "Frt2SSj7",
+              "scriptName": "RouteALockedVersion"
+            },
+            {
+              "id": "ApyvmKIx",
+              "scriptName": "RouteALockedLabel"
+            },
+            {
+              "id": "YLFisXUw",
+              "scriptName": "RouteAFameCount"
+            },
+            {
+              "id": "N8fU0TtJ",
+              "scriptName": "RouteBGroup"
+            },
+            {
+              "id": "WqUQRRdi",
+              "scriptName": "RouteBUnlockedVersion"
+            },
+            {
+              "id": "Dzpw68ER",
+              "scriptName": "RouteBSelectButton"
+            },
+            {
+              "id": "HGE9xHEu",
+              "scriptName": "RouteBUnlockedLabel"
+            },
+            {
+              "id": "VXjusauK",
+              "scriptName": "RouteBSelectedVersion"
+            },
+            {
+              "id": "lHF9mfOe",
+              "scriptName": "RouteBSelectedLabel"
+            },
+            {
+              "id": "YYrWTybx",
+              "scriptName": "RouteBLockedVersion"
+            },
+            {
+              "id": "XiQ6OktH",
+              "scriptName": "RouteBLockedLabel"
+            },
+            {
+              "id": "Tf9QQAnW",
+              "scriptName": "RouteBFameCount"
             }
           ]
         }
@@ -569,6 +662,54 @@
             {
               "id": "p2vKptGV",
               "scriptName": "TerminalDPassengerWaitingPointD"
+            },
+            {
+              "id": "VOJ0kjso",
+              "scriptName": "TerminalA"
+            },
+            {
+              "id": "zOYhsmho",
+              "scriptName": "TerminalB"
+            },
+            {
+              "id": "qtvrakwI",
+              "scriptName": "TerminalC"
+            },
+            {
+              "id": "FPJHOvi5",
+              "scriptName": "TerminalD"
+            },
+            {
+              "id": "GwTsoEiN",
+              "scriptName": "RouteBTerminalA"
+            },
+            {
+              "id": "cDfXmQG1",
+              "scriptName": "RouteBTerminalB"
+            },
+            {
+              "id": "Z3g32wfP",
+              "scriptName": "RouteBTerminalC"
+            },
+            {
+              "id": "qwpQCSJW",
+              "scriptName": "RouteBTerminalD"
+            },
+            {
+              "id": "uDtdRskt",
+              "scriptName": "RouteBTerminalE"
+            },
+            {
+              "id": "gwm8ZYFO",
+              "scriptName": "RouteBTerminalF"
+            },
+            {
+              "id": "OOeodfIh",
+              "scriptName": "RouteBTerminalG"
+            },
+            {
+              "id": "lgkiUTGf",
+              "scriptName": "RouteBTerminalH"
             }
           ]
         }
@@ -587,6 +728,18 @@
             "fileType": "prefab"
           },
           "scriptName": "PassengerPrefab",
+          "children": []
+        },
+        {
+          "refer": {
+            "fileId": "gjg845h4o4t-mxitbpb8-qdp3kd8h14h",
+            "filePath": "Assets\\Prefabs\\TerminalCollisionProxy.prefab",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "prefab"
+          },
+          "scriptName": "TerminalCollisionProxy",
           "children": []
         }
       ]

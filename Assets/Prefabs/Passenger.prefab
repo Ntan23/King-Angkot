@@ -17,7 +17,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "position": {
         "x": 0,
         "y": 0,
@@ -124,7 +127,8 @@
         "Visibility": {},
         "AvatarAble": {},
         "Collider": {},
-        "ColliderShape": {}
+        "ColliderShape": {},
+        "MeshRender": {}
       },
       "propsData": {},
       "entityVersion": 3,
@@ -157,8 +161,14 @@
                 },
                 "_entityId": "I27Z91by",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 1,
@@ -210,8 +220,14 @@
                 },
                 "_entityId": "g1kGmF8K",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 1,
@@ -263,8 +279,14 @@
                 },
                 "_entityId": "OpU557Nx",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 1,
@@ -316,8 +338,14 @@
                 },
                 "_entityId": "VY99bTVc",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 1,
@@ -369,8 +397,14 @@
                 },
                 "_entityId": "z5DWo8Aa",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 1,
@@ -422,8 +456,14 @@
                 },
                 "_entityId": "gsoUU3Yv",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 1,
@@ -475,8 +515,14 @@
                 },
                 "_entityId": "gYbv9arO",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 1,
@@ -528,8 +574,14 @@
                 },
                 "_entityId": "JVgixqtk",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 2,
@@ -581,8 +633,14 @@
                 },
                 "_entityId": "LWKoFOCU",
                 "children": [],
-                "activeValue": null,
-                "unlockedValue": null,
+                "activeValue": {
+                  "selfValue": true,
+                  "valueTag": "activeValue"
+                },
+                "unlockedValue": {
+                  "selfValue": true,
+                  "valueTag": "unlockedValue"
+                },
                 "_mesh": null,
                 "_cloth": null,
                 "partType": 3,
@@ -621,8 +679,14 @@
             "prefabVariant": null
           }
         ],
-        "activeValue": null,
-        "unlockedValue": null,
+        "activeValue": {
+          "selfValue": true,
+          "valueTag": "activeValue"
+        },
+        "unlockedValue": {
+          "selfValue": true,
+          "valueTag": "unlockedValue"
+        },
         "position": {
           "x": 0,
           "y": 0,
@@ -669,7 +733,10 @@
     "selfValue": true,
     "valueTag": "activeValue"
   },
-  "unlockedValue": null,
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "IsUIRootLike": true,
