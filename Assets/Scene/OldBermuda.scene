@@ -225,213 +225,6 @@
       }
     },
     {
-      "_entityName": "Spawn Point",
-      "_tag": {
-        "type": "SceneEditEntity",
-        "resourceId": "Primitive/Empty"
-      },
-      "_entityId": "LIyXIN67",
-      "children": [],
-      "prefabVariant": null,
-      "activeValue": {
-        "selfValue": true,
-        "valueTag": "activeValue"
-      },
-      "unlockedValue": {
-        "selfValue": true,
-        "valueTag": "unlockedValue"
-      },
-      "editorLockValue": false,
-      "editorVisibleValue": true,
-      "position": {
-        "x": 1269.52734375,
-        "y": -0.039000000804662704,
-        "z": 204.843017578125
-      },
-      "scale": {
-        "x": 3,
-        "y": 1,
-        "z": 3
-      },
-      "rotation": {
-        "x": 0,
-        "y": 242.93038940429688,
-        "z": 0
-      },
-      "BTPath": [
-        null
-      ],
-      "visible": true,
-      "VisibilityLayer": 0,
-      "modelOptimization": 0,
-      "streamingLayer": "",
-      "attributes": [
-        2,
-        4
-      ],
-      "isTrigger": false,
-      "collidable": true,
-      "physicalLayer": 0,
-      "aoiSetting": 0,
-      "initialTypes": {},
-      "componentList": [],
-      "entityTagData": {
-        "tagPointers": []
-      },
-      "tempIndex": 1,
-      "itemID": 143,
-      "seParent": null,
-      "ecaScripts": [
-        {
-          "fileId": "BA9iBjOL://whgog58btr-lx1724pg-3h0scyd2o43",
-          "filePath": "BA9iBjOL://Spawn Point Auto Closer.eca",
-          "_tag": {
-            "type": "GFileRefer"
-          },
-          "fileType": "eca"
-        }
-      ],
-      "ecaProps": {
-        "SpawnBox": {},
-        "SpawnPos": {},
-        "LevelObject": {},
-        "Transform": {},
-        "Entity": {},
-        "Visibility": {}
-      },
-      "propsData": {
-        "spawnPointCount": 6,
-        "teamID": 0,
-        "IsMovementLocked": true,
-        "_levelObjectID": 1,
-        "teamIDStr": "All teams"
-      },
-      "_performanceConfigData": {
-        "ItemID": 143,
-        "MeshCount": 38,
-        "ColliderMeshCount": 0,
-        "MaterialCount": 2,
-        "AnimationCount": 0,
-        "BoneCount": 0,
-        "ParticleEmitterCount": 0,
-        "ParticleCount": 0,
-        "TextureMemory": 28088,
-        "ModelMemory": 5524,
-        "AudioMemory": 0
-      }
-    },
-    {
-      "_entityName": "Sports Car",
-      "_tag": {
-        "type": "SceneEditEntity",
-        "resourceId": "Primitive/Empty"
-      },
-      "_entityId": "sXZ5gvCd",
-      "children": [],
-      "prefabVariant": null,
-      "activeValue": {
-        "selfValue": true,
-        "valueTag": "activeValue"
-      },
-      "unlockedValue": {
-        "selfValue": true,
-        "valueTag": "unlockedValue"
-      },
-      "editorLockValue": false,
-      "editorVisibleValue": true,
-      "position": {
-        "x": 1268.2376708984375,
-        "y": 0.18050050735473633,
-        "z": 199.94967651367188
-      },
-      "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      },
-      "rotation": {
-        "x": 0,
-        "y": 331.0714111328125,
-        "z": 0
-      },
-      "BTPath": [
-        null
-      ],
-      "visible": true,
-      "VisibilityLayer": 0,
-      "modelOptimization": 0,
-      "streamingLayer": "",
-      "attributes": [
-        2,
-        4
-      ],
-      "isTrigger": false,
-      "collidable": true,
-      "physicalLayer": 0,
-      "aoiSetting": 0,
-      "initialTypes": {},
-      "componentList": [],
-      "entityTagData": {
-        "tagPointers": []
-      },
-      "tempIndex": 2,
-      "itemID": 129,
-      "seParent": null,
-      "ecaScripts": [
-        null
-      ],
-      "ecaProps": {
-        "CarVehicle": {},
-        "Car": {},
-        "Vehicle": {},
-        "LevelObject": {},
-        "Transform": {},
-        "Entity": {},
-        "Visibility": {},
-        "ResetableEntity": {},
-        "BuffableEntity": {},
-        "FightingEntity": {},
-        "AimableEntity": {}
-      },
-      "propsData": {
-        "resetEveryRound": true,
-        "GearShiftingDelay": 0.05,
-        "EngineTorque": 2000,
-        "BrakeTorque": 2000,
-        "HighSpeedSteerAngle": 20,
-        "HighSpeedSteerAngleAtspeed": 40,
-        "MaxSpeed": 50,
-        "IdleBrakeInput": 0.375,
-        "CrashMessFactor": 1,
-        "CrashMaxSpeed": 60,
-        "CrashMinDamage": 20,
-        "CrashMaxDamage": 150,
-        "ExplodeDelay": 5,
-        "ExplodeRange": 2.5,
-        "ExplodeDamage": 100,
-        "BurnTime": 5,
-        "BurnDamage": 10,
-        "BurnInterval": 5,
-        "MaxHP": 800,
-        "SkinID": null,
-        "vehicleSkinResPath": "",
-        "OverloadByPlayerSkin": false
-      },
-      "_performanceConfigData": {
-        "ItemID": 129,
-        "MeshCount": 3441,
-        "ColliderMeshCount": 34,
-        "MaterialCount": 2,
-        "AnimationCount": 0,
-        "BoneCount": 0,
-        "ParticleEmitterCount": 0,
-        "ParticleCount": 0,
-        "TextureMemory": 482264,
-        "ModelMemory": 222354,
-        "AudioMemory": 0
-      }
-    },
-    {
       "_entityName": "Route A",
       "_tag": {
         "type": "UGCSceneEntity",
@@ -1073,7 +866,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 3,
+              "tempIndex": 27,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -1895,7 +1688,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 4,
+              "tempIndex": 28,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -2720,7 +2513,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 5,
+              "tempIndex": 29,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3545,7 +3338,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 6,
+              "tempIndex": 30,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3791,7 +3584,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 7,
+          "tempIndex": 31,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -3873,7 +3666,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 8,
+          "tempIndex": 32,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -3957,7 +3750,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 9,
+          "tempIndex": 33,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -4063,6 +3856,493 @@
         "Entity": {},
         "Visibility": {},
         "MeshRender": {}
+      },
+      "propsData": {},
+      "entityVersion": 3
+    },
+    {
+      "_entityName": "PlayerSpawnContainer",
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": "Primitive/Empty"
+      },
+      "_entityId": "BH73UKln",
+      "children": [
+        {
+          "_entityName": "PlayerSpawnPoint1",
+          "_tag": {
+            "type": "SceneEditEntity",
+            "resourceId": "Primitive/Empty"
+          },
+          "_entityId": "LIyXIN67",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "editorLockValue": false,
+          "editorVisibleValue": true,
+          "position": {
+            "x": 1267.576416015625,
+            "y": -0.03900190815329552,
+            "z": 196.34161376953125
+          },
+          "scale": {
+            "x": 3.000000238418579,
+            "y": 1,
+            "z": 3.000000238418579
+          },
+          "rotation": {
+            "x": 0,
+            "y": 242.92999267578125,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "tempIndex": 34,
+          "itemID": 143,
+          "seParent": null,
+          "ecaScripts": [
+            {
+              "fileId": "BA9iBjOL://whgog58btr-lx1724pg-3h0scyd2o43",
+              "filePath": "BA9iBjOL://Spawn Point Auto Closer.eca",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "eca"
+            }
+          ],
+          "ecaProps": {
+            "SpawnBox": {},
+            "SpawnPos": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {}
+          },
+          "propsData": {
+            "spawnPointCount": 6,
+            "teamID": 0,
+            "IsMovementLocked": true,
+            "_levelObjectID": 1,
+            "teamIDStr": "All teams"
+          },
+          "_performanceConfigData": {
+            "ItemID": 143,
+            "MeshCount": 38,
+            "ColliderMeshCount": 0,
+            "MaterialCount": 2,
+            "AnimationCount": 0,
+            "BoneCount": 0,
+            "ParticleEmitterCount": 0,
+            "ParticleCount": 0,
+            "TextureMemory": 28088,
+            "ModelMemory": 5524,
+            "AudioMemory": 0
+          }
+        }
+      ],
+      "prefabVariant": null,
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "mesh": null,
+      "materials": [],
+      "colliders": [],
+      "IsNPC": false,
+      "isCreateAsEmpty": true,
+      "Rigidbody": {
+        "Type": 1,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezeRotX": false,
+        "FreezePosY": false,
+        "FreezeRotY": false,
+        "FreezePosZ": false,
+        "FreezeRotZ": false
+      },
+      "ecaScripts": [],
+      "ecaProps": {
+        "CustomLevelObject": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "MeshRender": {}
+      },
+      "propsData": {},
+      "entityVersion": 3
+    },
+    {
+      "_entityName": "VehicleSpawnContainer",
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": "Primitive/Empty"
+      },
+      "_entityId": "oiRsq2DJ",
+      "children": [
+        {
+          "_entityName": "VehicleSpawn1",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": "Primitive/Empty"
+          },
+          "_entityId": "mFGvrRk5",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": 1229.0010986328125,
+            "y": -0.5810028314590454,
+            "z": 203.0628204345703
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": null,
+          "materials": [],
+          "colliders": [],
+          "IsNPC": false,
+          "isCreateAsEmpty": true,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        }
+      ],
+      "prefabVariant": null,
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "mesh": null,
+      "materials": [],
+      "colliders": [],
+      "IsNPC": false,
+      "isCreateAsEmpty": true,
+      "Rigidbody": {
+        "Type": 1,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezeRotX": false,
+        "FreezePosY": false,
+        "FreezeRotY": false,
+        "FreezePosZ": false,
+        "FreezeRotZ": false
+      },
+      "ecaScripts": [],
+      "ecaProps": {
+        "CustomLevelObject": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "MeshRender": {}
+      },
+      "propsData": {},
+      "entityVersion": 3
+    },
+    {
+      "_entityName": "VehicleSpawnZone",
+      "_tag": {
+        "type": "UGCSceneEntity",
+        "resourceId": "Primitive/Empty"
+      },
+      "_entityId": "QTJ9qovt",
+      "children": [],
+      "prefabVariant": null,
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": null,
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 1235.5030517578125,
+        "y": 1.5000038146972656,
+        "z": 204.65786743164062
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": true,
+      "collidable": true,
+      "physicalLayer": 0,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [
+        "Collider",
+        "ColliderShape"
+      ],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "mesh": null,
+      "materials": [],
+      "colliders": [
+        {
+          "colliderType": "Box",
+          "enable": true,
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "size": {
+            "x": 12,
+            "y": 5,
+            "z": 16
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "radius": 0.5,
+          "height": 1,
+          "isConvexIfMesh": false
+        }
+      ],
+      "IsNPC": false,
+      "isCreateAsEmpty": true,
+      "Rigidbody": {
+        "Type": 1,
+        "Mass": 1,
+        "CenterOfMass": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "UseGravity": true,
+        "Drag": 0.05,
+        "AngularDrag": 0.05,
+        "FreezePosX": false,
+        "FreezeRotX": false,
+        "FreezePosY": false,
+        "FreezeRotY": false,
+        "FreezePosZ": false,
+        "FreezeRotZ": false
+      },
+      "ecaScripts": [
+        {
+          "fileId": "c89u0pomjsj-mxd8id34-zeg6l55829f",
+          "filePath": "Assets\\Scripts\\Server\\VehicleSpawnServer.fcg",
+          "_tag": {
+            "type": "GFileRefer"
+          },
+          "fileType": "ugcscript"
+        }
+      ],
+      "ecaProps": {
+        "Collider": {},
+        "ColliderShape": {},
+        "CustomLevelObject": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {}
       },
       "propsData": {},
       "entityVersion": 3

@@ -6,7 +6,25 @@
   "Resource": {
     "ui": {
       "id": "ui",
-      "children": []
+      "children": [
+        {
+          "refer": {
+            "fileId": "tgzvh1qkiio-mxhnb566-hefrw62wpm",
+            "filePath": "Assets\\VehicleSpawnPrompt.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "VehicleSpawnPrompt",
+          "children": [
+            {
+              "id": "h5uKFVRJ",
+              "scriptName": "SpawnVehicle"
+            }
+          ]
+        }
+      ]
     },
     "scene": {
       "id": "scene",
@@ -121,6 +139,46 @@
             {
               "id": "Je44nnhM",
               "scriptName": "RouteA"
+            },
+            {
+              "id": "mFGvrRk5",
+              "scriptName": "VehicleSpawn1"
+            },
+            {
+              "id": "WJqPvx9p",
+              "scriptName": "VehicleSpawn2"
+            },
+            {
+              "id": "Z2WINnyQ",
+              "scriptName": "VehicleSpawn3"
+            },
+            {
+              "id": "PS8wbk1V",
+              "scriptName": "VehicleSpawn4"
+            },
+            {
+              "id": "LIyXIN67",
+              "scriptName": "PlayerSpawnPoint1"
+            },
+            {
+              "id": "JwdJTR76",
+              "scriptName": "PlayerSpawnPoint2"
+            },
+            {
+              "id": "gzImlGVW",
+              "scriptName": "PlayerSpawnPoint3"
+            },
+            {
+              "id": "ZYrLtVcd",
+              "scriptName": "PlayerSpawnPoint4"
+            },
+            {
+              "id": "sXZ5gvCd",
+              "scriptName": "SportsCar"
+            },
+            {
+              "id": "QTJ9qovt",
+              "scriptName": "VehicleSpawnZone"
             }
           ]
         }
@@ -139,6 +197,18 @@
             "fileType": "prefab"
           },
           "scriptName": "PassengerPrefab",
+          "children": []
+        },
+        {
+          "refer": {
+            "fileId": "89u8fdj2reg-mxerm4j8-jzv7iqryg4",
+            "filePath": "Assets\\Prefabs\\Sports Car.prefab",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "prefab"
+          },
+          "scriptName": "SportsCar",
           "children": []
         }
       ]

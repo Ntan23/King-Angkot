@@ -1,9 +1,0 @@
-import "StdLibrary.fcc" as StdLib
-import "LevelObject.fcc" as LevelObject
-
-graph VehicleEvent_Hooks{
-    // event OnVehicleMove(vehicle entity<Vehicle>) {
-
-    // }
-}
-

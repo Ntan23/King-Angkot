@@ -1,8 +1,0 @@
-import "StdLibrary.fcc" as StdLib
-
-[platform_server]
-graph VehicleSpawnBootstrap {
-    event OnGameStart() {
-        LogInfo("Vehicle spawn test scripts are ready")
-    }
-}

@@ -3,8 +3,47 @@
     "type": "ecaEventDesc"
   },
   "_entityId": "BmvZz8ma",
-  "customEventDefines": {},
-  "customName": {},
+  "customEventDefines": {
+    "signal_42598733": {
+      "name": "OnVehicleSpawnRequested",
+      "enitityType": "Entity",
+      "typeID": 100008,
+      "propCount": 1,
+      "props": [
+        {
+          "name": "player",
+          "value": "Player",
+          "key": 0
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_42598733"
+    },
+    "signal_64593725": {
+      "name": "OnSpawnZoneVehicleCreated",
+      "enitityType": "Entity",
+      "typeID": 100009,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "player",
+          "value": "Player",
+          "key": 0
+        },
+        {
+          "name": "vehicle",
+          "value": "Vehicle",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_64593725"
+    }
+  },
+  "customName": {
+    "OnVehicleSpawnRequested": "signal_42598733",
+    "OnSpawnZoneVehicleCreated": "signal_64593725"
+  },
   "children": []
 }
 //"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

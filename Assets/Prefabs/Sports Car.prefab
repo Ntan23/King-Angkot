@@ -1,0 +1,129 @@
+{
+  "_entityName": "Prefab",
+  "_tag": {
+    "type": "Prefab"
+  },
+  "_entityId": "IioRMTmN",
+  "children": [
+    {
+      "_entityName": "Sports Car",
+      "_tag": {
+        "type": "SceneEditEntity",
+        "resourceId": "Primitive/Empty"
+      },
+      "_entityId": "LKIF8Nak",
+      "children": [],
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "tempIndex": 5,
+      "itemID": 129,
+      "seParent": null,
+      "ecaScripts": [
+        null
+      ],
+      "ecaProps": {
+        "CarVehicle": {},
+        "Car": {},
+        "Vehicle": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {},
+        "ResetableEntity": {},
+        "BuffableEntity": {},
+        "FightingEntity": {},
+        "AimableEntity": {}
+      },
+      "propsData": {
+        "resetEveryRound": true,
+        "GearShiftingDelay": 0.05,
+        "EngineTorque": 2000,
+        "BrakeTorque": 2000,
+        "HighSpeedSteerAngle": 20,
+        "HighSpeedSteerAngleAtspeed": 40,
+        "MaxSpeed": 50,
+        "IdleBrakeInput": 0.375,
+        "CrashMessFactor": 1,
+        "CrashMaxSpeed": 60,
+        "CrashMinDamage": 20,
+        "CrashMaxDamage": 150,
+        "ExplodeDelay": 5,
+        "ExplodeRange": 2.5,
+        "ExplodeDamage": 100,
+        "BurnTime": 5,
+        "BurnDamage": 10,
+        "BurnInterval": 5,
+        "MaxHP": 800,
+        "SkinID": null,
+        "vehicleSkinResPath": "",
+        "OverloadByPlayerSkin": false
+      },
+      "_performanceConfigData": {
+        "ItemID": 129,
+        "MeshCount": 3441,
+        "ColliderMeshCount": 34,
+        "MaterialCount": 2,
+        "AnimationCount": 0,
+        "BoneCount": 0,
+        "ParticleEmitterCount": 0,
+        "ParticleCount": 0,
+        "TextureMemory": 482264,
+        "ModelMemory": 222354,
+        "AudioMemory": 0
+      },
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "prefabVariant": null
+    }
+  ],
+  "prefabVariant": null,
+  "activeValue": null,
+  "unlockedValue": null,
+  "editorLockValue": false,
+  "editorVisibleValue": true,
+  "IsUIRootLike": true,
+  "HintCraftlandCombineMesh": false,
+  "discriminator": "ISceneLike"
+}
+//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

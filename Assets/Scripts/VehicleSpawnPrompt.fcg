@@ -1,0 +1,13 @@
+// Forwards the player's Spawn Vehicle button click to the server zone.
+import "StdLibrary.fcc" as StdLib
+import "Hud.fcc" as HudLib
+import "EditorGenLib.fcc" as EditorLib
+
+[platform_server]
+graph VehicleSpawnPrompt {
+    // Asks the zone to validate this player's click and attempt a vehicle spawn.
+    func OnSpawnClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        LogInfo("[VehicleSpawn] button clicked; dispatching spawn request")
+        DispatchEvent(OnVehicleSpawnRequested, EResSceneOldBermuda.VehicleSpawnZone, List<object>{player})
+    }
+}

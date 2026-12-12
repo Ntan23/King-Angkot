@@ -1,0 +1,11 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as Player
+
+[platform_server]
+graph PlayerInit {
+
+    event OnPlayerJoin(player entity<Player>) {
+        // Player join logic goes here
+    }
+
+}
