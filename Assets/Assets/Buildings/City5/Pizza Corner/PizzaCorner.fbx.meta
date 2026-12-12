@@ -1,0 +1,25 @@
+{
+  "fileId": "pgbn4sub8m-mxjtzlaj-wh8mu4wz07d",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "PizzaCorner.~@FFFUB",
+        "MeshName": "PizzaCorner",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "pgbn4sub8m-mxjtzlaj-wh8mu4wz07d-PizzaCorner.~@FFFUB": 0
+  }
+}

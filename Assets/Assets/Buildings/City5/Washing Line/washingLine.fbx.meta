@@ -1,0 +1,68 @@
+{
+  "fileId": "8q5cwx1uu1k-mxjtzntd-picf48p192",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "WashingLine.~@FFFUB",
+        "MeshName": "WashingLine",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "washingLine",
+      "ImportSucceeded": true,
+      "MaterialCount": 2,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "metal"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "black_plastic"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "WashingLine",
+          "MaterialIndex": [
+            0,
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              988141,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              48,
+              48,
+              48
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "8q5cwx1uu1k-mxjtzntd-picf48p192-WashingLine.~@FFFUB": 0
+  }
+}

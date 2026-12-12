@@ -1,0 +1,62 @@
+{
+  "fileId": "en7jl06qa89-mxju4p5t-t1w4j9r1q8l",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "SM_Opening_Door08423_Black_01.~@FFFUB",
+        "MeshName": "SM_Opening_Door08423_Black_01",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "SM_Opening_Door08423_Black_01",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "M_Pack02_Atlas"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "SM_Opening_Door08423_Black_01",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "en7jl06qa89-mxju4p5t-t1w4j9r1q8l-SM_Opening_Door08423_Black_01.~@FFFUB": 0
+  }
+}

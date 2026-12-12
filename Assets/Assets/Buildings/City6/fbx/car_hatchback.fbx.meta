@@ -1,0 +1,53 @@
+{
+  "fileId": "bfhez7xe9pa-mxju0ps0-j7yeps0czld",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "car_hatchback.~@FFFUB",
+        "MeshName": "car_hatchback",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_hatchback_wheel_front_left.~@FFFUB",
+        "MeshName": "car_hatchback_wheel_front_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_hatchback_wheel_front_right.~@FFFUB",
+        "MeshName": "car_hatchback_wheel_front_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_hatchback_wheel_rear_left.~@FFFUB",
+        "MeshName": "car_hatchback_wheel_rear_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_hatchback_wheel_rear_right.~@FFFUB",
+        "MeshName": "car_hatchback_wheel_rear_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "bfhez7xe9pa-mxju0ps0-j7yeps0czld-car_hatchback.~@FFFUB": 0,
+    "bfhez7xe9pa-mxju0ps0-j7yeps0czld-car_hatchback_wheel_front_left.~@FFFUB": 0,
+    "bfhez7xe9pa-mxju0ps0-j7yeps0czld-car_hatchback_wheel_front_right.~@FFFUB": 0,
+    "bfhez7xe9pa-mxju0ps0-j7yeps0czld-car_hatchback_wheel_rear_left.~@FFFUB": 0,
+    "bfhez7xe9pa-mxju0ps0-j7yeps0czld-car_hatchback_wheel_rear_right.~@FFFUB": 0
+  }
+}

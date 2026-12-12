@@ -1,0 +1,25 @@
+{
+  "fileId": "xc9783twyte-mxju2av7-a9ksf6ohvjb",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Road2_X.~@FFFUB",
+        "MeshName": "Road2_X",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "xc9783twyte-mxju2av7-a9ksf6ohvjb-Road2_X.~@FFFUB": 0
+  }
+}

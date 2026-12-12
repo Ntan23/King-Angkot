@@ -1,0 +1,62 @@
+{
+  "fileId": "uqk4f2rysh-mxju48qr-nngc8y0z0yj",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "SM_Floor_NarrowUpperWindowEndL_White_455_Back_01.~@FFFUB",
+        "MeshName": "SM_Floor_NarrowUpperWindowEndL_White_455_Back_01",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "SM_Floor_NarrowUpperWindowEndL_White_455_Back_01",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "M_Pack02_Atlas"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "SM_Floor_NarrowUpperWindowEndL_White_455_Back_01",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "uqk4f2rysh-mxju48qr-nngc8y0z0yj-SM_Floor_NarrowUpperWindowEndL_White_455_Back_01.~@FFFUB": 0
+  }
+}

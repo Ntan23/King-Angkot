@@ -1,0 +1,62 @@
+{
+  "fileId": "x8fmfquh18i-mxju596z-8wb1s5cwggs",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "SM_Street_Pot_Round_S_Foliage_01.~@FFFUB",
+        "MeshName": "SM_Street_Pot_Round_S_Foliage_01",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "SM_Street_Pot_Round_S_Foliage_01",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "M_Pack02_Atlas"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "SM_Street_Pot_Round_S_Foliage_01",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "x8fmfquh18i-mxju596z-8wb1s5cwggs-SM_Street_Pot_Round_S_Foliage_01.~@FFFUB": 0
+  }
+}

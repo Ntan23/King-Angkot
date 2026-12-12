@@ -1,0 +1,25 @@
+{
+  "fileId": "cussont8gj7-mxju28ub-0shlsjohs4qb",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Road1.~@FFFUB",
+        "MeshName": "Road1",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "cussont8gj7-mxju28ub-0shlsjohs4qb-Road1.~@FFFUB": 0
+  }
+}

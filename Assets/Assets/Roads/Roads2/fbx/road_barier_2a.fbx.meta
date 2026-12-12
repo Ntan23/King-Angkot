@@ -1,0 +1,25 @@
+{
+  "fileId": "j6iwjdab4rk-mxju2b8f-0b056f3xbm6v",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "road_barier_2a.~@FFFUB",
+        "MeshName": "road_barier_2a",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "j6iwjdab4rk-mxju2b8f-0b056f3xbm6v-road_barier_2a.~@FFFUB": 0
+  }
+}

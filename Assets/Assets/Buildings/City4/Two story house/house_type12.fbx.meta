@@ -1,0 +1,82 @@
+{
+  "fileId": "w43fvhra49i-mxjtyznx-jkjouuio3d",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "house_type12.~@FFFUB",
+        "MeshName": "house_type12",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "house_type12",
+      "ImportSucceeded": true,
+      "MaterialCount": 5,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "border"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "roof"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "window"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "door"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "_defaultMat"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "house_type12",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "w43fvhra49i-mxjtyznx-jkjouuio3d-house_type12.~@FFFUB": 0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "fileId": "6oxqsa8wb19-mxju0ra3-yayo83s5rbd",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "car_stationwagon.~@FFFUB",
+        "MeshName": "car_stationwagon",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_stationwagon_wheel_front_left.~@FFFUB",
+        "MeshName": "car_stationwagon_wheel_front_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_stationwagon_wheel_front_right.~@FFFUB",
+        "MeshName": "car_stationwagon_wheel_front_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_stationwagon_wheel_rear_left.~@FFFUB",
+        "MeshName": "car_stationwagon_wheel_rear_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_stationwagon_wheel_rear_right.~@FFFUB",
+        "MeshName": "car_stationwagon_wheel_rear_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "6oxqsa8wb19-mxju0ra3-yayo83s5rbd-car_stationwagon.~@FFFUB": 0,
+    "6oxqsa8wb19-mxju0ra3-yayo83s5rbd-car_stationwagon_wheel_front_left.~@FFFUB": 0,
+    "6oxqsa8wb19-mxju0ra3-yayo83s5rbd-car_stationwagon_wheel_front_right.~@FFFUB": 0,
+    "6oxqsa8wb19-mxju0ra3-yayo83s5rbd-car_stationwagon_wheel_rear_left.~@FFFUB": 0,
+    "6oxqsa8wb19-mxju0ra3-yayo83s5rbd-car_stationwagon_wheel_rear_right.~@FFFUB": 0
+  }
+}

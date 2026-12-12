@@ -1,0 +1,67 @@
+{
+  "fileId": "deh9zsnt6xq-mxjtzkmp-85n3g84sbvt",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "ManholeCover.~@FFFUB",
+        "MeshName": "ManholeCover",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "ManholeCover",
+      "ImportSucceeded": true,
+      "MaterialCount": 2,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "concrete"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "metal_cover"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "ManholeCover",
+          "MaterialIndex": [
+            0,
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              36,
+              36,
+              36
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "deh9zsnt6xq-mxjtzkmp-85n3g84sbvt-ManholeCover.~@FFFUB": 0
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "fileId": "hehzz53uwr-mxju4du6-i9ozq2m9hmo",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "SM_Ground_Alley_300x550_01.~@FFFUB",
+        "MeshName": "SM_Ground_Alley_300x550_01",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "SM_Ground_Alley_300x550_01",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "M_Pack02_Signage"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "SM_Ground_Alley_300x550_01",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "hehzz53uwr-mxju4du6-i9ozq2m9hmo-SM_Ground_Alley_300x550_01.~@FFFUB": 0
+  }
+}

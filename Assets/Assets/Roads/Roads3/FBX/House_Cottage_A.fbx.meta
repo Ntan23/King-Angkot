@@ -1,0 +1,67 @@
+{
+  "fileId": "33un7f7v8zx-mxju6bil-agqmrxthvlt",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "House_Cottage_A.~@FFFUB",
+        "MeshName": "House_Cottage_A",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "House_Cottage_A",
+      "ImportSucceeded": true,
+      "MaterialCount": 2,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "M_DS_Palette"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "M_DS_Glass"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "House_Cottage_A",
+          "MaterialIndex": [
+            0,
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "33un7f7v8zx-mxju6bil-agqmrxthvlt-House_Cottage_A.~@FFFUB": 0
+  }
+}

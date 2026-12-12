@@ -1,0 +1,25 @@
+{
+  "fileId": "01ixxohp3p9c-mxjtzlo0-mubc58z1jsf",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "PowerBox.~@FFFUB",
+        "MeshName": "PowerBox",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "01ixxohp3p9c-mxjtzlo0-mubc58z1jsf-PowerBox.~@FFFUB": 0
+  }
+}

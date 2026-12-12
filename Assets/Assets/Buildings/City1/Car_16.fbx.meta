@@ -1,0 +1,227 @@
+{
+  "fileId": "jfujaqffa5e-mxjt8xfo-4zb7zs1qzhu",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Car_16.~@FFFUB",
+        "MeshName": "Car_16",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Car_16_Wheel_Front_Left.~@FFFUB",
+        "MeshName": "Car_16_Wheel_Front_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Car_16_Wheel_Front_Right.~@FFFUB",
+        "MeshName": "Car_16_Wheel_Front_Right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Car_16_Wheel_Rear_Left.~@FFFUB",
+        "MeshName": "Car_16_Wheel_Rear_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Car_16_Wheel_Rear_Right.~@FFFUB",
+        "MeshName": "Car_16_Wheel_Rear_Right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Car_16",
+      "ImportSucceeded": true,
+      "MaterialCount": 7,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Car_Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Color_Glossy"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Car_Taillights"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "Car_Headlights"
+        },
+        {
+          "Index": 5,
+          "MaterialName": "Glass"
+        },
+        {
+          "Index": 6,
+          "MaterialName": "Metal"
+        }
+      ],
+      "MeshCount": 5,
+      "MeshDetail": [
+        {
+          "MeshName": "Car_16",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Car_16_Wheel_Front_Right",
+          "MaterialIndex": [
+            1,
+            6
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              845825,
+              -1,
+              22395,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Car_16_Wheel_Rear_Right",
+          "MaterialIndex": [
+            1,
+            6
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              845825,
+              1,
+              22395,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Car_16_Wheel_Rear_Left",
+          "MaterialIndex": [
+            1,
+            6
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              845825,
+              1,
+              22395,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Car_16_Wheel_Front_Left",
+          "MaterialIndex": [
+            1,
+            6
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              845825,
+              -1,
+              22395,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "jfujaqffa5e-mxjt8xfo-4zb7zs1qzhu-Car_16.~@FFFUB": 0,
+    "jfujaqffa5e-mxjt8xfo-4zb7zs1qzhu-Car_16_Wheel_Front_Left.~@FFFUB": 0,
+    "jfujaqffa5e-mxjt8xfo-4zb7zs1qzhu-Car_16_Wheel_Front_Right.~@FFFUB": 0,
+    "jfujaqffa5e-mxjt8xfo-4zb7zs1qzhu-Car_16_Wheel_Rear_Left.~@FFFUB": 0,
+    "jfujaqffa5e-mxjt8xfo-4zb7zs1qzhu-Car_16_Wheel_Rear_Right.~@FFFUB": 0
+  }
+}

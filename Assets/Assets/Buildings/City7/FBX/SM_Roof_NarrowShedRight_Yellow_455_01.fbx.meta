@@ -1,0 +1,62 @@
+{
+  "fileId": "kgfcg31ueb-mxju4yes-anfz52yzv6",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "SM_Roof_NarrowShedRight_Yellow_455_01.~@FFFUB",
+        "MeshName": "SM_Roof_NarrowShedRight_Yellow_455_01",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "SM_Roof_NarrowShedRight_Yellow_455_01",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "M_Pack02_Atlas"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "SM_Roof_NarrowShedRight_Yellow_455_01",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "kgfcg31ueb-mxju4yes-anfz52yzv6-SM_Roof_NarrowShedRight_Yellow_455_01.~@FFFUB": 0
+  }
+}

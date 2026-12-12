@@ -1,0 +1,53 @@
+{
+  "fileId": "yhxel6485k-mxjt8zc3-ox8hfd6d6d",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Futuristic_Car_1.~@FFFUB",
+        "MeshName": "Futuristic_Car_1",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Futuristic_Car_1_Wheel_Front_Left.~@FFFUB",
+        "MeshName": "Futuristic_Car_1_Wheel_Front_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Futuristic_Car_1_Wheel_Front_Right.~@FFFUB",
+        "MeshName": "Futuristic_Car_1_Wheel_Front_Right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Futuristic_Car_1_Wheel_Rear_Left.~@FFFUB",
+        "MeshName": "Futuristic_Car_1_Wheel_Rear_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Futuristic_Car_1_Wheel_Rear_Right.~@FFFUB",
+        "MeshName": "Futuristic_Car_1_Wheel_Rear_Right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "yhxel6485k-mxjt8zc3-ox8hfd6d6d-Futuristic_Car_1.~@FFFUB": 0,
+    "yhxel6485k-mxjt8zc3-ox8hfd6d6d-Futuristic_Car_1_Wheel_Front_Left.~@FFFUB": 0,
+    "yhxel6485k-mxjt8zc3-ox8hfd6d6d-Futuristic_Car_1_Wheel_Front_Right.~@FFFUB": 0,
+    "yhxel6485k-mxjt8zc3-ox8hfd6d6d-Futuristic_Car_1_Wheel_Rear_Left.~@FFFUB": 0,
+    "yhxel6485k-mxjt8zc3-ox8hfd6d6d-Futuristic_Car_1_Wheel_Rear_Right.~@FFFUB": 0
+  }
+}

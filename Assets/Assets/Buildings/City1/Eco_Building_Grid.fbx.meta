@@ -1,0 +1,106 @@
+{
+  "fileId": "wp45rshrsgq-mxjt8yft-44uofnmus2w",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Eco_Building_Grid.~@FFFUB",
+        "MeshName": "Eco_Building_Grid",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Eco_Building_Grid_NightLight.~@FFFUB",
+        "MeshName": "Eco_Building_Grid_NightLight",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Eco_Building_Grid",
+      "ImportSucceeded": true,
+      "MaterialCount": 4,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Glass"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Color_Glossy"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Emissive"
+        }
+      ],
+      "MeshCount": 2,
+      "MeshDetail": [
+        {
+          "MeshName": "Eco_Building_Grid",
+          "MaterialIndex": [
+            0,
+            1,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Eco_Building_Grid_NightLight",
+          "MaterialIndex": [
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "wp45rshrsgq-mxjt8yft-44uofnmus2w-Eco_Building_Grid.~@FFFUB": 0,
+    "wp45rshrsgq-mxjt8yft-44uofnmus2w-Eco_Building_Grid_NightLight.~@FFFUB": 0
+  }
+}

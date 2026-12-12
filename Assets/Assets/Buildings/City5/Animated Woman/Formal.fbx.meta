@@ -1,0 +1,1007 @@
+{
+  "fileId": "1u35k9xeg44-mxjtze8w-t5d8pe2z26",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Formad_Head.~@FFSKIN",
+        "MeshName": "Formad_Head",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      },
+      {
+        "Name": "Formal_Body.~@FFSKIN",
+        "MeshName": "Formal_Body",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      },
+      {
+        "Name": "Formal_Feet.~@FFSKIN",
+        "MeshName": "Formal_Feet",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      },
+      {
+        "Name": "Formal_Legs.~@FFSKIN",
+        "MeshName": "Formal_Legs",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "Formal.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [
+                                          {
+                                            "ChildBones": [
+                                              {
+                                                "ChildBones": [],
+                                                "BoneName": "Head_end"
+                                              }
+                                            ],
+                                            "BoneName": "Head"
+                                          }
+                                        ],
+                                        "BoneName": "Neck"
+                                      },
+                                      {
+                                        "ChildBones": [
+                                          {
+                                            "ChildBones": [
+                                              {
+                                                "ChildBones": [
+                                                  {
+                                                    "ChildBones": [
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [
+                                                                      {
+                                                                        "ChildBones": [],
+                                                                        "BoneName": "Index4.L_end"
+                                                                      }
+                                                                    ],
+                                                                    "BoneName": "Index4.L"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Index3.L"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Index2.L"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Index1.L"
+                                                      },
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [
+                                                                      {
+                                                                        "ChildBones": [],
+                                                                        "BoneName": "Middle4.L_end"
+                                                                      }
+                                                                    ],
+                                                                    "BoneName": "Middle4.L"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Middle3.L"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Middle2.L"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Middle1.L"
+                                                      },
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [
+                                                                      {
+                                                                        "ChildBones": [],
+                                                                        "BoneName": "Ring4.L_end"
+                                                                      }
+                                                                    ],
+                                                                    "BoneName": "Ring4.L"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Ring3.L"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Ring2.L"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Ring1.L"
+                                                      },
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [
+                                                                      {
+                                                                        "ChildBones": [],
+                                                                        "BoneName": "Pinky4.L_end"
+                                                                      }
+                                                                    ],
+                                                                    "BoneName": "Pinky4.L"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Pinky3.L"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Pinky2.L"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Pinky1.L"
+                                                      },
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [],
+                                                                    "BoneName": "Thumb3.L_end"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Thumb3.L"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Thumb2.L"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Thumb1.L"
+                                                      }
+                                                    ],
+                                                    "BoneName": "Wrist.L"
+                                                  }
+                                                ],
+                                                "BoneName": "LowerArm.L"
+                                              }
+                                            ],
+                                            "BoneName": "UpperArm.L"
+                                          }
+                                        ],
+                                        "BoneName": "Shoulder.L"
+                                      },
+                                      {
+                                        "ChildBones": [
+                                          {
+                                            "ChildBones": [
+                                              {
+                                                "ChildBones": [
+                                                  {
+                                                    "ChildBones": [
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [
+                                                                      {
+                                                                        "ChildBones": [],
+                                                                        "BoneName": "Index4.R_end"
+                                                                      }
+                                                                    ],
+                                                                    "BoneName": "Index4.R"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Index3.R"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Index2.R"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Index1.R"
+                                                      },
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [
+                                                                      {
+                                                                        "ChildBones": [],
+                                                                        "BoneName": "Middle4.R_end"
+                                                                      }
+                                                                    ],
+                                                                    "BoneName": "Middle4.R"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Middle3.R"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Middle2.R"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Middle1.R"
+                                                      },
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [
+                                                                      {
+                                                                        "ChildBones": [],
+                                                                        "BoneName": "Ring4.R_end"
+                                                                      }
+                                                                    ],
+                                                                    "BoneName": "Ring4.R"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Ring3.R"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Ring2.R"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Ring1.R"
+                                                      },
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [
+                                                                      {
+                                                                        "ChildBones": [],
+                                                                        "BoneName": "Pinky4.R_end"
+                                                                      }
+                                                                    ],
+                                                                    "BoneName": "Pinky4.R"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Pinky3.R"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Pinky2.R"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Pinky1.R"
+                                                      },
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [
+                                                                  {
+                                                                    "ChildBones": [],
+                                                                    "BoneName": "Thumb3.R_end"
+                                                                  }
+                                                                ],
+                                                                "BoneName": "Thumb3.R"
+                                                              }
+                                                            ],
+                                                            "BoneName": "Thumb2.R"
+                                                          }
+                                                        ],
+                                                        "BoneName": "Thumb1.R"
+                                                      }
+                                                    ],
+                                                    "BoneName": "Wrist.R"
+                                                  }
+                                                ],
+                                                "BoneName": "LowerArm.R"
+                                              }
+                                            ],
+                                            "BoneName": "UpperArm.R"
+                                          }
+                                        ],
+                                        "BoneName": "Shoulder.R"
+                                      }
+                                    ],
+                                    "BoneName": "Chest"
+                                  }
+                                ],
+                                "BoneName": "Torso"
+                              }
+                            ],
+                            "BoneName": "Abdomen"
+                          }
+                        ],
+                        "BoneName": "Hips"
+                      },
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "LowerLeg.L_end"
+                              }
+                            ],
+                            "BoneName": "LowerLeg.L"
+                          }
+                        ],
+                        "BoneName": "UpperLeg.L"
+                      },
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [],
+                                "BoneName": "LowerLeg.R_end"
+                              }
+                            ],
+                            "BoneName": "LowerLeg.R"
+                          }
+                        ],
+                        "BoneName": "UpperLeg.R"
+                      }
+                    ],
+                    "BoneName": "Body"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [],
+                        "BoneName": "Foot.L_end"
+                      }
+                    ],
+                    "BoneName": "Foot.L"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [],
+                        "BoneName": "PT.L_end"
+                      }
+                    ],
+                    "BoneName": "PT.L"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [],
+                        "BoneName": "Foot.R_end"
+                      }
+                    ],
+                    "BoneName": "Foot.R"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [],
+                        "BoneName": "PT.R_end"
+                      }
+                    ],
+                    "BoneName": "PT.R"
+                  }
+                ],
+                "BoneName": "Root"
+              }
+            ],
+            "BoneName": "CharacterArmature"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "Formad_Head"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "Formal_Body"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "Formal_Feet"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "Formal_Legs"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Death.Anim",
+        "Size": 67480,
+        "ClipData": {
+          "Name": "CharacterArmature|Death",
+          "BakeStart": 0,
+          "BakeStop": 1.3333333730697632,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Gun_Shoot.Anim",
+        "Size": 51132,
+        "ClipData": {
+          "Name": "CharacterArmature|Gun_Shoot",
+          "BakeStart": 0,
+          "BakeStop": 0.75,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_HitRecieve.Anim",
+        "Size": 49145,
+        "ClipData": {
+          "Name": "CharacterArmature|HitRecieve",
+          "BakeStart": 0,
+          "BakeStop": 0.7083333134651184,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_HitRecieve_2.Anim",
+        "Size": 47579,
+        "ClipData": {
+          "Name": "CharacterArmature|HitRecieve_2",
+          "BakeStart": 0,
+          "BakeStop": 0.7083333134651184,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Idle.Anim",
+        "Size": 51743,
+        "ClipData": {
+          "Name": "CharacterArmature|Idle",
+          "BakeStart": 0,
+          "BakeStop": 2.0833332538604736,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Idle_Gun.Anim",
+        "Size": 51439,
+        "ClipData": {
+          "Name": "CharacterArmature|Idle_Gun",
+          "BakeStart": 0,
+          "BakeStop": 2.0833332538604736,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Idle_Gun_Pointing.Anim",
+        "Size": 52232,
+        "ClipData": {
+          "Name": "CharacterArmature|Idle_Gun_Pointing",
+          "BakeStart": 0,
+          "BakeStop": 2.0833332538604736,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Idle_Gun_Shoot.Anim",
+        "Size": 55477,
+        "ClipData": {
+          "Name": "CharacterArmature|Idle_Gun_Shoot",
+          "BakeStart": 0,
+          "BakeStop": 0.8333333134651184,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Idle_Neutral.Anim",
+        "Size": 46123,
+        "ClipData": {
+          "Name": "CharacterArmature|Idle_Neutral",
+          "BakeStart": 0,
+          "BakeStop": 2.0833332538604736,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Idle_Sword.Anim",
+        "Size": 51945,
+        "ClipData": {
+          "Name": "CharacterArmature|Idle_Sword",
+          "BakeStart": 0,
+          "BakeStop": 2.0833332538604736,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Interact.Anim",
+        "Size": 52027,
+        "ClipData": {
+          "Name": "CharacterArmature|Interact",
+          "BakeStart": 0,
+          "BakeStop": 1.5833333730697632,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Kick_Left.Anim",
+        "Size": 65104,
+        "ClipData": {
+          "Name": "CharacterArmature|Kick_Left",
+          "BakeStart": 0,
+          "BakeStop": 1.1666666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Kick_Right.Anim",
+        "Size": 65105,
+        "ClipData": {
+          "Name": "CharacterArmature|Kick_Right",
+          "BakeStart": 0,
+          "BakeStop": 1.1666666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Punch_Left.Anim",
+        "Size": 61213,
+        "ClipData": {
+          "Name": "CharacterArmature|Punch_Left",
+          "BakeStart": 0,
+          "BakeStop": 1.0416666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Punch_Right.Anim",
+        "Size": 61214,
+        "ClipData": {
+          "Name": "CharacterArmature|Punch_Right",
+          "BakeStart": 0,
+          "BakeStop": 1.0416666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Roll.Anim",
+        "Size": 106231,
+        "ClipData": {
+          "Name": "CharacterArmature|Roll",
+          "BakeStart": 0,
+          "BakeStop": 1.6666666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Run.Anim",
+        "Size": 66554,
+        "ClipData": {
+          "Name": "CharacterArmature|Run",
+          "BakeStart": 0,
+          "BakeStop": 1,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Run_Back.Anim",
+        "Size": 66531,
+        "ClipData": {
+          "Name": "CharacterArmature|Run_Back",
+          "BakeStart": 0,
+          "BakeStop": 1.0416666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Run_Left.Anim",
+        "Size": 61883,
+        "ClipData": {
+          "Name": "CharacterArmature|Run_Left",
+          "BakeStart": 0,
+          "BakeStop": 1,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Run_Right.Anim",
+        "Size": 61884,
+        "ClipData": {
+          "Name": "CharacterArmature|Run_Right",
+          "BakeStart": 0,
+          "BakeStop": 1,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Run_Shoot.Anim",
+        "Size": 67204,
+        "ClipData": {
+          "Name": "CharacterArmature|Run_Shoot",
+          "BakeStart": 0,
+          "BakeStop": 1.0416666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Sword_Slash.Anim",
+        "Size": 57126,
+        "ClipData": {
+          "Name": "CharacterArmature|Sword_Slash",
+          "BakeStart": 0,
+          "BakeStop": 1.2916666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Walk.Anim",
+        "Size": 69691,
+        "ClipData": {
+          "Name": "CharacterArmature|Walk",
+          "BakeStart": 0,
+          "BakeStop": 1.6666666269302368,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "CharacterArmature_Wave.Anim",
+        "Size": 59191,
+        "ClipData": {
+          "Name": "CharacterArmature|Wave",
+          "BakeStart": 0,
+          "BakeStop": 2.0833332538604736,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      }
+    ],
+    "ManifestJSON": {
+      "FBXName": "Formal",
+      "ImportSucceeded": true,
+      "MaterialCount": 5,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Skin"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Red"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Brown"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "LimeGreen"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "Gold"
+        }
+      ],
+      "MeshCount": 4,
+      "MeshDetail": [
+        {
+          "MeshName": "Formad_Head",
+          "MaterialIndex": [
+            0,
+            1,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        {
+          "MeshName": "Formal_Body",
+          "MaterialIndex": [
+            3,
+            0,
+            4
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        {
+          "MeshName": "Formal_Feet",
+          "MaterialIndex": [
+            0,
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        },
+        {
+          "MeshName": "Formal_Legs",
+          "MaterialIndex": [
+            0,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

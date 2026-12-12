@@ -1,0 +1,62 @@
+{
+  "fileId": "gbqeg536gke-mxju59jz-202sz35o2um",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "SM_Street_Pot_SquareWhite_S_FlowerPink_01.~@FFFUB",
+        "MeshName": "SM_Street_Pot_SquareWhite_S_FlowerPink_01",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "SM_Street_Pot_SquareWhite_S_FlowerPink_01",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "M_Pack02_Atlas"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "SM_Street_Pot_SquareWhite_S_FlowerPink_01",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "gbqeg536gke-mxju59jz-202sz35o2um-SM_Street_Pot_SquareWhite_S_FlowerPink_01.~@FFFUB": 0
+  }
+}

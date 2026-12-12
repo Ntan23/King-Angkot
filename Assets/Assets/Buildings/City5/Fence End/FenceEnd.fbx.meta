@@ -1,0 +1,78 @@
+{
+  "fileId": "e4dwtpea81-mxjtziq9-6v0u7vih6x6",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "FenceEnd.~@FFFUB",
+        "MeshName": "FenceEnd",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "FenceEnd",
+      "ImportSucceeded": true,
+      "MaterialCount": 4,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "brick_shade1"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "brick_shade2"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "sandstone_light"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "metal_fence"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "FenceEnd",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              268784,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              56,
+              56,
+              56
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "e4dwtpea81-mxjtziq9-6v0u7vih6x6-FenceEnd.~@FFFUB": 0
+  }
+}

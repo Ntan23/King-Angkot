@@ -1,0 +1,32 @@
+{
+  "fileId": "jv0187lrho-mxju2815-jkggbkfqm9",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "bush_1_crown.~@FFFUB",
+        "MeshName": "bush_1_crown",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "bush_1_trunk.~@FFFUB",
+        "MeshName": "bush_1_trunk",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "jv0187lrho-mxju2815-jkggbkfqm9-bush_1_crown.~@FFFUB": 0,
+    "jv0187lrho-mxju2815-jkggbkfqm9-bush_1_trunk.~@FFFUB": 0
+  }
+}

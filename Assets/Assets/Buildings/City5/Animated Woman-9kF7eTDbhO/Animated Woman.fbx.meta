@@ -1,0 +1,490 @@
+{
+  "fileId": "bdnw504ty-mxjtzf4d-micjrb7f18c",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Woman.~@FFSKIN",
+        "MeshName": "Woman",
+        "Type": "skin",
+        "OrgExtName": ".~@FFSKIN"
+      }
+    ],
+    "BoneInfos": [
+      {
+        "Name": "Animated Woman.sk",
+        "BoneNodes": [
+          {
+            "ChildBones": [
+              {
+                "ChildBones": [
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [
+                                          {
+                                            "ChildBones": [],
+                                            "BoneName": "HeadTop_End_end"
+                                          }
+                                        ],
+                                        "BoneName": "HeadTop_End"
+                                      }
+                                    ],
+                                    "BoneName": "Head"
+                                  }
+                                ],
+                                "BoneName": "Neck"
+                              },
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [
+                                          {
+                                            "ChildBones": [
+                                              {
+                                                "ChildBones": [
+                                                  {
+                                                    "ChildBones": [
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [],
+                                                                "BoneName": "LeftHandThumb4_end"
+                                                              }
+                                                            ],
+                                                            "BoneName": "LeftHandThumb4"
+                                                          }
+                                                        ],
+                                                        "BoneName": "LeftHandThumb3"
+                                                      }
+                                                    ],
+                                                    "BoneName": "LeftHandThumb2"
+                                                  }
+                                                ],
+                                                "BoneName": "LeftHandThumb1"
+                                              },
+                                              {
+                                                "ChildBones": [
+                                                  {
+                                                    "ChildBones": [
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [],
+                                                                "BoneName": "LeftHandIndex4_end"
+                                                              }
+                                                            ],
+                                                            "BoneName": "LeftHandIndex4"
+                                                          }
+                                                        ],
+                                                        "BoneName": "LeftHandIndex3"
+                                                      }
+                                                    ],
+                                                    "BoneName": "LeftHandIndex2"
+                                                  }
+                                                ],
+                                                "BoneName": "LeftHandIndex1"
+                                              }
+                                            ],
+                                            "BoneName": "LeftHand"
+                                          }
+                                        ],
+                                        "BoneName": "LeftForeArm"
+                                      }
+                                    ],
+                                    "BoneName": "LeftArm"
+                                  }
+                                ],
+                                "BoneName": "LeftShoulder"
+                              },
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [
+                                          {
+                                            "ChildBones": [
+                                              {
+                                                "ChildBones": [
+                                                  {
+                                                    "ChildBones": [
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [],
+                                                                "BoneName": "RightHandThumb4_end"
+                                                              }
+                                                            ],
+                                                            "BoneName": "RightHandThumb4"
+                                                          }
+                                                        ],
+                                                        "BoneName": "RightHandThumb3"
+                                                      }
+                                                    ],
+                                                    "BoneName": "RightHandThumb2"
+                                                  }
+                                                ],
+                                                "BoneName": "RightHandThumb1"
+                                              },
+                                              {
+                                                "ChildBones": [
+                                                  {
+                                                    "ChildBones": [
+                                                      {
+                                                        "ChildBones": [
+                                                          {
+                                                            "ChildBones": [
+                                                              {
+                                                                "ChildBones": [],
+                                                                "BoneName": "RightHandIndex4_end"
+                                                              }
+                                                            ],
+                                                            "BoneName": "RightHandIndex4"
+                                                          }
+                                                        ],
+                                                        "BoneName": "RightHandIndex3"
+                                                      }
+                                                    ],
+                                                    "BoneName": "RightHandIndex2"
+                                                  }
+                                                ],
+                                                "BoneName": "RightHandIndex1"
+                                              }
+                                            ],
+                                            "BoneName": "RightHand"
+                                          }
+                                        ],
+                                        "BoneName": "RightForeArm"
+                                      }
+                                    ],
+                                    "BoneName": "RightArm"
+                                  }
+                                ],
+                                "BoneName": "RightShoulder"
+                              }
+                            ],
+                            "BoneName": "Spine2"
+                          }
+                        ],
+                        "BoneName": "Spine1"
+                      }
+                    ],
+                    "BoneName": "Spine"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [],
+                                        "BoneName": "LeftToe_End_end"
+                                      }
+                                    ],
+                                    "BoneName": "LeftToe_End"
+                                  }
+                                ],
+                                "BoneName": "LeftToeBase"
+                              }
+                            ],
+                            "BoneName": "LeftFoot"
+                          }
+                        ],
+                        "BoneName": "LeftLeg"
+                      }
+                    ],
+                    "BoneName": "LeftUpLeg"
+                  },
+                  {
+                    "ChildBones": [
+                      {
+                        "ChildBones": [
+                          {
+                            "ChildBones": [
+                              {
+                                "ChildBones": [
+                                  {
+                                    "ChildBones": [
+                                      {
+                                        "ChildBones": [],
+                                        "BoneName": "RightToe_End_end"
+                                      }
+                                    ],
+                                    "BoneName": "RightToe_End"
+                                  }
+                                ],
+                                "BoneName": "RightToeBase"
+                              }
+                            ],
+                            "BoneName": "RightFoot"
+                          }
+                        ],
+                        "BoneName": "RightLeg"
+                      }
+                    ],
+                    "BoneName": "RightUpLeg"
+                  }
+                ],
+                "BoneName": "Hips"
+              }
+            ],
+            "BoneName": "Armature"
+          },
+          {
+            "ChildBones": [],
+            "BoneName": "Woman"
+          }
+        ],
+        "OrgExtName": ".sk"
+      }
+    ],
+    "Anims": [
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_Death.Anim",
+        "Size": 114580,
+        "ClipData": {
+          "Name": "Armature|Death",
+          "BakeStart": 0,
+          "BakeStop": 2.5999999046325684,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_Idle.Anim",
+        "Size": 71067,
+        "ClipData": {
+          "Name": "Armature|Idle",
+          "BakeStart": 0,
+          "BakeStop": 8.333333015441895,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_Jump.Anim",
+        "Size": 153835,
+        "ClipData": {
+          "Name": "Armature|Jump",
+          "BakeStart": 0,
+          "BakeStop": 2.5999999046325684,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_Jump2.Anim",
+        "Size": 90752,
+        "ClipData": {
+          "Name": "Armature|Jump2",
+          "BakeStart": 0,
+          "BakeStop": 1,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_PickUp.Anim",
+        "Size": 188165,
+        "ClipData": {
+          "Name": "Armature|PickUp",
+          "BakeStart": 0,
+          "BakeStop": 5.966667175292969,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_Punch.Anim",
+        "Size": 56536,
+        "ClipData": {
+          "Name": "Armature|Punch",
+          "BakeStart": 0,
+          "BakeStop": 1,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_Running.Anim",
+        "Size": 65358,
+        "ClipData": {
+          "Name": "Armature|Running",
+          "BakeStart": 0,
+          "BakeStop": 0.699999988079071,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_SitIdle.Anim",
+        "Size": 60850,
+        "ClipData": {
+          "Name": "Armature|SitIdle",
+          "BakeStart": 0,
+          "BakeStop": 6.400000095367432,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_Sitting.Anim",
+        "Size": 116542,
+        "ClipData": {
+          "Name": "Armature|Sitting",
+          "BakeStart": 0,
+          "BakeStop": 4.433332920074463,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      },
+      {
+        "OrgExtName": ".Anim",
+        "Name": "Armature_Walking.Anim",
+        "Size": 81934,
+        "ClipData": {
+          "Name": "Armature|Walking",
+          "BakeStart": 0,
+          "BakeStop": 1.2000000476837158,
+          "SampleRate": 24
+        },
+        "magicNumber": {
+          "magicNumber1": 100,
+          "magicNumber2": 98,
+          "magicNumber3": 158,
+          "magicNumber4": 134,
+          "version": 1009715
+        }
+      }
+    ],
+    "ManifestJSON": {
+      "FBXName": "Animated Woman",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Material"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Woman",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              -2,
+              0.0038419
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

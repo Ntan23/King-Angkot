@@ -1,0 +1,64 @@
+{
+  "fileId": "czvsfdibpfr-mxju29l0-l0ceyl1akm",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Road12_Diagonal_Splitter_L.~@FFFUB",
+        "MeshName": "Road12_Diagonal_Splitter_L",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Road12_Diagonal_Splitter_L",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Road10Material"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Road12_Diagonal_Splitter_L",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -180,
+              2,
+              0.23118,
+              -8,
+              0.065142
+            ],
+            "Scale": [
+              -1,
+              -1,
+              -1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "czvsfdibpfr-mxju29l0-l0ceyl1akm-Road12_Diagonal_Splitter_L.~@FFFUB": 0
+  }
+}

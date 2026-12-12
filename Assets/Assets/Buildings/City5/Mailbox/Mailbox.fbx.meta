@@ -1,0 +1,25 @@
+{
+  "fileId": "u3n2en9l1te-mxjtzk2x-g9kzje77ud",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Mailbox.~@FFFUB",
+        "MeshName": "Mailbox",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "u3n2en9l1te-mxjtzk2x-g9kzje77ud-Mailbox.~@FFFUB": 0
+  }
+}

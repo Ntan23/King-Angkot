@@ -1,0 +1,62 @@
+{
+  "fileId": "i68jji4gbvk-mxju5485-9s5tynmfaj",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "SM_Street_ParkingSign_Monthly_Post_01.~@FFFUB",
+        "MeshName": "SM_Street_ParkingSign_Monthly_Post_01",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "SM_Street_ParkingSign_Monthly_Post_01",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "M_Pack02_Signage2"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "SM_Street_ParkingSign_Monthly_Post_01",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "i68jji4gbvk-mxju5485-9s5tynmfaj-SM_Street_ParkingSign_Monthly_Post_01.~@FFFUB": 0
+  }
+}

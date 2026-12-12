@@ -1,0 +1,53 @@
+{
+  "fileId": "6at3572ct9-mxjtxwwz-p3gtuz92g",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "car_police.~@FFFUB",
+        "MeshName": "car_police",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_police_wheel_front_left.~@FFFUB",
+        "MeshName": "car_police_wheel_front_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_police_wheel_front_right.~@FFFUB",
+        "MeshName": "car_police_wheel_front_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_police_wheel_rear_left.~@FFFUB",
+        "MeshName": "car_police_wheel_rear_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_police_wheel_rear_right.~@FFFUB",
+        "MeshName": "car_police_wheel_rear_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "6at3572ct9-mxjtxwwz-p3gtuz92g-car_police.~@FFFUB": 0,
+    "6at3572ct9-mxjtxwwz-p3gtuz92g-car_police_wheel_front_left.~@FFFUB": 0,
+    "6at3572ct9-mxjtxwwz-p3gtuz92g-car_police_wheel_front_right.~@FFFUB": 0,
+    "6at3572ct9-mxjtxwwz-p3gtuz92g-car_police_wheel_rear_left.~@FFFUB": 0,
+    "6at3572ct9-mxjtxwwz-p3gtuz92g-car_police_wheel_rear_right.~@FFFUB": 0
+  }
+}

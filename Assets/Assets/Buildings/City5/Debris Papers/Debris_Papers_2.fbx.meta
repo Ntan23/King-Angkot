@@ -1,0 +1,66 @@
+{
+  "fileId": "4rnuns417w-mxjtzica-0t8ga5ujjo9",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Debris_Papers_2.~@FFFUB",
+        "MeshName": "Debris_Papers_2",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Debris_Papers_2",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "White"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Debris_Papers_2",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              -17,
+              6244,
+              0
+            ],
+            "Scale": [
+              11,
+              4112,
+              11,
+              4112,
+              11,
+              4112
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "4rnuns417w-mxjtzica-0t8ga5ujjo9-Debris_Papers_2.~@FFFUB": 0
+  }
+}

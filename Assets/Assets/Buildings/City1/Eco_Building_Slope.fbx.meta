@@ -1,0 +1,72 @@
+{
+  "fileId": "me7cxo171jb-mxjt8yp9-8skiab0m0q9",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Eco_Building_Slope.~@FFFUB",
+        "MeshName": "Eco_Building_Slope",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Eco_Building_Slope",
+      "ImportSucceeded": true,
+      "MaterialCount": 3,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Glass"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Color_Glossy"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Eco_Building_Slope",
+          "MaterialIndex": [
+            0,
+            1,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "me7cxo171jb-mxjt8yp9-8skiab0m0q9-Eco_Building_Slope.~@FFFUB": 0
+  }
+}

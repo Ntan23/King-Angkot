@@ -1,0 +1,75 @@
+{
+  "fileId": "dg12gj9vsh-mxjtzij3-k4f17pjj08e",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "TrashContainer.~@FFFUB",
+        "MeshName": "TrashContainer",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "TrashContainer",
+      "ImportSucceeded": true,
+      "MaterialCount": 3,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "DarkGrey"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Green"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Grey"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "TrashContainer",
+          "MaterialIndex": [
+            0,
+            1,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              58,
+              6,
+              58,
+              6,
+              58,
+              6
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "dg12gj9vsh-mxjtzij3-k4f17pjj08e-TrashContainer.~@FFFUB": 0
+  }
+}

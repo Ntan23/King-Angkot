@@ -1,0 +1,32 @@
+{
+  "fileId": "x2mbzpxtei-mxju2e25-vbe1pgt85u",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "crown_1_a.~@FFFUB",
+        "MeshName": "crown_1_a",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "trunk_1_a.~@FFFUB",
+        "MeshName": "trunk_1_a",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "x2mbzpxtei-mxju2e25-vbe1pgt85u-crown_1_a.~@FFFUB": 0,
+    "x2mbzpxtei-mxju2e25-vbe1pgt85u-trunk_1_a.~@FFFUB": 0
+  }
+}

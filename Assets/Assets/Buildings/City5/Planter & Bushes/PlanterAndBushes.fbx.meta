@@ -1,0 +1,25 @@
+{
+  "fileId": "c1pty58ka1q-mxjtzlhl-xz5lwkq9gn",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "PlanterBushes.~@FFFUB",
+        "MeshName": "PlanterBushes",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "c1pty58ka1q-mxjtzlhl-xz5lwkq9gn-PlanterBushes.~@FFFUB": 0
+  }
+}

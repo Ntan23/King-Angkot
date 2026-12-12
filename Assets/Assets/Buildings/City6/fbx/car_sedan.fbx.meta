@@ -1,0 +1,53 @@
+{
+  "fileId": "so79h8ujjae-mxju0qrw-w4szklx6nh",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "car_sedan.~@FFFUB",
+        "MeshName": "car_sedan",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_sedan_wheel_front_left.~@FFFUB",
+        "MeshName": "car_sedan_wheel_front_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_sedan_wheel_front_right.~@FFFUB",
+        "MeshName": "car_sedan_wheel_front_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_sedan_wheel_rear_left.~@FFFUB",
+        "MeshName": "car_sedan_wheel_rear_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_sedan_wheel_rear_right.~@FFFUB",
+        "MeshName": "car_sedan_wheel_rear_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "so79h8ujjae-mxju0qrw-w4szklx6nh-car_sedan.~@FFFUB": 0,
+    "so79h8ujjae-mxju0qrw-w4szklx6nh-car_sedan_wheel_front_left.~@FFFUB": 0,
+    "so79h8ujjae-mxju0qrw-w4szklx6nh-car_sedan_wheel_front_right.~@FFFUB": 0,
+    "so79h8ujjae-mxju0qrw-w4szklx6nh-car_sedan_wheel_rear_left.~@FFFUB": 0,
+    "so79h8ujjae-mxju0qrw-w4szklx6nh-car_sedan_wheel_rear_right.~@FFFUB": 0
+  }
+}

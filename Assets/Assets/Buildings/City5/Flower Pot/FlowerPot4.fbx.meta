@@ -1,0 +1,72 @@
+{
+  "fileId": "7e11tdo5hdi-mxjtzjhu-kbzbardk7qj",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "FlowerPot4.~@FFFUB",
+        "MeshName": "FlowerPot4",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "FlowerPot4",
+      "ImportSucceeded": true,
+      "MaterialCount": 3,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "VaseFlowerPot4"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "GroundFlowerPot4"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "PlantFlowerPot4"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "FlowerPot4",
+          "MaterialIndex": [
+            0,
+            1,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "7e11tdo5hdi-mxjtzjhu-kbzbardk7qj-FlowerPot4.~@FFFUB": 0
+  }
+}

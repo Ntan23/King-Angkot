@@ -1,0 +1,93 @@
+{
+  "fileId": "of86w70xh9-mxjtzhvs-zxj4gxil48",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "BuildingCornerRed.~@FFFUB",
+        "MeshName": "BuildingCornerRed",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "buildingRedCorner",
+      "ImportSucceeded": true,
+      "MaterialCount": 7,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "brick_shade1"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "concrete"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "window_frame"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "window_glass"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "wood"
+        },
+        {
+          "Index": 5,
+          "MaterialName": "sandstone"
+        },
+        {
+          "Index": 6,
+          "MaterialName": "brick_shade2"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "BuildingCornerRed",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              1,
+              51638,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              60,
+              60,
+              60
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "of86w70xh9-mxjtzhvs-zxj4gxil48-BuildingCornerRed.~@FFFUB": 0
+  }
+}

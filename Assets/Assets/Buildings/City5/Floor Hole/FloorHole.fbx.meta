@@ -1,0 +1,25 @@
+{
+  "fileId": "wxg145052t9-mxjtzjbc-qf0nhnvsu0n",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "FloorHole.~@FFFUB",
+        "MeshName": "FloorHole",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "wxg145052t9-mxjtzjbc-qf0nhnvsu0n-FloorHole.~@FFFUB": 0
+  }
+}

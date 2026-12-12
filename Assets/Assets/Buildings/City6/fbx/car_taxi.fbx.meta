@@ -1,0 +1,53 @@
+{
+  "fileId": "oq2fizi0n-mxju0ruf-ockx40vwrtj",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "car_taxi.~@FFFUB",
+        "MeshName": "car_taxi",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_taxi_wheel_front_left.~@FFFUB",
+        "MeshName": "car_taxi_wheel_front_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_taxi_wheel_front_right.~@FFFUB",
+        "MeshName": "car_taxi_wheel_front_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_taxi_wheel_rear_left.~@FFFUB",
+        "MeshName": "car_taxi_wheel_rear_left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "car_taxi_wheel_rear_right.~@FFFUB",
+        "MeshName": "car_taxi_wheel_rear_right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "oq2fizi0n-mxju0ruf-ockx40vwrtj-car_taxi.~@FFFUB": 0,
+    "oq2fizi0n-mxju0ruf-ockx40vwrtj-car_taxi_wheel_front_left.~@FFFUB": 0,
+    "oq2fizi0n-mxju0ruf-ockx40vwrtj-car_taxi_wheel_front_right.~@FFFUB": 0,
+    "oq2fizi0n-mxju0ruf-ockx40vwrtj-car_taxi_wheel_rear_left.~@FFFUB": 0,
+    "oq2fizi0n-mxju0ruf-ockx40vwrtj-car_taxi_wheel_rear_right.~@FFFUB": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "fileId": "vga70vverg-mxju2a55-6rv49flv2o8",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Road1_Curve2.~@FFFUB",
+        "MeshName": "Road1_Curve2",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "vga70vverg-mxju2a55-6rv49flv2o8-Road1_Curve2.~@FFFUB": 0
+  }
+}

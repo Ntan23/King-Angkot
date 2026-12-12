@@ -1,0 +1,25 @@
+{
+  "fileId": "4u6adewigl-mxju2dvc-xg9m4b42lde",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Tree4.~@FFFUB",
+        "MeshName": "Tree4",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "4u6adewigl-mxju2dvc-xg9m4b42lde-Tree4.~@FFFUB": 0
+  }
+}

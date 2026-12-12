@@ -1,0 +1,101 @@
+{
+  "fileId": "vijztxbxx28-mxjt90m2-ct5rd0qvigh",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Regular_Building_TwistedTower_Large.~@FFFUB",
+        "MeshName": "Regular_Building_TwistedTower_Large",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Regular_Building_TwistedTower_Large_NightLight.~@FFFUB",
+        "MeshName": "Regular_Building_TwistedTower_Large_NightLight",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Regular_Building_TwistedTower_Large",
+      "ImportSucceeded": true,
+      "MaterialCount": 3,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Glass"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Emissive"
+        }
+      ],
+      "MeshCount": 2,
+      "MeshDetail": [
+        {
+          "MeshName": "Regular_Building_TwistedTower_Large",
+          "MaterialIndex": [
+            0,
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Regular_Building_TwistedTower_Large_NightLight",
+          "MaterialIndex": [
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "vijztxbxx28-mxjt90m2-ct5rd0qvigh-Regular_Building_TwistedTower_Large.~@FFFUB": 0,
+    "vijztxbxx28-mxjt90m2-ct5rd0qvigh-Regular_Building_TwistedTower_Large_NightLight.~@FFFUB": 0
+  }
+}

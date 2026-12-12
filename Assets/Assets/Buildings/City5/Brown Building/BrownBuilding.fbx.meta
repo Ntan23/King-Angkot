@@ -1,0 +1,84 @@
+{
+  "fileId": "zi7sjs54nis-mxjtzha4-iw6rfqins9",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "BrownBuilding.~@FFFUB",
+        "MeshName": "BrownBuilding",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "BrownBuilding",
+      "ImportSucceeded": true,
+      "MaterialCount": 5,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "brick_shade3"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "sandstone"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "window_glass"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "window_frame"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "concrete"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "BrownBuilding",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              1,
+              1,
+              0,
+              383045
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "zi7sjs54nis-mxjtzha4-iw6rfqins9-BrownBuilding.~@FFFUB": 0
+  }
+}

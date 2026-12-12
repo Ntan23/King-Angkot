@@ -1,0 +1,218 @@
+{
+  "fileId": "x3vchdi4q6q-mxjt9a3n-44exco2gk6v",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Van.~@FFFUB",
+        "MeshName": "Van",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Van_Wheel_Front_Left.~@FFFUB",
+        "MeshName": "Van_Wheel_Front_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Van_Wheel_Front_Right.~@FFFUB",
+        "MeshName": "Van_Wheel_Front_Right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Van_Wheel_Rear_Left.~@FFFUB",
+        "MeshName": "Van_Wheel_Rear_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Van_Wheel_Rear_Right.~@FFFUB",
+        "MeshName": "Van_Wheel_Rear_Right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Van",
+      "ImportSucceeded": true,
+      "MaterialCount": 5,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Color_Glossy"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Metal"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Glass"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "Car_Taillights"
+        }
+      ],
+      "MeshCount": 5,
+      "MeshDetail": [
+        {
+          "MeshName": "Van",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Van_Wheel_Front_Right",
+          "MaterialIndex": [
+            0,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              922852,
+              -1,
+              40147,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Van_Wheel_Front_Left",
+          "MaterialIndex": [
+            0,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              922852,
+              -1,
+              40147,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Van_Wheel_Rear_Right",
+          "MaterialIndex": [
+            0,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              922852,
+              1,
+              40147,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Van_Wheel_Rear_Left",
+          "MaterialIndex": [
+            0,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              922852,
+              1,
+              40147,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "x3vchdi4q6q-mxjt9a3n-44exco2gk6v-Van.~@FFFUB": 0,
+    "x3vchdi4q6q-mxjt9a3n-44exco2gk6v-Van_Wheel_Front_Left.~@FFFUB": 0,
+    "x3vchdi4q6q-mxjt9a3n-44exco2gk6v-Van_Wheel_Front_Right.~@FFFUB": 0,
+    "x3vchdi4q6q-mxjt9a3n-44exco2gk6v-Van_Wheel_Rear_Left.~@FFFUB": 0,
+    "x3vchdi4q6q-mxjt9a3n-44exco2gk6v-Van_Wheel_Rear_Right.~@FFFUB": 0
+  }
+}

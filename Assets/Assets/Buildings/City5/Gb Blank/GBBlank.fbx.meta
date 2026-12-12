@@ -1,0 +1,25 @@
+{
+  "fileId": "ngbgujf634s-mxjtzjw0-n35lna2rzb",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "GBBlank.~@FFFUB",
+        "MeshName": "GBBlank",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "ngbgujf634s-mxjtzjw0-n35lna2rzb-GBBlank.~@FFFUB": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "fileId": "l5lbuhxpgxf-mxjt947d-jjz4x1dzvfp",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Set_B_Tiles_04.~@FFFUB",
+        "MeshName": "Set_B_Tiles_04",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Set_B_Tiles_04",
+      "ImportSucceeded": true,
+      "MaterialCount": 4,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Grass"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Tile_1"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Asphalt_Dark_Gray"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Set_B_Tiles_04",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "l5lbuhxpgxf-mxjt947d-jjz4x1dzvfp-Set_B_Tiles_04.~@FFFUB": 0
+  }
+}

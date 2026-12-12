@@ -1,0 +1,101 @@
+{
+  "fileId": "n9015w53hde-mxjt8ved-zvn07oznj1",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Billboard_4x1_04.~@FFFUB",
+        "MeshName": "Billboard_4x1_04",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Billboard_4x1_04_Line.~@FFFUB",
+        "MeshName": "Billboard_4x1_04_Line",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Billboard_4x1_04",
+      "ImportSucceeded": true,
+      "MaterialCount": 3,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Billboard"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "scrolling text"
+        }
+      ],
+      "MeshCount": 2,
+      "MeshDetail": [
+        {
+          "MeshName": "Billboard_4x1_04",
+          "MaterialIndex": [
+            0,
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Billboard_4x1_04_Line",
+          "MaterialIndex": [
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "n9015w53hde-mxjt8ved-zvn07oznj1-Billboard_4x1_04.~@FFFUB": 0,
+    "n9015w53hde-mxjt8ved-zvn07oznj1-Billboard_4x1_04_Line.~@FFFUB": 0
+  }
+}

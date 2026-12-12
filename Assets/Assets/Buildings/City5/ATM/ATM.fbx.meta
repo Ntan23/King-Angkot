@@ -1,0 +1,25 @@
+{
+  "fileId": "jrenrqqjksp-mxjtzfsx-n9zdcrsv3k",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "ATM.~@FFFUB",
+        "MeshName": "ATM",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": []
+  },
+  "subColliderLOD": {
+    "jrenrqqjksp-mxjtzfsx-n9zdcrsv3k-ATM.~@FFFUB": 0
+  }
+}
