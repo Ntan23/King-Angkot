@@ -291,6 +291,41 @@
       ],
       "apiTargetV2": "server",
       "key": "signal_41369480"
+    },
+    "signal_42598733": {
+      "name": "OnVehicleSpawnRequested",
+      "enitityType": "Entity",
+      "typeID": 100008,
+      "propCount": 1,
+      "props": [
+        {
+          "name": "player",
+          "value": "Player",
+          "key": 0
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_42598733"
+    },
+    "signal_64593725": {
+      "name": "OnSpawnZoneVehicleCreated",
+      "enitityType": "Entity",
+      "typeID": 100009,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "player",
+          "value": "Player",
+          "key": 0
+        },
+        {
+          "name": "vehicle",
+          "value": "Vehicle",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_64593725"
     }
   },
   "customName": {
@@ -307,7 +342,9 @@
     "OnRouteSelectionUIAction": "signal_93560703",
     "OnHubVehicleDriverChanged": "signal_72257517",
     "OnRouteSwitchCommitted": "signal_41369480",
-    "OnPassengerDroppedOff": "signal_37215924"
+    "OnPassengerDroppedOff": "signal_37215924",
+    "OnVehicleSpawnRequested": "signal_42598733",
+    "OnSpawnZoneVehicleCreated": "signal_64593725"
   },
   "children": []
 }

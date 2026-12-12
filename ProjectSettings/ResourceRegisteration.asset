@@ -350,6 +350,18 @@
               "scriptName": "RouteBFameCount"
             }
           ]
+        },
+        {
+          "refer": {
+            "fileId": "tgzvh1qkiio-mxhnb566-hefrw62wpm",
+            "filePath": "Assets\\VehicleSpawnPrompt.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "VehicleSpawnPrompt",
+          "children": []
         }
       ]
     },
@@ -710,6 +722,11 @@
             {
               "id": "lgkiUTGf",
               "scriptName": "RouteBTerminalH"
+            },
+            {
+              "id": "qqqbHz5B",
+              "scriptName": "VehicleSpawnZone",
+              "_isNewInSession": true
             }
           ]
         }
@@ -740,6 +757,18 @@
             "fileType": "prefab"
           },
           "scriptName": "TerminalCollisionProxy",
+          "children": []
+        },
+        {
+          "refer": {
+            "fileId": "89u8fdj2reg-mxerm4j8-jzv7iqryg4",
+            "filePath": "Assets\\Prefabs\\Sports Car.prefab",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "prefab"
+          },
+          "scriptName": "SportsCar",
           "children": []
         }
       ]

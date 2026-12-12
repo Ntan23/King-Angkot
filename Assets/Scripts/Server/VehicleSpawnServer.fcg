@@ -1,0 +1,92 @@
+// Owns the spawn zone and authorizes requests from its per-player button.
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Physics.fcc" as PhysicsLib
+import "Hud.fcc" as HudLib
+import "Player.fcc" as PlayerLib
+import "Combat.fcc" as CombatLib
+import "Map.fcc" as MapLib
+import "./VehicleManager.fcg" as VehicleManager
+
+[platform_server]
+graph VehicleSpawnServer {
+    prompts Map<entity<Player>, entity<CustomUI>>
+
+    // Starts with no active prompts when the zone is created.
+    event OnAwake() {
+        prompts = Map<entity<Player>, entity<CustomUI>>{}
+    }
+
+    // Shows the prompt only to a player entering the trigger.
+    event OnTriggerEnter(target entity<Entity>) {
+        if !HasComponent(target, typeof(Player)) {
+            return
+        }
+        var player = target as entity<Player>
+        if player == nil || MapLib.ContainKey(prompts, player) {
+            return
+        }
+        CreateCustomUI(out var prompt, player, EResUI.VehicleSpawnPrompt)
+        if prompt != nil {
+            prompts[player] = prompt
+        }
+    }
+
+    // Removes the player's prompt and revokes permission to spawn.
+    func HidePrompt(player entity<Player>) {
+        if player == nil || !MapLib.ContainKey(prompts, player) {
+            return
+        }
+        var prompt = prompts[player]
+        MapLib.Remove(prompts, player)
+        if prompt != nil {
+            DestroyCustomUI(prompt)
+        }
+    }
+
+    // Hides the button as the player leaves the trigger.
+    event OnTriggerLeave(target entity<Entity>) {
+        if HasComponent(target, typeof(Player)) {
+            HidePrompt(target as entity<Player>)
+        }
+    }
+
+    // Revokes spawning permission when the player is eliminated.
+    event OnPlayerBeEliminated(player entity<Player>) {
+        HidePrompt(player)
+    }
+
+    // Removes the prompt and releases the owned car when the player quits.
+    event OnPlayerQuit(player entity<Player>) {
+        HidePrompt(player)
+        VehicleManager.ReleaseVehicle(player)
+    }
+
+    // Clears the zone's prompts before its entity is destroyed.
+    event OnDestroy() {
+        for player, prompt in prompts {
+            if prompt != nil {
+                DestroyCustomUI(prompt)
+            }
+        }
+        MapLib.Clear(prompts)
+    }
+
+    // Authorizes the request using the same trigger membership that shows the button.
+    event OnVehicleSpawnRequested(player entity<Player>) {
+        LogInfo("[VehicleSpawn] server received spawn request")
+        if player == nil || !MapLib.ContainKey(prompts, player) {
+            LogInfo("[VehicleSpawn] request rejected: player missing or no active zone prompt")
+            return
+        }
+
+        LogInfo("[VehicleSpawn] request authorized; checking placement")
+        var vehicle = VehicleManager.SpawnBesidePlayer(player)
+        if vehicle == nil {
+            LogInfo("[VehicleSpawn] request ended without a vehicle")
+        }
+        if vehicle != nil {
+            DispatchEvent(OnSpawnZoneVehicleCreated, thisEntity<Entity>, List<object>{player, vehicle})
+        }
+    }
+}

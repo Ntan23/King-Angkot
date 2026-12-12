@@ -16,6 +16,34 @@
   },
   "editorLockValue": false,
   "editorVisibleValue": true,
-  "TypeDefines": {}
+  "TypeDefines": {
+    "CustomComponent25510046": {
+      "label": "VehicleSlotState",
+      "name": "CustomComponent25510046",
+      "bases": [],
+      "ecaScripts": [],
+      "typeID": 100005,
+      "PropDefines": [
+        {
+          "propID": 100006,
+          "name": "OwnerPlayer",
+          "label": "Owner Player",
+          "type": "Entity",
+          "value": null,
+          "observable": false,
+          "autoStorage": false
+        },
+        {
+          "propID": 100007,
+          "name": "SpawnedVehicle",
+          "label": "Spawned Vehicle",
+          "type": "Entity",
+          "value": null,
+          "observable": false,
+          "autoStorage": false
+        }
+      ]
+    }
+  }
 }
 //"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

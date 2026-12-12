@@ -1,0 +1,105 @@
+// Places Sports Cars and keeps at most one spawned car per player.
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Physics.fcc" as PhysicsLib
+import "LevelObject.fcc" as LevelObjectLib
+import "Player.fcc" as PlayerLib
+import "List.fcc" as ListLib
+import "Map.fcc" as MapLib
+import "Math.fcc" as MathLib
+import "Convert.fcc" as ConvertLib
+
+[platform_server]
+static graph VehicleManager_Server {
+    vehiclesByPlayer Map<entity<Player>, entity<Vehicle>> = Map<entity<Player>, entity<Vehicle>>{}
+
+    // Destroys the player's previous car and clears its ownership entry.
+    func ReleaseVehicle(player entity<Player>) {
+        if player == nil || !MapLib.ContainKey(vehiclesByPlayer, player) {
+            return
+        }
+        var previousVehicle = vehiclesByPlayer[player]
+        MapLib.Remove(vehiclesByPlayer, player)
+        if previousVehicle != nil {
+            Destroy(previousVehicle)
+        }
+    }
+
+    // Checks ground and car-sized clearance on one side before creating the prefab.
+    func TrySpawnAtSide(position Vector3, right Vector3, heading Vector3, offset float) entity<Vehicle> {
+        var rotation = MathLib.DirectionToEulerAngle(heading)
+        var side = "right"
+        if offset < 0.0 {
+            side = "left"
+        }
+        var probeStart = Vector3{position.X + right.X * offset, position.Y + 2.0, position.Z + right.Z * offset}
+        SingleRaycast(probeStart, Vector3{0.0, -1.0, 0.0}, 4.0, List<int>{}, false, out var groundEntity, out var ground, out var groundDistance, out var groundNormal)
+        LogInfo("[VehicleSpawn] " + side + " ray result: distance=" + ConvertLib.ToString(groundDistance) + ", normalY=" + ConvertLib.ToString(groundNormal.Y))
+        if groundNormal.Y < 0.85 {
+            LogInfo("[VehicleSpawn] " + side + " rejected: no usable ground or ground too steep")
+            return nil
+        }
+        if groundEntity != nil && (HasComponent(groundEntity, typeof(Player)) || HasComponent(groundEntity, typeof(Vehicle))) {
+            LogInfo("[VehicleSpawn] " + side + " rejected: ray hit a player or vehicle")
+            return nil
+        }
+
+        var spawnPosition = Vector3{ground.X, ground.Y + 0.15, ground.Z}
+        var clearanceCenter = Vector3{ground.X, ground.Y + 0.95, ground.Z}
+        BoxOverlap(Vector3{1.35, 0.75, 2.65}, clearanceCenter, rotation, List<int>{}, false, out var obstacles)
+        if ListLib.Length(obstacles) > 0 {
+            LogInfo("[VehicleSpawn] " + side + " rejected: clearance overlaps=" + ConvertLib.ToString(ListLib.Length(obstacles)))
+            return nil
+        }
+
+        LogInfo("[VehicleSpawn] " + side + " placement passed")
+        return SpawnCarAt(spawnPosition, heading, side)
+    }
+
+    // Instantiates and positions a Sports Car at the selected location.
+    func SpawnCarAt(spawnPosition Vector3, heading Vector3, side string) entity<Vehicle> {
+        InstantiatePrefab(out var createdCar, EResPrefab.SportsCar, false)
+        if createdCar == nil {
+            LogInfo("[VehicleSpawn] " + side + " rejected: prefab instantiation returned nil")
+            return nil
+        }
+        if !HasComponent(createdCar, typeof(Vehicle)) {
+            LogInfo("[VehicleSpawn] " + side + " rejected: instantiated entity has no Vehicle component")
+            Destroy(createdCar)
+            return nil
+        }
+
+        var vehicle = createdCar as entity<Vehicle>
+        PlayerLib.Teleport(vehicle, spawnPosition, heading)
+        LogInfo("[VehicleSpawn] " + side + " target " + ConvertLib.ToString(spawnPosition) + "; vehicle position after teleport " + ConvertLib.ToString(vehicle<Transform>.Position))
+        return vehicle
+    }
+
+    // Prefers clear ground on either side and still places a car nearby if both checks fail.
+    func SpawnBesidePlayer(player entity<Player>) entity<Vehicle> {
+        var position = player<Player>.Position
+        var forward = player<Player>.Forward
+        var flatForward = Vector3{forward.X, 0.0, forward.Z}
+        if flatForward.X == 0.0 && flatForward.Z == 0.0 {
+            flatForward = Vector3{0.0, 0.0, 1.0}
+        }
+        var heading = MathLib.Normalize(flatForward)
+        var right = Vector3{heading.Z, 0.0, -heading.X}
+        LogInfo("[VehicleSpawn] player position " + ConvertLib.ToString(position))
+        var vehicle = TrySpawnAtSide(position, right, heading, 4.0)
+        if vehicle == nil {
+            vehicle = TrySpawnAtSide(position, right, heading, -4.0)
+        }
+        if vehicle == nil {
+            var fallbackPosition = Vector3{position.X + right.X * 4.0, position.Y + 0.75, position.Z + right.Z * 4.0}
+            LogInfo("[VehicleSpawn] using nearby fallback placement")
+            vehicle = SpawnCarAt(fallbackPosition, heading, "fallback")
+        }
+        if vehicle != nil {
+            ReleaseVehicle(player)
+            vehiclesByPlayer[player] = vehicle
+            LogInfo("[VehicleSpawn] Sports Car placed and ownership recorded")
+        }
+        return vehicle
+    }
+}
