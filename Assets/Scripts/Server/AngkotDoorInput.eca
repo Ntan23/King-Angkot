@@ -1,0 +1,94 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hbe",
+        "id": "W^de{(DGQKFD(K{,{sNG",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 135,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnClick",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "UseDoor",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "fu%3[,Rb~UU{x_[6Yu]t",
+            "extraState": {
+              "X": 350,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "AddTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "I?=SlCB*uQ,B2wEt;t(,",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "/M|7}PO#K@g`]e6g=7G3",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "[b8j/yD.Tx=d4ZgWTiEh",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "cvy/090fQC=a.H/3AE2.",
+                  "fields": {
+                    "V": "KA_Drive_Door"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "graphData": {
+    "ownerType": "Component",
+    "componentTypes": "CustomHud",
+    "isStatic": false,
+    "platform": 2
+  },
+  "variables": []
+}
+//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

@@ -43,6 +43,62 @@
           "autoStorage": false
         }
       ]
+    },
+    "CustomComponent14830598": {
+      "label": "AngkotRide",
+      "name": "CustomComponent14830598",
+      "bases": [
+        "Component"
+      ],
+      "ecaScripts": [],
+      "typeID": 100024,
+      "PropDefines": [
+        {
+          "propID": 100025,
+          "name": "RideDriver",
+          "label": "Driver",
+          "type": "Entity",
+          "value": null,
+          "observable": false,
+          "autoStorage": false
+        },
+        {
+          "propID": 100026,
+          "name": "RidePrompt",
+          "label": "Spawn prompt",
+          "type": "Entity",
+          "value": null,
+          "observable": false,
+          "autoStorage": false
+        }
+      ]
+    },
+    "Player": {
+      "label": "Player",
+      "name": "Player",
+      "bases": [
+        "FightingEntity",
+        "ScoreableEntity",
+        "RankableEntity",
+        "Visibility",
+        "BuffableEntity",
+        "FormulableEntity",
+        "AnimationControllerAble"
+      ],
+      "ecaScripts": [],
+      "typeID": 14,
+      "PropDefines": [
+        {
+          "propID": 100027,
+          "name": "KAOwnedAngkot",
+          "label": "Owned Angkot",
+          "type": "Entity",
+          "value": null,
+          "observable": false,
+          "autoStorage": false
+        }
+      ],
+      "IsPartial": true
     }
   }
 }

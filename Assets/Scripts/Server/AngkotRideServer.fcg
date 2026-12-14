@@ -1,0 +1,411 @@
+// OldBermuda owner-operated Angkot. Attach once to the van root.
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Physics.fcc" as PhysicsLib
+import "Hud.fcc" as HudLib
+import "Combat.fcc" as CombatLib
+import "Player.fcc" as PlayerLib
+import "Camera.fcc" as CameraLib
+import "Math.fcc" as MathLib
+import "Convert.fcc" as ConvertLib
+import "List.fcc" as ListLib
+import "Time.fcc" as TimeLib
+
+[platform_server]
+graph AngkotRideServer {
+    driver entity<Player>
+    door entity<CustomUI>
+    controls entity<CustomUI>
+    doorLabel entity<UIWidgetLabel>
+    speedLabel entity<UIWidgetLabel>
+    rideCamera entity<Camera>
+    previousCamera entity<Camera>
+    wasVisible bool
+    driving bool
+    ownerWait int
+    returnTicks int
+    boardPoint Vector3
+    inputOrigin Vector3
+    lastSample Vector3
+    forwardAxis int
+    rightAxis int
+    gasTicks int
+    steerTicks int
+    speed float
+    steer float
+    yaw float
+    pitch float
+    shownSpeed int
+
+    // Entry is owner-only. The prefab can awake before the spawner assigns the owner.
+    event OnFixedUpdate() {
+        if driver == nil {
+            driver = thisEntity<AngkotRide>.Driver as entity<Player>
+            if driver == nil {
+                ownerWait = ownerWait + 1
+                if ownerWait > 60 {
+                    Destroy(thisEntity<Entity>)
+                }
+                return
+            }
+            RemoveTag(driver, "KA_Drive_Door")
+        }
+        if returnTicks > 0 {
+            returnTicks = returnTicks - 1
+            if returnTicks == 0 {
+                RestoreCamera()
+                DeleteRideCamera()
+            }
+            return
+        }
+        if !driving {
+            CheckEntry()
+            return
+        }
+        if HasTag(driver, "KA_Drive_Door") {
+            ExitRide()
+            return
+        }
+        Drive()
+        SyncSeat(false)
+        var kmh = MathLib.Round(MathLib.Abs(speed) * 3.6)
+        if speedLabel != nil && shownSpeed != kmh {
+            shownSpeed = kmh
+            speedLabel<UIWidgetLabel>.Text = ConvertLib.ToString(kmh)
+        }
+    }
+
+    func CheckEntry() {
+        if MathLib.Magnitude(driver<Player>.Position - thisEntity<Transform>.Position) > 2.8 {
+            HideDoor()
+            RemoveTag(driver, "KA_Drive_Door")
+            return
+        }
+        if door == nil {
+            CreateCustomUI(out var prompt, driver, EResUI.AngkotDoor)
+            door = prompt
+            if door != nil {
+                doorLabel = GetWidgetFromCustomUI(driver, door, EResUIAngkotDoor.DoorLabel) as entity<UIWidgetLabel>
+            }
+        }
+        if door != nil && HasTag(driver, "KA_Drive_Door") {
+            RemoveTag(driver, "KA_Drive_Door")
+            EnterRide()
+        }
+    }
+
+    func HideDoor() {
+        if door != nil {
+            DestroyCustomUI(door)
+            door = nil
+            doorLabel = nil
+        }
+    }
+
+    func ClearButtons() {
+        RemoveTag(driver, "KA_Drive_Gas")
+        RemoveTag(driver, "KA_Drive_Reverse")
+        RemoveTag(driver, "KA_Drive_Left")
+        RemoveTag(driver, "KA_Drive_Right")
+        RemoveTag(driver, "KA_Drive_Brake")
+        RemoveTag(driver, "KA_Drive_Door")
+    }
+
+    func EnterRide() {
+        CreateCustomUI(out var panel, driver, EResUI.AngkotControls)
+        if panel == nil {
+            return
+        }
+        controls = panel
+        speedLabel = GetWidgetFromCustomUI(driver, controls, EResUIAngkotControls.Speed) as entity<UIWidgetLabel>
+        shownSpeed = -1
+        previousCamera = GetCurrentCamera(driver)
+        CreateCamera(CameraType.Custom, out var view)
+        rideCamera = view
+        SetCameraFollow(view, thisEntity<Entity>, Vector3{0.0, 3.45, -6.6}, CoordinateSystemType.LocalPosition)
+        SetCameraFocus(view, thisEntity<Entity>, Vector3{0.0, 1.12, 0.7}, CoordinateSystemType.LocalPosition)
+        SwitchCamera(driver, view, CameraTransitionType.Default, 0.0)
+        boardPoint = driver<Player>.Position
+        wasVisible = driver<Visibility>.Visible
+        driver<Visibility>.Visible = false
+        SetDefaultUIStatus(driver, DefaultUIType.MovingJoystick, ThreeStatusSwitch.Close)
+        ClearButtons()
+        AddTag(driver, "KA_Drive_Active")
+        speed = 0.0
+        steer = 0.0
+        yaw = thisEntity<Transform>.Rotation.Y
+        forwardAxis = 0
+        rightAxis = 0
+        gasTicks = 0
+        steerTicks = 0
+        lastSample = Vector3{0.0, 0.0, 0.0}
+        SyncSeat(true)
+        if doorLabel != nil {
+            doorLabel<UIWidgetLabel>.Text = "EXIT ANGKOT"
+        }
+        driving = true
+    }
+
+    func SyncSeat(initial bool) {
+        var pos = thisEntity<Transform>.Position
+        var s = MathLib.Sin(yaw)
+        var c = MathLib.Cos(yaw)
+        var seat = Vector3{pos.X + s * 0.67 + c * 0.32, pos.Y + 0.12, pos.Z + c * 0.67 - s * 0.32}
+        inputOrigin = driver<Player>.Position
+        if initial || MathLib.Magnitude(inputOrigin - seat) > 0.58 {
+            var facing = driver<Player>.Forward
+            if initial {
+                facing = Vector3{s, 0.0, c}
+            }
+            PlayerLib.Teleport(driver, seat, facing)
+            inputOrigin = seat
+        }
+    }
+
+    func RestoreCamera() {
+        if previousCamera == nil {
+            CreateCamera(CameraType.Classic, out var fallback)
+            previousCamera = fallback
+        }
+        SwitchCamera(driver, previousCamera, CameraTransitionType.Default, 0.0)
+    }
+
+    func DeleteRideCamera() {
+        if rideCamera != nil {
+            Destroy(rideCamera)
+            rideCamera = nil
+        }
+    }
+
+    // PC Debug maps WASD to avatar movement. Sample before any seat correction.
+    // Use separate timers so steering can change while acceleration stays down.
+    func ReadMovement() {
+        if gasTicks > 0 {
+            gasTicks = gasTicks - 1
+        } else {
+            forwardAxis = 0
+        }
+        if steerTicks > 0 {
+            steerTicks = steerTicks - 1
+        } else {
+            rightAxis = 0
+        }
+        var delta = driver<Player>.Position - inputOrigin
+        var length = MathLib.Magnitude(Vector3{delta.X, 0.0, delta.Z})
+        if length <= 0.014 || length >= 0.46 {
+            if lastSample.Y < 4.0 {
+                lastSample = Vector3{lastSample.X, lastSample.Y + 1.0, lastSample.Z}
+            } else {
+                lastSample = Vector3{0.0, 0.0, 0.0}
+            }
+            return
+        }
+        var s = MathLib.Sin(yaw)
+        var c = MathLib.Cos(yaw)
+        var f = delta.X * s + delta.Z * c
+        var r = delta.X * c - delta.Z * s
+        if f > 0.009 {
+            gasTicks = 4
+            if forwardAxis == 1 {
+                gasTicks = 5
+            }
+            forwardAxis = 1
+        }
+        if f < -0.009 {
+            gasTicks = 4
+            if forwardAxis == -1 {
+                gasTicks = 7
+            }
+            forwardAxis = -1
+        }
+        if r > 0.009 {
+            steerTicks = 4
+            if rightAxis == 1 {
+                steerTicks = 7
+            }
+            rightAxis = 1
+        }
+        if r < -0.009 {
+            steerTicks = 4
+            if rightAxis == -1 {
+                steerTicks = 7
+            }
+            rightAxis = -1
+        }
+        if MathLib.Abs(f) <= 0.009 && MathLib.Abs(lastSample.Z) <= 0.009 {
+            forwardAxis = 0
+            gasTicks = 0
+        }
+        if MathLib.Abs(r) <= 0.009 && MathLib.Abs(lastSample.X) <= 0.009 {
+            rightAxis = 0
+            steerTicks = 0
+        }
+        lastSample = Vector3{r, 0.0, f}
+    }
+
+    // Both sources feed the same controls. Brake wins over throttle.
+    func Drive() {
+        ReadMovement()
+        var gas = HasTag(driver, "KA_Drive_Gas") || forwardAxis > 0
+        var left = HasTag(driver, "KA_Drive_Left") || rightAxis < 0
+        var reverse = HasTag(driver, "KA_Drive_Reverse") || forwardAxis < 0
+        var right = HasTag(driver, "KA_Drive_Right") || rightAxis > 0
+        var brake = HasTag(driver, "KA_Drive_Brake") || (gas && reverse)
+        var turnTarget = 0.0
+        if left {
+            turnTarget = turnTarget - 1.0
+        }
+        if right {
+            turnTarget = turnTarget + 1.0
+        }
+        steer = steer + MathLib.Clamp(turnTarget - steer, -0.165, 0.165)
+        var dt = 0.0333333
+        var target = 0.0
+        var rate = 3.5
+        if gas {
+            target = 15.0
+            rate = 5.8
+        }
+        if reverse {
+            target = -4.5
+            rate = 5.8
+        }
+        if brake || speed * target < 0.0 {
+            target = 0.0
+            rate = 14.0
+        }
+        speed = speed + MathLib.Clamp(target - speed, -rate * dt, rate * dt)
+        var turnRate = MathLib.Clamp(83.0 - MathLib.Abs(speed) * 2.6, 44.0, 74.0)
+        var turn = steer * MathLib.Clamp(speed * 0.25, -1.0, 1.0) * dt * turnRate
+        if !TryMove(yaw + turn, speed * dt) {
+            speed = 0.0
+        }
+    }
+
+    // Active drivers are hidden inside non-colliding vans. Keep walls and terrain solid.
+    func Blocked(hits List<entity<Entity>>) bool {
+        for index, hit in hits {
+            if hit == nil || !HasTag(hit, "KA_Drive_Active") {
+                return true
+            }
+        }
+        return false
+    }
+
+    func TryMove(angle float, distance float) bool {
+        var pos = thisEntity<Transform>.Position
+        var s = MathLib.Sin(angle)
+        var c = MathLib.Cos(angle)
+        var nx = pos.X + s * distance
+        var nz = pos.Z + c * distance
+        var origin = Vector3{nx, pos.Y + 1.15, nz}
+        MultiRaycast(origin, Vector3{0.0, -1.0, 0.0}, 2.5, List<int>{}, false, out var roads, out var points, out var depths, out var normals)
+        var nearest = 3.0
+        var floorY = pos.Y
+        var up = Vector3{0.0, 0.0, 0.0}
+        for index, surface in roads {
+            if depths[index] < nearest {
+                if surface == nil || !HasTag(surface, "KA_Drive_Active") {
+                    nearest = depths[index]
+                    var point = points[index]
+                    floorY = point.Y - 0.045
+                    up = normals[index]
+                }
+            }
+        }
+        if up.Y <= 0.8 || MathLib.Abs(floorY - pos.Y) >= 0.55 {
+            return false
+        }
+        var travel = Vector3{s, 0.0, c}
+        if distance < 0.0 {
+            travel = Vector3{-s, 0.0, -c}
+        }
+        var slope = MathLib.ATan2(up.X * s + up.Z * c, up.Y)
+        pitch = pitch + (slope - pitch) * 0.28
+        var rotation = Vector3{pitch, angle, 0.0}
+        var halfSize = Vector3{0.8, 0.56, 1.64}
+        var center = Vector3{pos.X, pos.Y + 0.94, pos.Z}
+        BoxCast(halfSize, center, rotation, travel, MathLib.Abs(distance) + 0.04, List<int>{}, false, out var walls)
+        if Blocked(walls) {
+            return false
+        }
+        BoxOverlap(halfSize, Vector3{nx, floorY + 0.94, nz}, rotation, List<int>{}, false, out var occupied)
+        if Blocked(occupied) {
+            return false
+        }
+        yaw = angle
+        thisEntity<Transform>.Position = Vector3{nx, floorY, nz}
+        thisEntity<Transform>.Rotation = rotation
+        return true
+    }
+
+    // Try both sides before returning to the recorded boarding point.
+    func TryExit(side float) bool {
+        var pos = thisEntity<Transform>.Position
+        var origin = Vector3{pos.X + MathLib.Cos(yaw) * side, pos.Y + 1.8, pos.Z - MathLib.Sin(yaw) * side}
+        SingleRaycast(origin, Vector3{0.0, -1.0, 0.0}, 3.0, List<int>{}, false, out var floorEntity, out var point, out var depth, out var normal)
+        if normal.Y <= 0.8 || MathLib.Abs(point.Y - pos.Y) >= 0.8 {
+            return false
+        }
+        var center = Vector3{point.X, point.Y + 1.04, point.Z}
+        BoxOverlap(Vector3{0.43, 0.82, 0.43}, center, Vector3{0.0, 0.0, 0.0}, List<int>{}, false, out var obstacles)
+        if ListLib.Length(obstacles) > 0 {
+            return false
+        }
+        PlayerLib.Teleport(driver, Vector3{point.X, point.Y + 0.15, point.Z}, Vector3{MathLib.Sin(yaw), 0.0, MathLib.Cos(yaw)})
+        return true
+    }
+
+    func ExitRide() {
+        if !TryExit(2.15) {
+            if !TryExit(-2.15) {
+                PlayerLib.Teleport(driver, boardPoint, Vector3{MathLib.Sin(yaw), 0.0, MathLib.Cos(yaw)})
+            }
+        }
+        ReleaseRide()
+    }
+
+    func ReleaseRide() {
+        if !driving {
+            return
+        }
+        driving = false
+        speed = 0.0
+        steer = 0.0
+        if driver != nil {
+            ClearButtons()
+            RemoveTag(driver, "KA_Drive_Active")
+            driver<Visibility>.Visible = wasVisible
+            SetDefaultUIStatus(driver, DefaultUIType.MovingJoystick, (-1) as ThreeStatusSwitch)
+            RestoreCamera()
+            returnTicks = 4
+        }
+        if controls != nil {
+            DestroyCustomUI(controls)
+            controls = nil
+            speedLabel = nil
+        }
+        if doorLabel != nil {
+            doorLabel<UIWidgetLabel>.Text = "ENTER ANGKOT"
+        }
+    }
+
+    event OnPlayerQuit(player entity<Player>) {
+        if driver == player {
+            Destroy(thisEntity<Entity>)
+        }
+    }
+
+    event OnPlayerBeEliminated(player entity<Player>) {
+        if driver == player {
+            Destroy(thisEntity<Entity>)
+        }
+    }
+
+    event OnDestroy() {
+        ReleaseRide()
+        DeleteRideCamera()
+        HideDoor()
+    }
+}
+

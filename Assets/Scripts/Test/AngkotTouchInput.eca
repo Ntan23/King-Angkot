@@ -1,0 +1,805 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "hbe",
+        "id": ",4}.U{DMQ9CfO9$i0B+w",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 423,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnPress",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "LeftDown",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "P*]}iDsnA}yHzZ;R6oxg",
+            "extraState": {
+              "X": 350,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "AddTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "rA]7m%qg{hw[HX7;=@8(",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "cB=!U?co:eG82%PKiDx=",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "r#CeGxGoS~Cy)Sd.be8E",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "M(mP:Il,XE,Km.X[mVRF",
+                  "fields": {
+                    "V": "KA_Drive_Left"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": "S-QYDnTJ|()m,I`]0:?f",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 425,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnRelease",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "LeftUp",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "$(1lbi$=cYwW3,|LUH#t",
+            "extraState": {
+              "X": 351,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "RemoveTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "^XLQ{q645yH}sZu:hx.g",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "f|G_Tw,F{d-C[6}T|,~1",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "b}G/UIvg/ir]Jv/ngAAd",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "RBgU@[C(vo{eAq_qslvh",
+                  "fields": {
+                    "V": "KA_Drive_Left"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": "-V7myPRcAfUNXckTNW19",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 423,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnPress",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "RightDown",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "rYT:B[yt_B{@_aAuu5C5",
+            "extraState": {
+              "X": 350,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "AddTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "(.=cmUJ@S[}J+cUBRWgK",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "kxj,*XTBjY,Jk)|1CY4$",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "=cFjqvfBwT?lJ+K|]%yv",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "Dm)$4Z6O`#@dlv9,w;6[",
+                  "fields": {
+                    "V": "KA_Drive_Right"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": "fjJ%B:V/ZvM45myMz?ie",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 425,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnRelease",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "RightUp",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "EK-;g5[xK:;t:H7/vJ76",
+            "extraState": {
+              "X": 351,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "RemoveTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "NNbNM;#LveM|O!HXcm=G",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "EwRQCJT2_fn-Motsl{]E",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "Guo|?}lD2hnfvk?v;$hW",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "4lw|L-Qf-Zr!CWBf)bmA",
+                  "fields": {
+                    "V": "KA_Drive_Right"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": "S3.jSugd}BY/x?{c]AHY",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 423,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnPress",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "GasDown",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "q.Wroi-mpR!LU;o#]c.D",
+            "extraState": {
+              "X": 350,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "AddTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "de+XHGt07MyHDRVH9l6d",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "Zq%fXGo}Vf|5NZCgn$Xv",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "c}s0$^$Ya2My38a?d7m8",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "~QRWV1db]teVhABf,m~v",
+                  "fields": {
+                    "V": "KA_Drive_Gas"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": "l*,`@UhqUf{H%;`JH8O:",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 425,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnRelease",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "GasUp",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "[]6rXtVPqAJ7+ilKuB;3",
+            "extraState": {
+              "X": 351,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "RemoveTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "?$_51Em85aqrx`z@nagN",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": ")P5Vh_v8o@-_5AL_H/uh",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "rlwI_H$TF-@xM1^E0vXw",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "iO+FZ4bqhaBmzI4,*nf.",
+                  "fields": {
+                    "V": "KA_Drive_Gas"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": "RFZNnHYat;!Bp34p=b{#",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 423,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnPress",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "BrakeDown",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "ST$S.Ap}k=|Xx9q/j!Y;",
+            "extraState": {
+              "X": 350,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "AddTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "hO3F^!i/OnfW|[jt0]st",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "Wm@P=Lhwtwp{Oz9jpAH1",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "n?A=2y3w)kSLA=Ukkzq/",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "EzN|W7_A9sG)=x4_u`%7",
+                  "fields": {
+                    "V": "KA_Drive_Brake"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": ",S2}MN;@f[I$;%y`YMjN",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 425,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnRelease",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "BrakeUp",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "!`uoXgtlaD;UZ#I.vREm",
+            "extraState": {
+              "X": 351,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "RemoveTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "8r(w(*1MLX-xA=0zt3Ym",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "{#ts4^J6+$:b$1EZv*^W",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "J)WC6{Sm?mUdldiCVD_H",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "GL5srEfr#H33*w)piSFY",
+                  "fields": {
+                    "V": "KA_Drive_Brake"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": ";w+_uElL=t$(U:oUTXjo",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 423,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnPress",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "ReverseDown",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "Db3Lym%]UB)gd8`{oPWI",
+            "extraState": {
+              "X": 350,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "AddTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "I0O,O7`l/m_hOy?;HAa#",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "8+x5umn5bL{XQ2c{u%S7",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "WBslxoEUywbg:d9hh_)f",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": ")9-K19Cral:|!t$zgCc@",
+                  "fields": {
+                    "V": "KA_Drive_Reverse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "hbe",
+        "id": "%JW}^TfkaqK*O4g7#Nu7",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 425,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnRelease",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "ReverseUp",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "DG2tZ4vq$bBjIAP-K})B",
+            "extraState": {
+              "X": 351,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "RemoveTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "?LhI3lJu+0WJ;uvdE8@5",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "Aikrh9~!3lnoFejw`yOk",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "t?@;5#2`snlr/X)[LcPX",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "/g0c:O?lxwT8@.uWPZ=H",
+                  "fields": {
+                    "V": "KA_Drive_Reverse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "graphData": {
+    "ownerType": "Component",
+    "componentTypes": "CustomHud",
+    "isStatic": false,
+    "platform": 2
+  },
+  "variables": []
+}
+//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

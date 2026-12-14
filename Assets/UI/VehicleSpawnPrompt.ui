@@ -27,7 +27,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -58,7 +61,7 @@
             "alpha": 100,
             "priority": 0,
             "text": {
-              "value": "Spawn Vehicle",
+              "value": "Spawn Angkot",
               "key": "",
               "font": "Default",
               "fontSize": 26,
@@ -121,7 +124,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "propsData": {
@@ -168,9 +174,9 @@
           "enableBorderImage": true,
           "clickHandlers": [
             {
-              "type": "ugcscript",
-              "fileID": "dpg50w0rfyg-mxhng65d-k8zeaarlvsb",
-              "funcKey": "OnSpawnClicked",
+              "type": "eca",
+              "fileID": "l3gmf44gpca-mxl8x10e-q5snbdd7byr",
+              "funcKey": "Y=VY!z/u%[FiH`TA:E*@",
               "eventName": "OnClick"
             }
           ],
@@ -225,7 +231,10 @@
     "selfValue": true,
     "valueTag": "activeValue"
   },
-  "unlockedValue": null,
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "propsData": {
@@ -264,6 +273,14 @@
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
+    },
+    {
+      "fileId": "l3gmf44gpca-mxl8x10e-q5snbdd7byr",
+      "filePath": "Assets\\Scripts\\Server\\AngkotSpawn.eca",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "eca"
     }
   ],
   "ecaProps": {},

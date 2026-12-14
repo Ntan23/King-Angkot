@@ -362,6 +362,40 @@
           },
           "scriptName": "VehicleSpawnPrompt",
           "children": []
+        },
+        {
+          "refer": {
+            "fileId": "kw36arienf8-mxl8j4mm-kcnik68m86",
+            "filePath": "Assets\\UI\\AngkotDriveControls.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "AngkotControls",
+          "children": [
+            {
+              "id": "TBdnv6pW",
+              "scriptName": "Speed"
+            }
+          ]
+        },
+        {
+          "refer": {
+            "fileId": "r32cwehvn9-mxl95wo8-g8gwmpiz0af",
+            "filePath": "Assets\\UI\\AngkotDoor.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "AngkotDoor",
+          "children": [
+            {
+              "id": "UHxdPTFp",
+              "scriptName": "DoorLabel"
+            }
+          ]
         }
       ]
     },
@@ -725,8 +759,7 @@
             },
             {
               "id": "qqqbHz5B",
-              "scriptName": "VehicleSpawnZone",
-              "_isNewInSession": true
+              "scriptName": "VehicleSpawnZone"
             }
           ]
         }
