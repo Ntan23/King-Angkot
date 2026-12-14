@@ -71,7 +71,7 @@ graph AngkotRideServer {
         var kmh = MathLib.Round(MathLib.Abs(speed) * 3.6)
         if speedLabel != nil && shownSpeed != kmh {
             shownSpeed = kmh
-            speedLabel<UIWidgetLabel>.Text = ConvertLib.ToString(kmh)
+            speedLabel<UIWidgetLabel>.Content = ConvertLib.ToString(kmh)
         }
     }
 
@@ -126,8 +126,8 @@ graph AngkotRideServer {
         SetCameraFocus(view, thisEntity<Entity>, Vector3{0.0, 1.12, 0.7}, CoordinateSystemType.LocalPosition)
         SwitchCamera(driver, view, CameraTransitionType.Default, 0.0)
         boardPoint = driver<Player>.Position
-        wasVisible = driver<Visibility>.Visible
-        driver<Visibility>.Visible = false
+        wasVisible = driver<Visibility>.IsVisible
+        driver<Visibility>.IsVisible = false
         SetDefaultUIStatus(driver, DefaultUIType.MovingJoystick, ThreeStatusSwitch.Close)
         ClearButtons()
         AddTag(driver, "KA_Drive_Active")
@@ -141,7 +141,7 @@ graph AngkotRideServer {
         lastSample = Vector3{0.0, 0.0, 0.0}
         SyncSeat(true)
         if doorLabel != nil {
-            doorLabel<UIWidgetLabel>.Text = "EXIT ANGKOT"
+            doorLabel<UIWidgetLabel>.Content = "EXIT ANGKOT"
         }
         driving = true
     }
@@ -164,7 +164,7 @@ graph AngkotRideServer {
 
     func RestoreCamera() {
         if previousCamera == nil {
-            CreateCamera(CameraType.Classic, out var fallback)
+            CreateCamera(CameraType.ThirdPersonClassic, out var fallback)
             previousCamera = fallback
         }
         SwitchCamera(driver, previousCamera, CameraTransitionType.Default, 0.0)
@@ -375,7 +375,7 @@ graph AngkotRideServer {
         if driver != nil {
             ClearButtons()
             RemoveTag(driver, "KA_Drive_Active")
-            driver<Visibility>.Visible = wasVisible
+            driver<Visibility>.IsVisible = wasVisible
             SetDefaultUIStatus(driver, DefaultUIType.MovingJoystick, (-1) as ThreeStatusSwitch)
             RestoreCamera()
             returnTicks = 4
@@ -386,7 +386,7 @@ graph AngkotRideServer {
             speedLabel = nil
         }
         if doorLabel != nil {
-            doorLabel<UIWidgetLabel>.Text = "ENTER ANGKOT"
+            doorLabel<UIWidgetLabel>.Content = "ENTER ANGKOT"
         }
     }
 

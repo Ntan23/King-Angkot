@@ -1,0 +1,311 @@
+import "StdLibrary.fcc" as StdLib
+import "Hud.fcc" as HudLib
+import "Camera.fcc" as CameraLib
+import "Math.fcc" as MathLib
+import "Convert.fcc" as ConvertLib
+import "EditorGenLib.fcc" as EditorLib
+import Res from "EditorGenLib.fcc"
+import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+
+[platform_client]
+graph RouteNavigationArrow {
+    localPlayer entity<Player> = nil
+    arrowHUD entity<CustomUI> = nil
+    panelWidget entity<UIWidget> = nil
+    arrowImage entity<UIWidget> = nil
+    targetNameText entity<UIWidgetLabel> = nil
+    distanceText entity<UIWidgetLabel> = nil
+    activeRouteId int = -1
+    targetTerminalId int = 0
+    arrowActive bool = false
+    isInsideHub bool = false
+    updateLoopRunning bool = false
+    arrowReady bool = false
+    baseRotate float = 0
+    baseRotateCaptured bool = false
+    lastTargetName string = ""
+    maxTerminalSlots int = 26
+    terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"}
+
+    func GetRouteEntity(routeId int) entity<Entity> {
+        if routeId == 0 {
+            return EResSceneOldBermuda.RouteA as entity<Entity>
+        }
+        if routeId == 1 {
+            return EResSceneOldBermuda.RouteB as entity<Entity>
+        }
+        return nil
+    }
+
+    func GetRouteTerminalCount(routeId int) int {
+        var routeEntity = GetRouteEntity(routeId)
+        if routeEntity == nil || !HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
+            return 0
+        }
+        var count = routeEntity<RouteConfigLib.RouteConfig>.TerminalCount as int
+        if count > maxTerminalSlots {
+            count = maxTerminalSlots
+        }
+        return count
+    }
+
+    func GetTerminalLetter(terminalId int) string {
+        for i, letter in terminalLetters {
+            if i == terminalId {
+                return letter
+            }
+        }
+        return ""
+    }
+
+    func GetTerminalTrigger(routeId int, terminalId int) entity<Entity> {
+        if routeId < 0 || routeId > 1 {
+            return nil
+        }
+        var letter = GetTerminalLetter(terminalId)
+        if letter == "" {
+            return nil
+        }
+        var prefix = "Terminal"
+        if routeId == 1 {
+            prefix = "RouteBTerminal"
+        }
+        return Res.OldBermuda[(prefix + letter + "Trigger") as EResKeyOldBermuda]
+    }
+
+    func GetTargetTerminalName() string {
+        var letter = GetTerminalLetter(targetTerminalId)
+        if letter == "" {
+            return ""
+        }
+        var routeNumber = "1"
+        if activeRouteId == 1 {
+            routeNumber = "2"
+        }
+        return "Terminal " + routeNumber + letter
+    }
+
+    func RefreshTargetTerminalName() {
+        if !arrowReady || targetNameText == nil {
+            return
+        }
+        var targetName = GetTargetTerminalName()
+        if targetName != lastTargetName {
+            targetNameText<UIWidgetLabel>.Content = targetName
+            lastTargetName = targetName
+        }
+    }
+
+    func SetPanelVisible(visible bool) {
+        if panelWidget != nil {
+            panelWidget<UIWidget>.IsVisible = visible
+        }
+    }
+
+    func GetLocalPlayerPosition(player entity<Player>) Vector3 {
+        if player != nil && HasComponent(player, typeof(Player)) {
+            return player<Player>.Position
+        }
+        return Vector3{0.0, 0.0, 0.0}
+    }
+
+    func GetCameraForward(player entity<Player>) Vector3 {
+        if player != nil {
+            var camera = CameraLib.GetCurrentCamera(player)
+            if camera != nil && HasComponent(camera, typeof(Transform)) {
+                var cameraForward = camera<Transform>.Forward
+                var horizontalCameraForward = Vector3{cameraForward.X, 0.0, cameraForward.Z}
+                if MathLib.Magnitude(horizontalCameraForward) > 0.001 {
+                    return horizontalCameraForward
+                }
+            }
+            if HasComponent(player, typeof(Player)) {
+                var playerForward = player<Player>.Forward
+                return Vector3{playerForward.X, 0.0, playerForward.Z}
+            }
+        }
+        return Vector3{0.0, 0.0, 1.0}
+    }
+
+    func UpdateNavigationDisplay() {
+        if !arrowReady || !arrowActive || isInsideHub || localPlayer == nil {
+            SetPanelVisible(false)
+            return
+        }
+        var terminalCount = GetRouteTerminalCount(activeRouteId)
+        if terminalCount < 1 || targetTerminalId < 0 || targetTerminalId >= terminalCount {
+            SetPanelVisible(false)
+            return
+        }
+
+        SetPanelVisible(true)
+        RefreshTargetTerminalName()
+
+        var targetEntity = GetTerminalTrigger(activeRouteId, targetTerminalId)
+        if targetEntity == nil || !HasComponent(targetEntity, typeof(Transform)) {
+            return
+        }
+
+        var playerPosition = GetLocalPlayerPosition(localPlayer)
+        var targetPosition = targetEntity<Transform>.Position
+        var direction = targetPosition - playerPosition
+        var horizontalDirection = Vector3{direction.X, 0.0, direction.Z}
+        var distance = MathLib.Magnitude(horizontalDirection)
+        if distanceText != nil {
+            distanceText<UIWidgetLabel>.Content = ConvertLib.ToString(MathLib.Round(distance)) + " m"
+        }
+
+        if arrowImage == nil || !baseRotateCaptured || distance < 0.001 {
+            return
+        }
+
+        var cameraForward = GetCameraForward(localPlayer)
+        var forwardLength = MathLib.Magnitude(cameraForward)
+        if forwardLength < 0.001 {
+            return
+        }
+        cameraForward = cameraForward / forwardLength
+        var targetDirection = horizontalDirection / distance
+        var forwardDot = cameraForward.X * targetDirection.X + cameraForward.Z * targetDirection.Z
+        var rightDot = cameraForward.Z * targetDirection.X - cameraForward.X * targetDirection.Z
+        var relativeAngle = 0.0 - MathLib.ATan2(rightDot, forwardDot)
+        var targetRotate = baseRotate + relativeAngle
+        var currentRotate = arrowImage<UIWidget>.Angle
+        var angleDelta = targetRotate - currentRotate
+        while angleDelta > 180.0 {
+            angleDelta -= 360.0
+        }
+        while angleDelta < -180.0 {
+            angleDelta += 360.0
+        }
+        arrowImage<UIWidget>.Angle = currentRotate + angleDelta * 0.24
+    }
+
+    async func InitializeNavigationHUD() {
+        while localPlayer == nil {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+        while arrowHUD == nil {
+            CreateCustomUIClient(out var createdHUD, EResUI.NavigationArrow)
+            arrowHUD = createdHUD
+            if arrowHUD == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+
+        panelWidget = GetWidgetFromCustomUI(localPlayer, arrowHUD, EResUINavigationArrow.Panel) as entity<UIWidget>
+        arrowImage = GetWidgetFromCustomUI(localPlayer, arrowHUD, EResUINavigationArrow.Image) as entity<UIWidget>
+        targetNameText = GetWidgetFromCustomUI(localPlayer, arrowHUD, EResUINavigationArrow.NextTerminalText) as entity<UIWidgetLabel>
+        distanceText = GetWidgetFromCustomUI(localPlayer, arrowHUD, EResUINavigationArrow.DistanceText) as entity<UIWidgetLabel>
+        if arrowImage != nil {
+            baseRotate = arrowImage<UIWidget>.Angle
+            baseRotateCaptured = true
+        }
+        arrowHUD<CustomUI>.IsVisible = true
+        SetPanelVisible(false)
+        arrowReady = true
+        RefreshTargetTerminalName()
+    }
+
+    func ResetRouteProgress(routeId int) {
+        activeRouteId = routeId
+        targetTerminalId = 0
+        lastTargetName = ""
+        RefreshTargetTerminalName()
+    }
+
+    func ApplyConfirmedTerminalStop(driverPlayer entity<Player>, terminalIndex int) {
+        if localPlayer == nil || driverPlayer != localPlayer || !arrowActive || isInsideHub {
+            return
+        }
+        var terminalCount = GetRouteTerminalCount(activeRouteId)
+        if terminalCount < 1 || terminalIndex != targetTerminalId {
+            return
+        }
+        targetTerminalId += 1
+        if targetTerminalId >= terminalCount {
+            targetTerminalId = 0
+        }
+        lastTargetName = ""
+        RefreshTargetTerminalName()
+    }
+
+    async func UpdateNavigationHUD() {
+        while true {
+            var player = GetLocalPlayer()
+            if player == nil {
+                arrowActive = false
+                isInsideHub = false
+                activeRouteId = -1
+                targetTerminalId = 0
+                SetPanelVisible(false)
+                wait WaitForMillisecond(100)
+                continue
+            }
+            if localPlayer != player {
+                localPlayer = player
+                activeRouteId = -1
+                targetTerminalId = 0
+            }
+            UpdateNavigationDisplay()
+            wait WaitForMillisecond(50)
+        }
+    }
+
+    func EnsureUpdateLoop() {
+        if updateLoopRunning {
+            return
+        }
+        updateLoopRunning = true
+        start InitializeNavigationHUD()
+        start UpdateNavigationHUD()
+    }
+
+    event OnAwake() {
+        localPlayer = GetLocalPlayer()
+        EnsureUpdateLoop()
+    }
+
+    event OnGameStart() {
+        localPlayer = GetLocalPlayer()
+        EnsureUpdateLoop()
+    }
+
+    event OnNavigationArrowVehicleChanged(targetPlayer entity<Player>, isDriving bool) {
+        var local = GetLocalPlayer()
+        if local == nil || targetPlayer != local || arrowActive == isDriving {
+            return
+        }
+        arrowActive = isDriving
+        UpdateNavigationDisplay()
+    }
+
+    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
+        var local = GetLocalPlayer()
+        if local == nil || targetPlayer != local || routeId == activeRouteId {
+            return
+        }
+        ResetRouteProgress(routeId)
+        UpdateNavigationDisplay()
+    }
+
+    event OnTerminalStopProcessed(driverPlayer entity<Player>, terminalIndex int) {
+        ApplyConfirmedTerminalStop(driverPlayer, terminalIndex)
+    }
+
+    event OnHubTriggerVisibilityChanged(targetPlayer entity<Player>, isInside bool) {
+        var local = GetLocalPlayer()
+        if local == nil || targetPlayer != local {
+            return
+        }
+        isInsideHub = isInside
+        if isInside {
+            targetTerminalId = 0
+            lastTargetName = ""
+        }
+        UpdateNavigationDisplay()
+    }
+}

@@ -243,8 +243,8 @@ graph ChooseRouteHUD {
         }
     }
 
-    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
-        var player = targetPlayer as entity<Player>
+    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
+        var player = targetPlayer
         if player == nil || player != GetLocalPlayer() {
             return
         }
@@ -255,16 +255,16 @@ graph ChooseRouteHUD {
         RefreshRouteSelectionState(player)
     }
 
-    event OnFameUpdated(targetPlayer entity<Entity>, fame int) {
-        var player = targetPlayer as entity<Player>
+    event OnFameUpdated(targetPlayer entity<Player>, fame int) {
+        var player = targetPlayer
         if player == nil || player != GetLocalPlayer() {
             return
         }
         RefreshRouteSelectionState(player)
     }
 
-    event OnHubTriggerVisibilityChanged(targetPlayer entity<Entity>, isInside bool) {
-        var player = targetPlayer as entity<Player>
+    event OnHubTriggerVisibilityChanged(targetPlayer entity<Player>, isInside bool) {
+        var player = targetPlayer
         if player == nil || player != GetLocalPlayer() {
             return
         }
@@ -283,8 +283,8 @@ graph ChooseRouteHUD {
         }
     }
 
-    event OnRouteSelectionUIAction(targetPlayer entity<Entity>, action int) {
-        var player = targetPlayer as entity<Player>
+    event OnRouteSelectionUIAction(targetPlayer entity<Player>, action int) {
+        var player = targetPlayer
         if player == nil || player != GetLocalPlayer() {
             return
         }

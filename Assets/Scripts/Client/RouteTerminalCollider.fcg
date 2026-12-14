@@ -128,8 +128,8 @@ graph RouteTerminalCollider {
         start InitLocalShelterColliders()
     }
 
-    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
-        var player = targetPlayer as entity<Player>
+    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
+        var player = targetPlayer
         if player == nil || player != GetLocalPlayer() {
             return
         }

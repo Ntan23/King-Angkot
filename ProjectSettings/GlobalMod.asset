@@ -103,6 +103,14 @@
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
+    },
+    {
+      "fileId": "3ikl8e8ent7-mxmxbdqk-vnzksswsm3m",
+      "filePath": "Assets\\Scripts\\Client\\RouteNavigationArrow.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
     }
   ],
   "_entityName": "Global模组",

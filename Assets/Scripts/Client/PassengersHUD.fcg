@@ -457,8 +457,8 @@ graph PassengersHUD {
         SetTerminalWaitingByIndex(GetQueueEventTerminalId(queueTerminalId), waitingCount)
     }
 
-    event OnVehiclePassengerUpdated(targetPlayer entity<Entity>, currentPassengers int, maxPassengers int, destCountsCsv string) {
-        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+    event OnVehiclePassengerUpdated(targetPlayer entity<Player>, currentPassengers int, maxPassengers int, destCountsCsv string) {
+        if targetPlayer != GetLocalPlayer() {
             return
         }
         if currentPassengers < 0 {
@@ -477,15 +477,15 @@ graph PassengersHUD {
         ApplyVehiclePassengerUpdate(currentPassengers, maxPassengers, destCountsCsv)
     }
 
-    event OnPassengerHUDVisibilityChanged(targetPlayer entity<Entity>, isVisible bool) {
-        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+    event OnPassengerHUDVisibilityChanged(targetPlayer entity<Player>, isVisible bool) {
+        if targetPlayer != GetLocalPlayer() {
             return
         }
         start ApplyHUDVisibility(isVisible)
     }
 
-    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
-        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
+        if targetPlayer != GetLocalPlayer() {
             return
         }
         start RefreshAfterRouteReplication(routeId)

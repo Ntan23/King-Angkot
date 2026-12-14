@@ -7,7 +7,7 @@
     "signal_28417514": {
       "name": "OnTerminalUpdated",
       "enitityType": "Component",
-      "typeID": 100005,
+      "typeID": 100001,
       "propCount": 2,
       "props": [
         {
@@ -28,12 +28,12 @@
     "signal_77808853": {
       "name": "OnVehiclePassengerUpdated",
       "enitityType": "Component",
-      "typeID": 100006,
-      "propCount": 8,
+      "typeID": 100002,
+      "propCount": 4,
       "props": [
         {
           "name": "targetPlayer",
-          "value": "Entity",
+          "value": "Player",
           "key": 0
         },
         {
@@ -49,7 +49,7 @@
         {
           "name": "dest",
           "value": "String",
-          "key": 8
+          "key": 3
         }
       ],
       "apiTargetV2": "both",
@@ -59,7 +59,7 @@
     "signal_90986146": {
       "name": "OnClientHUDReady",
       "enitityType": "Component",
-      "typeID": 100007,
+      "typeID": 100003,
       "propCount": 1,
       "props": [
         {
@@ -80,7 +80,7 @@
       "props": [
         {
           "name": "targetPlayer",
-          "value": "Entity",
+          "value": "Player",
           "key": 0
         },
         {
@@ -100,7 +100,7 @@
       "props": [
         {
           "name": "driverPlayer",
-          "value": "Entity",
+          "value": "Player",
           "key": 0
         },
         {
@@ -109,7 +109,7 @@
           "key": 1
         }
       ],
-      "apiTargetV2": "server",
+      "apiTargetV2": "both",
       "key": "signal_50978370"
     },
     "signal_50620582": {
@@ -120,7 +120,7 @@
       "props": [
         {
           "name": "targetPlayer",
-          "value": "Entity",
+          "value": "Player",
           "key": 0
         },
         {
@@ -173,7 +173,7 @@
       "props": [
         {
           "name": "targetPlayer",
-          "value": "Entity",
+          "value": "Player",
           "key": 0
         },
         {
@@ -193,13 +193,13 @@
       "props": [
         {
           "name": "targetPlayer",
-          "value": "Entity",
-          "key": 1
+          "value": "Player",
+          "key": 0
         },
         {
-          "name": "routeID",
+          "name": "routeId",
           "value": "Int",
-          "key": 2
+          "key": 1
         }
       ],
       "propCount": 2,
@@ -215,7 +215,7 @@
       "props": [
         {
           "name": "targetPlayer",
-          "value": "Entity",
+          "value": "Player",
           "key": 0
         },
         {
@@ -235,7 +235,7 @@
       "props": [
         {
           "name": "targetPlayer",
-          "value": "Entity",
+          "value": "Player",
           "key": 0
         },
         {
@@ -295,7 +295,7 @@
     "signal_42598733": {
       "name": "OnVehicleSpawnRequested",
       "enitityType": "Entity",
-      "typeID": 100008,
+      "typeID": 100013,
       "propCount": 1,
       "props": [
         {
@@ -310,7 +310,7 @@
     "signal_64593725": {
       "name": "OnSpawnZoneVehicleCreated",
       "enitityType": "Entity",
-      "typeID": 100009,
+      "typeID": 100019,
       "propCount": 2,
       "props": [
         {
@@ -326,25 +326,89 @@
       ],
       "apiTargetV2": "server",
       "key": "signal_64593725"
+    },
+    "signal_98947603": {
+      "name": "OnAngkotEntered",
+      "enitityType": "Entity",
+      "typeID": 100028,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "player",
+          "value": "Player",
+          "key": 0
+        },
+        {
+          "name": "vehicle",
+          "value": "Entity",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_98947603"
+    },
+    "signal_39323051": {
+      "name": "OnAngkotLeft",
+      "enitityType": "Entity",
+      "typeID": 100029,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "player",
+          "value": "Player",
+          "key": 0
+        },
+        {
+          "name": "vehicle",
+          "value": "Entity",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "server",
+      "key": "signal_39323051"
+    },
+    "signal_53973533": {
+      "name": "OnNavigationArrowVehicleChanged",
+      "enitityType": "Entity",
+      "typeID": 100030,
+      "propCount": 3,
+      "props": [
+        {
+          "name": "player",
+          "value": "Player",
+          "key": 0
+        },
+        {
+          "name": "isDriving",
+          "value": "Bool",
+          "key": 2
+        }
+      ],
+      "apiTargetV2": "client",
+      "key": "signal_53973533",
+      "eventType": 0
     }
   },
   "customName": {
     "OnTerminalUpdated": "signal_28417514",
-    "OnVehiclePassengerUpdated": "signal_77808853",
     "OnClientHUDReady": "signal_90986146",
-    "OnPassengerHUDVisibilityChanged": "signal_89836067",
-    "OnTerminalStopProcessed": "signal_50978370",
-    "OnMoneyBalanceUpdated": "signal_50620582",
     "OnPlayerStatsHUDReady": "signal_17163285",
-    "OnFameUpdated": "signal_12485521",
-    "OnRouteUpdated": "signal_23631334",
-    "OnHubTriggerVisibilityChanged": "signal_76981460",
-    "OnRouteSelectionUIAction": "signal_93560703",
+    "OnPassengerDroppedOff": "signal_37215924",
     "OnHubVehicleDriverChanged": "signal_72257517",
     "OnRouteSwitchCommitted": "signal_41369480",
-    "OnPassengerDroppedOff": "signal_37215924",
     "OnVehicleSpawnRequested": "signal_42598733",
-    "OnSpawnZoneVehicleCreated": "signal_64593725"
+    "OnSpawnZoneVehicleCreated": "signal_64593725",
+    "OnAngkotEntered": "signal_98947603",
+    "OnAngkotLeft": "signal_39323051",
+    "OnRouteUpdated": "signal_23631334",
+    "OnTerminalStopProcessed": "signal_50978370",
+    "OnVehiclePassengerUpdated": "signal_77808853",
+    "OnPassengerHUDVisibilityChanged": "signal_89836067",
+    "OnHubTriggerVisibilityChanged": "signal_76981460",
+    "OnMoneyBalanceUpdated": "signal_50620582",
+    "OnFameUpdated": "signal_12485521",
+    "OnRouteSelectionUIAction": "signal_93560703",
+    "OnNavigationArrowVehicleChanged": "signal_53973533"
   },
   "children": []
 }

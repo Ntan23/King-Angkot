@@ -13,6 +13,7 @@ import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
 graph RouteSystem {
     routeAVisibilityLayer int = 14
     routeBVisibilityLayer int = 15
+    hasSentInitialRouteSync bool = false
 
     async func RefreshPlayerRouteCamera(player entity<Player>) {
         if player == nil {
@@ -102,7 +103,7 @@ graph RouteSystem {
         return route<RouteConfigLib.RouteConfig>.TerminalCount as int
     }
 
-    func BroadcastActiveRoute(player entity<Entity>) {
+    func BroadcastActiveRoute(player entity<Player>) {
         if player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
             return
         }
@@ -131,9 +132,13 @@ graph RouteSystem {
         if player == nil || targetPlayer != (player as entity<Entity>) {
             return
         }
+        if hasSentInitialRouteSync {
+            return
+        }
         InitializePlayerRoute(player)
         start RefreshPlayerRouteCamera(player)
-        BroadcastActiveRoute(targetPlayer)
+        BroadcastActiveRoute(player)
+        hasSentInitialRouteSync = true
     }
 
     event OnGameStart() {
@@ -186,9 +191,9 @@ graph RouteSystem {
         BroadcastMoneyBalance(player, wallet)
     }
 
-    event OnTerminalStopProcessed(driverPlayer entity<Entity>, terminalIndex int) {
+    event OnTerminalStopProcessed(driverPlayer entity<Player>, terminalIndex int) {
         var player = thisEntity as entity<Player>
-        if player == nil || driverPlayer != (player as entity<Entity>) {
+        if player == nil || driverPlayer != player {
             return
         }
         InitializePlayerRoute(player)
@@ -229,9 +234,9 @@ graph RouteSystem {
         player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = routeStep
     }
 
-    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
+    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
         var player = thisEntity as entity<Player>
-        if player == nil || targetPlayer != (player as entity<Entity>) {
+        if player == nil || targetPlayer != player {
             return
         }
         InitializePlayerRoute(player)
@@ -253,7 +258,7 @@ graph RouteSystem {
         player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = routeId
         player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
         start RefreshPlayerRouteCamera(player)
-        BroadcastRouteSwitchCommitted(targetPlayer, routeId)
+        BroadcastRouteSwitchCommitted(targetPlayer as entity<Entity>, routeId)
         BroadcastActiveRoute(targetPlayer)
     }
 }

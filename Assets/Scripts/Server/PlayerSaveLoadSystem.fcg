@@ -329,12 +329,12 @@ graph PlayerSaveLoadSystem {
     }
 
     // Auto-save whenever a terminal stop / route completion reward is processed
-    event OnTerminalStopProcessed(driverPlayer entity<Entity>, terminalIndex int) {
+    event OnTerminalStopProcessed(driverPlayer entity<Player>, terminalIndex int) {
         var player = thisEntity as entity<Player>
-        if player == nil || driverPlayer != (player as entity<Entity>) {
+        if player == nil || driverPlayer != player {
             return
         }
-        start SaveAfterTerminalStop(driverPlayer)
+        start SaveAfterTerminalStop(driverPlayer as entity<Entity>)
     }
 
     // =========================================================================

@@ -396,6 +396,35 @@
               "scriptName": "DoorLabel"
             }
           ]
+        },
+        {
+          "refer": {
+            "fileId": "xwl1z2s9dzl-mxmzbpp2-q02rmnybhtp",
+            "filePath": "Assets\\UI\\NavigationArrow.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "NavigationArrow",
+          "children": [
+            {
+              "id": "R8ZVbDJl",
+              "scriptName": "Panel"
+            },
+            {
+              "id": "DWPC8swF",
+              "scriptName": "DistanceText"
+            },
+            {
+              "id": "WMalq65k",
+              "scriptName": "Image"
+            },
+            {
+              "id": "YHDYtxP2",
+              "scriptName": "NextTerminalText"
+            }
+          ]
         }
       ]
     },

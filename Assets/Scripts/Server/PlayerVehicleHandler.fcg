@@ -13,6 +13,7 @@ import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressL
 graph PlayerVehicleHandler {
     activeVehicle entity<Vehicle> = nil
     activeVehicleTerminalCount int = 0
+    isDriving bool = false
 
     func CreateZeroDestCsv(count int) string {
         var result = ""
@@ -177,24 +178,14 @@ graph PlayerVehicleHandler {
         BroadcastCustomEvent(OnHubVehicleDriverChanged, PlatformType.Server, params)
     }
 
-    event OnClientHUDReady(player entity<Entity>) {
-        var owner = thisEntity as entity<Player>
-        if owner == nil || player != (owner as entity<Entity>) {
+    func BroadcastNavigationArrowVehicleChanged(player entity<Player>, isDriving bool) {
+        if player == nil {
             return
         }
-        if activeVehicle != nil && activeVehicle<Vehicle>.Driver == owner {
-            var routeId = GetPlayerRouteId(owner)
-            var terminalCount = GetRouteTerminalCount(routeId)
-            if routeId < 0 || terminalCount < 1 {
-                BroadcastPassengerHUDVisibility(owner, false)
-                return
-            }
-            activeVehicleTerminalCount = terminalCount
-            BroadcastVehiclePassengerState(owner, activeVehicle, activeVehicleTerminalCount)
-            BroadcastPassengerHUDVisibility(owner, true)
-        } else {
-            BroadcastPassengerHUDVisibility(owner, false)
-        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, isDriving)
+        BroadcastCustomEvent(OnNavigationArrowVehicleChanged, PlatformType.Client, params)
     }
 
     event OnRouteSwitchCommitted(targetPlayer entity<Entity>, routeId int) {
@@ -214,42 +205,57 @@ graph PlayerVehicleHandler {
         if vehicle == nil || player == nil || vehicle<Vehicle>.Driver != player {
             return
         }
+        if isDriving && activeVehicle == vehicle {
+            return
+        }
+        var shouldBroadcastDrivingState = !isDriving
 
         var routeId = GetPlayerRouteId(player)
         var terminalCount = GetRouteTerminalCount(routeId)
         if routeId < 0 || terminalCount < 1 {
             return
         }
-        activeVehicle = vehicle
-        activeVehicleTerminalCount = terminalCount
-        BroadcastHubVehicleDriverChanged(player, vehicle, true)
         InitializeVehicleState(vehicle, terminalCount)
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
+        activeVehicle = vehicle
+        activeVehicleTerminalCount = terminalCount
+        isDriving = true
+        BroadcastHubVehicleDriverChanged(player, vehicle, true)
         BroadcastVehiclePassengerState(player, vehicle, terminalCount)
         BroadcastPassengerHUDVisibility(player, true)
+        if shouldBroadcastDrivingState {
+            BroadcastNavigationArrowVehicleChanged(player, true)
+        }
     }
 
     async func HandleVehicleLeft(vehicle entity<Vehicle>) {
         wait WaitForMillisecond(100)
         var player = thisEntity as entity<Player>
-        if player == nil || (vehicle != nil && vehicle<Vehicle>.Driver == player) {
+        if player == nil || !isDriving || (vehicle != nil && vehicle<Vehicle>.Driver == player) {
+            return
+        }
+        if vehicle != nil && activeVehicle != nil && activeVehicle != vehicle {
             return
         }
 
-        if vehicle != nil {
-            BroadcastHubVehicleDriverChanged(player, vehicle, false)
+        var departedVehicle = activeVehicle
+        if departedVehicle == nil {
+            departedVehicle = vehicle
         }
+        isDriving = false
+        if departedVehicle != nil {
+            BroadcastHubVehicleDriverChanged(player, departedVehicle, false)
+        }
+        BroadcastNavigationArrowVehicleChanged(player, false)
 
-        if vehicle == nil || activeVehicle == vehicle {
-            activeVehicle = nil
-        }
+        activeVehicle = nil
 
         var terminalCount = GetRouteTerminalCount(GetPlayerRouteId(player))
         var maxPassengers = 7
-        if vehicle != nil && HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
-            maxPassengers = vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers
+        if departedVehicle != nil && HasComponent(departedVehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            maxPassengers = departedVehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers
             if maxPassengers <= 0 {
                 maxPassengers = 7
             }

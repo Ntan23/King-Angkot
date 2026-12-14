@@ -450,6 +450,8 @@ graph PassengerSystem_Server {
             ListLib.Append(stopParams, currentTerminalId)
             // RouteSystem owns route progression and route completion rewards.
             BroadcastCustomEvent(OnTerminalStopProcessed, PlatformType.Server, stopParams)
+            // The client navigation arrow follows the server-confirmed stop sequence.
+            BroadcastCustomEvent(OnTerminalStopProcessed, PlatformType.Client, stopParams)
         }
 
         var hasDropOffVisuals bool = false
