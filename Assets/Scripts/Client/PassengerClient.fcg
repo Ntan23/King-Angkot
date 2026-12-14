@@ -297,8 +297,8 @@ graph PassengerClient {
         }
     }
 
-    event OnVehiclePassengerUpdated(targetPlayer entity<Entity>, currentPassengers int, maxPassengers int, destCountsCsv string) {
-        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+    event OnVehiclePassengerUpdated(targetPlayer entity<Player>, currentPassengers int, maxPassengers int, destCountsCsv string) {
+        if targetPlayer != GetLocalPlayer() {
             return
         }
         if currentPassengers == -1 && destCountsCsv == "DROP_OFF" {
@@ -309,8 +309,8 @@ graph PassengerClient {
         }
     }
 
-    event OnRouteUpdated(targetPlayer entity<Entity>, routeId int) {
-        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
+        if targetPlayer != GetLocalPlayer() {
             return
         }
         start RefreshAfterRouteReplication(routeId)

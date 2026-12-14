@@ -128,8 +128,8 @@ graph PlayerStatsHUD {
         start InitHUD()
     }
 
-    event OnMoneyBalanceUpdated(targetPlayer entity<Entity>, balance float) {
-        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+    event OnMoneyBalanceUpdated(targetPlayer entity<Player>, balance float) {
+        if targetPlayer != GetLocalPlayer() {
             return
         }
         pendingBalance = balance
@@ -142,8 +142,8 @@ graph PlayerStatsHUD {
         SetBalance(balance)
     }
 
-    event OnFameUpdated(targetPlayer entity<Entity>, fame int) {
-        if targetPlayer != (GetLocalPlayer() as entity<Entity>) {
+    event OnFameUpdated(targetPlayer entity<Player>, fame int) {
+        if targetPlayer != GetLocalPlayer() {
             return
         }
         pendingFame = fame
