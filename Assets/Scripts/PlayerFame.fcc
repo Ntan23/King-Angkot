@@ -1,3 +1,7 @@
 component PlayerFame {
     Fame int = 0
+    balancesReady bool = false
+    rewardRevision int = 0
+    speedLevel int = 0
+    capacityLevel int = 0
 }

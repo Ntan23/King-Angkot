@@ -13,13 +13,10 @@ graph PlayerSaveLoadSystem {
     // True once initial cloud read succeeds. Blocks SavePlayerData() until ready
     // so a disconnected player can never overwrite existing data with defaults.
     isDataLoaded bool = false
-
-    // Prevents duplicate concurrent LoadPlayerData() calls (OnAwake + OnGameStart).
-    isLoadingData bool = false
-
-    // Prevents overlapping cloud writes; queues a follow-up save if triggered mid-write.
     isSavingData bool = false
-    saveRequested bool = false
+    dirty bool = false
+    savedRevision int = 0
+    closing bool = false
 
     // Keep true so this script saves/loads the Economy Wallet "Money" currency.
     // Turn this off only if native Money persistence is enabled in the Economy module.
@@ -40,65 +37,111 @@ graph PlayerSaveLoadSystem {
         return wallet
     }
 
-    // Extracts the raw numeric substring for a given JSON key (e.g., "Fame" -> "10").
-    // Returns "" if the key is missing or malformed.
-    func ExtractJsonNumber(jsonData string, fieldName string) string {
-        var fieldMarker = "\"" + fieldName + "\""
-        var fieldIndex = StringsLib.Find(jsonData, fieldMarker, 0)
-        if fieldIndex < 0 {
-            return ""
-        }
+    // Accept only flat numeric records. Legacy saves omit Version.
+    loadedMoney float = 0
+    loadedFame int = 0
+    loadedSpeed int = 0
+    loadedCapacity int = 0
 
-        var colonIndex = StringsLib.Find(jsonData, ":", fieldIndex + StringsLib.Length(fieldMarker))
-        if colonIndex < 0 {
-            return ""
+    func ValidNumber(token string, decimalAllowed bool) bool {
+        var size = StringsLib.Length(token)
+        if size < 1 || size > 32 {
+            return false
         }
-
-        var valueStart = colonIndex + 1
-        while valueStart < StringsLib.Length(jsonData) && StringsLib.Sub(jsonData, valueStart, 1) == " " {
-            valueStart = valueStart + 1
+        var i = 0
+        var fraction = false
+        var exponent = false
+        var digits = 0
+        while i < size {
+            var ch = StringsLib.Sub(token, i, 1)
+            if StringsLib.Find("0123456789", ch, 0) >= 0 {
+                if i == 1 && StringsLib.Sub(token, 0, 1) == "0" {
+                    return false
+                }
+                digits += 1
+            } else if decimalAllowed && ch == "." && !fraction && !exponent && digits > 0 {
+                fraction = true
+                digits = 0
+            } else if decimalAllowed && (ch == "e" || ch == "E") && !exponent && digits > 0 {
+                exponent = true
+                digits = 0
+            } else if exponent && (ch == "+" || ch == "-") && digits == 0 {
+                var previous = StringsLib.Sub(token, i - 1, 1)
+                if previous != "e" && previous != "E" {
+                    return false
+                }
+            } else {
+                return false
+            }
+            i += 1
         }
-
-        var commaIndex = StringsLib.Find(jsonData, ",", valueStart)
-        var objectEndIndex = StringsLib.Find(jsonData, "}", valueStart)
-        if objectEndIndex < 0 {
-            return ""
-        }
-        if commaIndex >= 0 && commaIndex < objectEndIndex {
-            objectEndIndex = commaIndex
-        }
-        if objectEndIndex <= valueStart {
-            return ""
-        }
-        return StringsLib.Strip(StringsLib.Sub(jsonData, valueStart, objectEndIndex - valueStart))
+        return digits > 0
     }
 
-    // Reads an integer field from the JSON string (defaults to 0 if missing/invalid).
-    // Use this helper when loading new int fields (e.g., SelectedCar, CarColorID, UnlockedRoute).
-    func ReadJsonInt(jsonData string, fieldName string) int {
-        var numberText = ExtractJsonNumber(jsonData, fieldName)
-        if numberText == "" {
-            return 0
+    func ParseRecord(raw string) bool {
+        var record = StringsLib.Strip(raw)
+        var size = StringsLib.Length(record)
+        if size < 3 || size > 256 {
+            return false
         }
-        ConvertLib.StringToInt(numberText, out var parsedValue, out var parseSucceeded)
-        if !parseSucceeded || parsedValue < 0 {
-            return 0
+        if StringsLib.Sub(record, 0, 1) != "{" || StringsLib.Sub(record, size - 1, 1) != "}" {
+            return false
         }
-        return parsedValue
-    }
-
-    // Reads a float field from the JSON string (defaults to 0 if missing/invalid).
-    // Use this helper when loading new float fields.
-    func ReadJsonFloat(jsonData string, fieldName string) float {
-        var numberText = ExtractJsonNumber(jsonData, fieldName)
-        if numberText == "" {
-            return 0
+        var body = StringsLib.Strip(StringsLib.Sub(record, 1, size - 2))
+        if StringsLib.Length(body) == 0 || StringsLib.Sub(body, 0, 1) == "," || StringsLib.Find(body, ",,", 0) >= 0 || StringsLib.Sub(body, StringsLib.Length(body) - 1, 1) == "," {
+            return false
         }
-        ConvertLib.StringToFloat(numberText, out var parsedValue, out var parseSucceeded)
-        if !parseSucceeded || parsedValue < 0 {
-            return 0
+        var hasVersion = false
+        var versionTwo = false
+        var hasSpeed = false
+        var hasCapacity = false
+        var hasFame = false
+        var hasMoney = false
+        var fields = StringsLib.Split(body, ",")
+        for index, field in fields {
+            var colon = StringsLib.Find(field, ":", 0)
+            if colon <= 0 || colon >= StringsLib.Length(field) - 1 {
+                return false
+            }
+            var key = StringsLib.Strip(StringsLib.Sub(field, 0, colon))
+            var token = StringsLib.Strip(StringsLib.Sub(field, colon + 1, StringsLib.Length(field) - colon - 1))
+            if key == "\"Version\"" && !hasVersion && (token == "1" || token == "2") {
+                hasVersion = true
+                versionTwo = token == "2"
+            } else if key == "\"SpeedLevel\"" && !hasSpeed {
+                ConvertLib.StringToInt(token, out var speedTier, out var validSpeed)
+                if !validSpeed || speedTier < 0 || speedTier > 3 || ConvertLib.ToString(speedTier) != token {
+                    return false
+                }
+                loadedSpeed = speedTier
+                hasSpeed = true
+            } else if key == "\"CapacityLevel\"" && !hasCapacity {
+                ConvertLib.StringToInt(token, out var capacityTier, out var validCapacity)
+                if !validCapacity || capacityTier < 0 || capacityTier > 3 || ConvertLib.ToString(capacityTier) != token {
+                    return false
+                }
+                loadedCapacity = capacityTier
+                hasCapacity = true
+            } else if key == "\"Fame\"" && !hasFame && ValidNumber(token, false) && StringsLib.Length(token) <= 10 {
+                ConvertLib.StringToInt(token, out var fame, out var validFame)
+                if !validFame || fame < 0 || fame > 1000000000 || ConvertLib.ToString(fame) != token {
+                    return false
+                }
+                loadedFame = fame
+                hasFame = true
+            } else if key == "\"Money\"" && !hasMoney && ValidNumber(token, true) {
+                ConvertLib.StringToFloat(token, out var money, out var validMoney)
+                if !validMoney || !(money >= 0 && money <= 1000000000.0) {
+                    return false
+                }
+                loadedMoney = money
+                hasMoney = true
+            } else {
+                return false
+            }
         }
-        return parsedValue
+        // Both tiers are mandatory in v2. Never silently downgrade a partial record.
+        return hasFame && (hasMoney || !saveMoneyManually) && hasSpeed == versionTwo && hasCapacity == versionTwo
     }
 
     // -------------------------------------------------------------------------
@@ -129,177 +172,144 @@ graph PlayerSaveLoadSystem {
     // --------------------
     // LOAD PLAYER DATA 
     // --------------------
-    async func LoadPlayerData() {
-        // Guard against duplicate loads
-        if isDataLoaded || isLoadingData {
-            return
+    func ApplyRecord(player entity<Player>, storedData object) bool {
+        loadedMoney = 0
+        loadedFame = 0
+        loadedSpeed = 0
+        loadedCapacity = 0
+        if storedData != nil && StdLib.GetType(storedData) != typeof(string) {
+            LogWarning("Angkot PlayerData has unexpected type, writes blocked")
+            return false
         }
-        isLoadingData = true
-
-        // Wait until the Player entity and its cloud UserUID are initialized
-        var player = thisEntity as entity<Player>
-        if player == nil {
-            isLoadingData = false
-            return
+        if storedData != nil && !ParseRecord(storedData as string) {
+            LogWarning("Angkot invalid PlayerData or unsupported version, writes blocked")
+            return false
         }
-        while player<Player>.UserUID == nil {
-            wait WaitForMillisecond(100)
-        }
-
-        // Ensure the PlayerFame component exists on this Player before assigning values
         if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
-            AddComponent(player, typeof(PlayerFameLib.PlayerFame), out var fameAdded)
-            if fameAdded {
-                player<PlayerFameLib.PlayerFame>.Fame = 0
+            AddComponent(player, typeof(PlayerFameLib.PlayerFame), out var added)
+            if !added {
+                return false
             }
         }
-        while !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
-            wait WaitForMillisecond(100)
-        }
-
-        // Fetch stored JSON string from Data Store ("PlayerData" -> UserUID -> "Data")
-        wait DatabaseLib.ReadFromDataStore("PlayerData", player<Player>.UserUID, "Data", out var storedData, "", out var readStatus)
-
-        if readStatus != StdLib.StatusCode.NoError {
-            isLoadingData = false
-            return
-        }
-
-        var jsonData = "{}"
-        if storedData != nil {
-            jsonData = storedData as string
-        }
-
-        LogInfo("[LOAD JSON] " + jsonData)
-
-        // --- Load & Apply Fame ---
-        var loadedFame = ReadJsonInt(jsonData, "Fame")
-        player<PlayerFameLib.PlayerFame>.Fame = loadedFame
-
-        // --- Load & Apply Money ---
         var wallet = GetOrCreatePlayerWallet(player)
-        var currentMoney float = 0
-        if wallet != nil {
-            currentMoney = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
-            if saveMoneyManually {
-                var loadedMoney = ReadJsonFloat(jsonData, "Money")
-                if loadedMoney > currentMoney {
-                    EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, loadedMoney - currentMoney)
-                } else if loadedMoney < currentMoney {
-                    EconomyLib.CostMoney(wallet, EconomyLib.MoneyType.Money, currentMoney - loadedMoney)
-                }
-                currentMoney = loadedMoney
+        if wallet == nil {
+            return false
+        }
+        if debugResetDataOnStart {
+            loadedMoney = 0
+            loadedFame = 0
+            loadedSpeed = 0
+            loadedCapacity = 0
+            dirty = true
+        }
+        var balance = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+        if saveMoneyManually {
+            if loadedMoney > balance {
+                EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, loadedMoney - balance)
+            } else if loadedMoney < balance {
+                EconomyLib.CostMoney(wallet, EconomyLib.MoneyType.Money, balance - loadedMoney)
+            }
+            balance = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+            if balance != loadedMoney {
+                LogWarning("Angkot wallet restore incomplete, writes blocked")
+                return false
             }
         }
-
-        // =====================================================================
-        // [ADD NEW FIELD - LOAD]
-        // Read new fields from `jsonData` using ReadJsonInt() or ReadJsonFloat(),
-        // then assign them to your target component on `player`.
-        // Example (for an int field named "CarColorID"):
-        //   var loadedCarColor = ReadJsonInt(jsonData, "CarColorID")
-        //   player<CarCustomLib.CarCustomization>.CarColorID = loadedCarColor
-        // =====================================================================
-
-        // Mark load complete and push updated values to the player's HUD
+        player<PlayerFameLib.PlayerFame>.Fame = loadedFame
+        player<PlayerFameLib.PlayerFame>.speedLevel = loadedSpeed
+        player<PlayerFameLib.PlayerFame>.capacityLevel = loadedCapacity
         isDataLoaded = true
-        isLoadingData = false
+        player<PlayerFameLib.PlayerFame>.balancesReady = true
         SendFameHUDUpdateEvent(player, loadedFame)
-        SendMoneyHUDUpdateEvent(player, currentMoney)
+        SendMoneyHUDUpdateEvent(player, balance)
+        BroadcastCustomEvent(OnAngkotBalancesLoaded, PlatformType.Server, List<object>{player})
+        start SaveAfterTerminalStop(player as entity<Entity>)
+        return true
     }
 
-    // -------------------
-    // SAVE PLAYER DATA  
-    // -------------------
-    async func SavePlayerData() {
-        // Never write to cloud if initial data hasn't finished loading yet
-        if !isDataLoaded {
-            return
-        }
-        // If a save is already running, flag another pass so the latest values aren't missed
-        if isSavingData {
-            saveRequested = true
-            return
-        }
-
-        isSavingData = true
-        while true {
-            saveRequested = false
-            var player = thisEntity as entity<Player>
-            if player == nil || !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
-                isSavingData = false
-                return
+    // One load worker per player. Retry a short burst, then resume at the recovery interval.
+    async func RecoverData() {
+        var player = thisEntity as entity<Player>
+        while !closing && player != nil {
+            var attempt = 0
+            while !isDataLoaded && !closing && player != nil && attempt < 3 {
+                if player<Player>.UserUID == nil {
+                    wait WaitForMillisecond(250)
+                    continue
+                }
+                attempt += 1
+                wait DatabaseLib.ReadFromDataStore("PlayerData", player<Player>.UserUID, "Data", out var storedData, "", out var readStatus)
+                if closing || player == nil {
+                    return
+                }
+                if readStatus == StdLib.StatusCode.NoError {
+                    if ApplyRecord(player, storedData) {
+                        break
+                    }
+                } else {
+                    LogWarning("Angkot PlayerData read failed: " + ConvertLib.ToString(readStatus))
+                }
+                if attempt < 3 {
+                    wait WaitForMillisecond(attempt * 1000)
+                }
             }
+            if !isDataLoaded {
+                LogWarning("Angkot balances pending, retrying in 30 seconds")
+            }
+            wait WaitForMillisecond(30000)
+            if isDataLoaded && !closing && player != nil {
+                wait SavePlayerData()
+            }
+        }
+    }
 
-            // --- Serialize Fame ---
-            var jsonData = "{\"Fame\":" + ConvertLib.ToString(player<PlayerFameLib.PlayerFame>.Fame)
-
-            // --- Serialize Money ---
+    async func SavePlayerData() {
+        var player = thisEntity as entity<Player>
+        if !isDataLoaded || player == nil || !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+            return
+        }
+        if savedRevision != player<PlayerFameLib.PlayerFame>.rewardRevision {
+            dirty = true
+        }
+        if !dirty || isSavingData {
+            return
+        }
+        isSavingData = true
+        var failures = 0
+        while dirty && failures < 3 && player != nil {
+            var revision = player<PlayerFameLib.PlayerFame>.rewardRevision
+            var fame = player<PlayerFameLib.PlayerFame>.Fame
+            var jsonData = "{\"Version\":2,\"Fame\":" + ConvertLib.ToString(fame)
+            jsonData = jsonData + ",\"SpeedLevel\":" + ConvertLib.ToString(player<PlayerFameLib.PlayerFame>.speedLevel)
+            jsonData = jsonData + ",\"CapacityLevel\":" + ConvertLib.ToString(player<PlayerFameLib.PlayerFame>.capacityLevel)
             if saveMoneyManually {
                 EconomyLib.GetWallet(player as entity, out var walletExists, out var wallet)
                 if !walletExists || wallet == nil {
-                    isSavingData = false
-                    return
+                    LogWarning("Angkot wallet missing, save pending")
+                    break
                 }
-                var currentMoney = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
-                jsonData = jsonData + ",\"Money\":" + ConvertLib.ToString(currentMoney)
+                var money = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+                jsonData = jsonData + ",\"Money\":" + ConvertLib.ToString(money)
             }
-
-            // =================================================================
-            // [ADD NEW FIELD - SAVE]
-            // Append new key-value pairs to `jsonData` BEFORE the closing "}".
-            // Keep the exact same field name used in ReadJsonInt/ReadJsonFloat above.
-            // Example (for an int field named "CarColorID"):
-            //   var carColor = player<CarCustomLib.CarCustomization>.CarColorID
-            //   jsonData = jsonData + ",\"CarColorID\":" + ConvertLib.ToString(carColor)
-            // =================================================================
-
             jsonData = jsonData + "}"
-            
-            LogInfo("[SAVE JSON] " + jsonData)
-
-            // Write serialized JSON string to Data Store ("PlayerData" -> UserUID -> "Data")
-            wait DatabaseLib.WriteToDataStoreV2("PlayerData", player<Player>.UserUID, "Data", jsonData, "", out var writeStatus)
-
-            if writeStatus != StdLib.StatusCode.NoError {
-                LogWarning("Failed to save PlayerData, status: " + ConvertLib.ToString(writeStatus))
-            }
-
-            if !saveRequested {
+            if !ParseRecord(jsonData) {
+                LogWarning("Angkot rejected invalid outgoing PlayerData")
                 break
             }
-        }
-        isSavingData = false
-    }
-
-    // DEBUG ONLY: Resets Fame, Money, and cloud Data Store back to 0
-    async func ResetPlayerData() {
-        var player = thisEntity as entity<Player>
-        if player == nil {
-            return
-        }
-
-        // Reset Fame
-        if HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
-            player<PlayerFameLib.PlayerFame>.Fame = 0
-        }
-
-        // Reset Money
-        var wallet = GetOrCreatePlayerWallet(player)
-        if wallet != nil {
-            var currentMoney = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
-            if currentMoney > 0 {
-                EconomyLib.CostMoney(wallet, EconomyLib.MoneyType.Money, currentMoney)
+            wait DatabaseLib.WriteToDataStoreV2("PlayerData", player<Player>.UserUID, "Data", jsonData, "", out var writeStatus)
+            if writeStatus == StdLib.StatusCode.NoError {
+                savedRevision = revision
+                dirty = player != nil && savedRevision != player<PlayerFameLib.PlayerFame>.rewardRevision
+                failures = 0
+            } else {
+                failures += 1
+                LogWarning("Angkot write failed, save pending: " + ConvertLib.ToString(writeStatus))
+                if failures < 3 && !closing {
+                    wait WaitForMillisecond(failures * 1000)
+                }
             }
         }
-
-        // Update HUD & overwrite cloud JSON with defaults
-        SendFameHUDUpdateEvent(player, 0)
-        SendMoneyHUDUpdateEvent(player, 0)
-        isDataLoaded = true
         isSavingData = false
-        wait SavePlayerData()
-        LogWarning("[DEBUG] PlayerData has been reset!")
     }
 
     // Waits 150ms so reward scripts finish updating Fame & Money before saving.
@@ -312,10 +322,12 @@ graph PlayerSaveLoadSystem {
     }
 
     event OnAwake() {
-        start LoadPlayerData()
+        start RecoverData()
+    }
 
-        if debugResetDataOnStart {
-            start ResetPlayerData()
+    event OnAngkotUpgradePurchased(player entity<Player>) {
+        if player != nil && player == (thisEntity as entity<Player>) {
+            start SavePlayerData()
         }
     }
 
@@ -345,6 +357,7 @@ graph PlayerSaveLoadSystem {
 
     // Final safety save when the player entity is destroyed / leaves the room
     event OnDestroy() {
+        closing = true
         start SavePlayerData()
     }
 }

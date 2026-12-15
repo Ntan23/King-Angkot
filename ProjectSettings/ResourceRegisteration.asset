@@ -433,6 +433,148 @@
               "scriptName": "NextTerminalText"
             }
           ]
+        },
+        {
+          "refer": {
+            "fileId": "i0rhi4dr49g-mxot313k-u1yzj157i0b",
+            "filePath": "Assets\\UI\\UpgradeButtonHUD.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "UpgradeButtonHUD",
+          "children": [
+            {
+              "id": "Cam4dvvJ",
+              "scriptName": "OpenUpgrade"
+            },
+            {
+              "id": "UYGorvb9",
+              "scriptName": "UpgradeLabel"
+            },
+            {
+              "id": "csWJtB21",
+              "scriptName": "UpgradeIcon"
+            }
+          ]
+        },
+        {
+          "refer": {
+            "fileId": "jdgyzepko5c-mxot31ww-2daa0l5epsm",
+            "filePath": "Assets\\UI\\UpgradePopup.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "UpgradePopup",
+          "children": [
+            {
+              "id": "ybuFTKSr",
+              "scriptName": "Panel"
+            },
+            {
+              "id": "UNOM1b0l",
+              "scriptName": "Backdrop"
+            },
+            {
+              "id": "CWlBoRdv",
+              "scriptName": "Title"
+            },
+            {
+              "id": "YegD469J",
+              "scriptName": "MoneyIcon"
+            },
+            {
+              "id": "khq0WcdE",
+              "scriptName": "Balance"
+            },
+            {
+              "id": "kJV4yhzq",
+              "scriptName": "SpeedGroup"
+            },
+            {
+              "id": "zrCKF5yj",
+              "scriptName": "SpeedSurface"
+            },
+            {
+              "id": "FDojziek",
+              "scriptName": "SpeedStripe"
+            },
+            {
+              "id": "iQ7FOWFO",
+              "scriptName": "SpeedHeading"
+            },
+            {
+              "id": "hWLyU5Ad",
+              "scriptName": "SpeedLevel"
+            },
+            {
+              "id": "vwmHI865",
+              "scriptName": "SpeedValue"
+            },
+            {
+              "id": "uwrrE9Xo",
+              "scriptName": "SpeedNext"
+            },
+            {
+              "id": "loj4UmPA",
+              "scriptName": "SpeedBuy"
+            },
+            {
+              "id": "IWbdotKG",
+              "scriptName": "SpeedAction"
+            },
+            {
+              "id": "SqMHvv6X",
+              "scriptName": "CapacityGroup"
+            },
+            {
+              "id": "mxl25i7K",
+              "scriptName": "CapacitySurface"
+            },
+            {
+              "id": "tbWYtSpB",
+              "scriptName": "CapacityStripe"
+            },
+            {
+              "id": "WTsrhXx6",
+              "scriptName": "CapacityHeading"
+            },
+            {
+              "id": "x4SuxmgM",
+              "scriptName": "CapacityLevel"
+            },
+            {
+              "id": "VJzay7JL",
+              "scriptName": "CapacityValue"
+            },
+            {
+              "id": "ahE9cxDr",
+              "scriptName": "CapacityNext"
+            },
+            {
+              "id": "VeyWb88E",
+              "scriptName": "CapacityBuy"
+            },
+            {
+              "id": "h7PNrxum",
+              "scriptName": "CapacityAction"
+            },
+            {
+              "id": "H6wHLtd3",
+              "scriptName": "Feedback"
+            },
+            {
+              "id": "ptdjvGMv",
+              "scriptName": "Close"
+            },
+            {
+              "id": "VL5vldNh",
+              "scriptName": "CloseText"
+            }
+          ]
         }
       ]
     },

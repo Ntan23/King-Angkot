@@ -389,7 +389,7 @@ graph PassengersHUD {
             GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLWaitingAmount) as entity<UIWidgetLabel>,
             GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLDropAmount) as entity<UIWidgetLabel>)
 
-        SetLabel(passengerAmountText, "0/7", ColorGet(255, 255, 255))
+        SetLabel(passengerAmountText, "0/" + ConvertLib.ToString(pendingMaxPassengers), ColorGet(255, 255, 255))
         isHUDReady = true
         var localRouteId = GetLocalActiveRouteId()
         UpdateRouteTerminalNames(localRouteId, GetRouteTerminalCount(localRouteId))

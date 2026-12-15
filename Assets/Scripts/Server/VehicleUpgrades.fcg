@@ -1,0 +1,270 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Player.fcc" as PlayerLib
+import "Hud.fcc" as HudLib
+import "Economy.fcc" as EconomyLib
+import "Convert.fcc" as ConvertLib
+import "Map.fcc" as MapLib
+import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
+import "../../../Assets/Scripts/AngkotVehicleState.fcc" as VehicleState
+
+[platform_server]
+static graph VehicleUpgrades {
+    buttons Map<entity<Player>, entity<CustomUI>> = Map<entity<Player>, entity<CustomUI>>{}
+    popups Map<entity<Player>, entity<CustomUI>> = Map<entity<Player>, entity<CustomUI>>{}
+    buying Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+
+    func Ready(player entity<Player>) bool {
+        return player != nil && HasComponent(player, typeof(PlayerFameLib.PlayerFame)) && player<PlayerFameLib.PlayerFame>.balancesReady
+    }
+
+    func SpeedLevel(player entity<Player>) int {
+        if !Ready(player) {
+            return 0
+        }
+        return player<PlayerFameLib.PlayerFame>.speedLevel
+    }
+
+    func Seats(level int) int {
+        return 7 + 2 * level
+    }
+
+    func Capacity(player entity<Player>) int {
+        if !Ready(player) {
+            return Seats(0)
+        }
+        return Seats(player<PlayerFameLib.PlayerFame>.capacityLevel)
+    }
+
+    func ApplyCapacity(player entity<Player>, vehicle entity<Entity>) {
+        if player == nil || vehicle == nil || !HasComponent(vehicle, typeof(AngkotRide)) {
+            return
+        }
+        if !HasComponent(vehicle, typeof(VehicleState.AngkotVehicleState)) {
+            AddComponent(vehicle, typeof(VehicleState.AngkotVehicleState), out var added)
+            if !added {
+                return
+            }
+        }
+        vehicle<VehicleState.AngkotVehicleState>.maxPassengers = Capacity(player)
+    }
+
+    func TopSpeed(level int) float {
+        return 15.0 + 2.0 * level
+    }
+
+    func Acceleration(level int) float {
+        return 5.8 + 0.6 * level
+    }
+
+    func Price(level int) int {
+        if level == 0 {
+            return 2000
+        }
+        if level == 1 {
+            return 5000
+        }
+        if level == 2 {
+            return 10000
+        }
+        return 0
+    }
+
+    func SetText(player entity<Player>, panel entity<CustomUI>, id CustomUIWidgetID, value string) {
+        var label = GetWidgetFromCustomUI(player, panel, id) as entity<UIWidgetLabel>
+        if label != nil {
+            label<UIWidgetLabel>.Content = value
+        }
+    }
+
+    func ValueLabel(level int, speed bool) string {
+        if speed {
+            // Whole m/s tiers give exact tenths of a km/h.
+            var tenths = (TopSpeed(level) as int) * 36
+            var whole = (tenths / 10) as int
+            var digit = tenths - whole * 10
+            var value = ConvertLib.ToString(whole)
+            if digit > 0 {
+                value = value + "." + ConvertLib.ToString(digit)
+            }
+            return value + " km/h"
+        }
+        return ConvertLib.ToString(Seats(level)) + " seats"
+    }
+
+    func DrawCard(player entity<Player>, panel entity<CustomUI>, level int, speed bool, available bool) {
+        var rank = "LEVEL " + ConvertLib.ToString(level) + " / 3"
+        var value = ValueLabel(level, speed)
+        var nextText = "Maximum level"
+        var action = "MAXED"
+        if !available {
+            rank = "LOADING"
+            value = "..."
+            nextText = "Waiting for player data"
+            action = "Please wait"
+        } else if level < 3 {
+            nextText = "Next   " + ValueLabel(level + 1, speed)
+            action = "Upgrade   " + ConvertLib.ToString(Price(level)) + " Money"
+        }
+        if speed {
+            SetText(player, panel, EResUIUpgradePopup.SpeedLevel, rank)
+            SetText(player, panel, EResUIUpgradePopup.SpeedValue, value)
+            SetText(player, panel, EResUIUpgradePopup.SpeedNext, nextText)
+            SetText(player, panel, EResUIUpgradePopup.SpeedAction, action)
+        } else {
+            SetText(player, panel, EResUIUpgradePopup.CapacityLevel, rank)
+            SetText(player, panel, EResUIUpgradePopup.CapacityValue, value)
+            SetText(player, panel, EResUIUpgradePopup.CapacityNext, nextText)
+            SetText(player, panel, EResUIUpgradePopup.CapacityAction, action)
+        }
+    }
+
+    func Refresh(player entity<Player>, message string) {
+        if player == nil || !MapLib.ContainKey(popups, player) {
+            return
+        }
+        var panel = popups[player]
+        if panel == nil {
+            return
+        }
+        EconomyLib.GetWallet(player as entity, out var exists, out var wallet)
+        var available = Ready(player) && exists && wallet != nil
+        var seats = 0
+        var money = "Money   ..."
+        if available {
+            seats = player<PlayerFameLib.PlayerFame>.capacityLevel
+            money = "Money   " + ConvertLib.ToString(EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money))
+        }
+        SetText(player, panel, EResUIUpgradePopup.Balance, money)
+        SetText(player, panel, EResUIUpgradePopup.Feedback, message)
+        DrawCard(player, panel, SpeedLevel(player), true, available)
+        DrawCard(player, panel, seats, false, available)
+    }
+
+    // Presence in the server hub is the permission to use these per-player views.
+    func LeaveHub(player entity<Player>) {
+        if MapLib.ContainKey(popups, player) {
+            var panel = popups[player]
+            MapLib.Remove(popups, player)
+            if panel != nil {
+                DestroyCustomUI(panel)
+            }
+        }
+        if MapLib.ContainKey(buttons, player) {
+            var hud = buttons[player]
+            MapLib.Remove(buttons, player)
+            if hud != nil {
+                DestroyCustomUI(hud)
+            }
+        }
+        if MapLib.ContainKey(buying, player) {
+            MapLib.Remove(buying, player)
+        }
+    }
+
+    func EnterHub(player entity<Player>) {
+        if player == nil || MapLib.ContainKey(buttons, player) {
+            return
+        }
+        CreateCustomUI(out var hud, player, EResUI.UpgradeButtonHUD)
+        if hud != nil {
+            buttons[player] = hud
+            hud<CustomUI>.IsVisible = true
+        }
+    }
+
+    func Open(player entity<Player>, hud entity<CustomUI>, button entity<UIWidgetButton>) {
+        if player == nil || hud == nil || !MapLib.ContainKey(buttons, player) || buttons[player] != hud {
+            return
+        }
+        if button == nil || button != (GetWidgetFromCustomUI(player, hud, EResUIUpgradeButtonHUD.OpenUpgrade) as entity<UIWidgetButton>) {
+            return
+        }
+        if !MapLib.ContainKey(popups, player) {
+            CreateCustomUI(out var created, player, EResUI.UpgradePopup)
+            if created == nil {
+                return
+            }
+            popups[player] = created
+        }
+        var panel = popups[player]
+        Refresh(player, "Choose an upgrade")
+        hud<CustomUI>.IsVisible = false
+        panel<CustomUI>.IsVisible = true
+    }
+
+    func Close(player entity<Player>, panel entity<CustomUI>) {
+        if player == nil || panel == nil || !MapLib.ContainKey(popups, player) || popups[player] != panel {
+            return
+        }
+        panel<CustomUI>.IsVisible = false
+        if MapLib.ContainKey(buttons, player) && buttons[player] != nil {
+            var hud = buttons[player]
+            hud<CustomUI>.IsVisible = true
+        }
+    }
+
+    async func Unlock(player entity<Player>, panel entity<CustomUI>) {
+        wait WaitForMillisecond(500)
+        if player != nil && MapLib.ContainKey(popups, player) && popups[player] == panel {
+            MapLib.Remove(buying, player)
+        }
+    }
+
+    func Purchase(player entity<Player>, panel entity<CustomUI>, button entity<UIWidgetButton>) {
+        if player == nil || panel == nil || button == nil || !MapLib.ContainKey(popups, player) || popups[player] != panel {
+            return
+        }
+        if !panel<CustomUI>.IsVisible || MapLib.ContainKey(buying, player) || !Ready(player) {
+            return
+        }
+        var speed = button == (GetWidgetFromCustomUI(player, panel, EResUIUpgradePopup.SpeedBuy) as entity<UIWidgetButton>)
+        if !speed && button != (GetWidgetFromCustomUI(player, panel, EResUIUpgradePopup.CapacityBuy) as entity<UIWidgetButton>) {
+            return
+        }
+        var level = player<PlayerFameLib.PlayerFame>.capacityLevel as int
+        if speed {
+            level = SpeedLevel(player)
+        }
+        var cost = Price(level)
+        if cost <= 0 {
+            Refresh(player, "Already at maximum level")
+            return
+        }
+        EconomyLib.GetWallet(player as entity, out var exists, out var wallet)
+        if !exists || wallet == nil {
+            Refresh(player, "Wallet unavailable")
+            return
+        }
+        var balance = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+        if balance < cost {
+            Refresh(player, "Not enough Money")
+            return
+        }
+        // No yield between the balance check, debit and level change.
+        buying[player] = true
+        EconomyLib.CostMoney(wallet, EconomyLib.MoneyType.Money, cost)
+        var remaining = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+        if remaining != balance - cost {
+            if remaining < balance {
+                EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, balance - remaining)
+            }
+            LogWarning("Angkot upgrade debit did not match the server price")
+            MapLib.Remove(buying, player)
+            Refresh(player, "Payment failed")
+            return
+        }
+        var message = "Max passengers increased"
+        if speed {
+            player<PlayerFameLib.PlayerFame>.speedLevel = level + 1
+            message = "Speed and acceleration increased"
+        } else {
+            player<PlayerFameLib.PlayerFame>.capacityLevel = level + 1
+        }
+        player<PlayerFameLib.PlayerFame>.rewardRevision += 1
+        BroadcastCustomEvent(OnMoneyBalanceUpdated, PlatformType.Client, List<object>{player, remaining})
+        BroadcastCustomEvent(OnAngkotUpgradePurchased, PlatformType.Server, List<object>{player})
+        Refresh(player, message)
+        start Unlock(player, panel)
+    }
+}

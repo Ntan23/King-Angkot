@@ -103,6 +103,35 @@ graph RouteSystem {
         return route<RouteConfigLib.RouteConfig>.TerminalCount as int
     }
 
+    func SyncNavigation(player entity<Player>) {
+        if player == nil || player != (thisEntity as entity<Player>) || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            return
+        }
+        var routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+        var count = GetRouteTerminalCount(GetRouteEntity(routeId))
+        if count < 2 {
+            return
+        }
+        var nextIndex = player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep as int
+        // The last outbound stop leaves RouteStep at count until the return to A.
+        if nextIndex >= count || nextIndex < 0 {
+            nextIndex = 0
+        }
+        BroadcastCustomEvent(OnAngkotNavigationTarget, PlatformType.Client, List<object>{player, routeId, nextIndex})
+    }
+
+    event OnHubVehicleDriverChanged(targetPlayer entity<Entity>, vehicle entity<Entity>, isDriving bool) {
+        if isDriving {
+            SyncNavigation(targetPlayer as entity<Player>)
+        }
+    }
+
+    event OnHubTriggerVisibilityChanged(targetPlayer entity<Player>, isInside bool) {
+        if !isInside {
+            SyncNavigation(targetPlayer)
+        }
+    }
+
     func BroadcastActiveRoute(player entity<Player>) {
         if player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
             return
@@ -115,6 +144,7 @@ graph RouteSystem {
         ListLib.Append(params, player)
         ListLib.Append(params, routeId)
         BroadcastCustomEvent(OnRouteUpdated, PlatformType.Client, params)
+        SyncNavigation(player)
     }
 
     func BroadcastRouteSwitchCommitted(player entity<Entity>, routeId int) {
@@ -133,6 +163,7 @@ graph RouteSystem {
             return
         }
         if hasSentInitialRouteSync {
+            SyncNavigation(player)
             return
         }
         InitializePlayerRoute(player)
@@ -166,6 +197,51 @@ graph RouteSystem {
         BroadcastPlayerFame(player)
     }
 
+    // Capture the fare at award time, even if loading spans a route change.
+    pendingMoney float = 0
+    pendingFame int = 0
+
+    func GrantRewards(player entity<Player>, money int, fame int) {
+        if money > 0 {
+            pendingMoney += money
+        }
+        if fame > 0 {
+            pendingFame += fame
+        }
+        if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) || !player<PlayerFameLib.PlayerFame>.balancesReady {
+            return
+        }
+        if pendingMoney == 0 && pendingFame == 0 {
+            return
+        }
+        var wallet = GetOrCreatePlayerWallet(player)
+        if wallet == nil {
+            LogWarning("Angkot wallet unavailable, rewards queued")
+            return
+        }
+        var balance = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+        var currentFame = player<PlayerFameLib.PlayerFame>.Fame
+        if pendingMoney > 1000000000.0 - balance || pendingFame > 1000000000 - currentFame {
+            LogWarning("Angkot reward exceeds supported balance, held for recovery")
+            return
+        }
+        if pendingMoney > 0 {
+            EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, pendingMoney)
+        }
+        player<PlayerFameLib.PlayerFame>.Fame = currentFame + pendingFame
+        pendingMoney = 0
+        pendingFame = 0
+        player<PlayerFameLib.PlayerFame>.rewardRevision += 1
+        BroadcastMoneyBalance(player, wallet)
+        BroadcastPlayerFame(player)
+    }
+
+    event OnAngkotBalancesLoaded(player entity<Player>) {
+        if player != nil && player == (thisEntity as entity<Player>) {
+            GrantRewards(player, 0, 0)
+        }
+    }
+
     event OnPassengerDroppedOff(driverPlayer entity<Entity>) {
         var player = thisEntity as entity<Player>
         if player == nil || driverPlayer != (player as entity<Entity>) {
@@ -177,18 +253,7 @@ graph RouteSystem {
         if route == nil || !HasComponent(route, typeof(RouteConfigLib.RouteConfig)) {
             return
         }
-
-        var wallet = GetOrCreatePlayerWallet(player)
-        if wallet == nil {
-            return
-        }
-
-        var passengerReward = route<RouteConfigLib.RouteConfig>.CoinPerPassenger
-        if passengerReward > 0 {
-            EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, passengerReward)
-            LogInfo("King Angkot passenger reward: " + ConvertLib.ToString(passengerReward) + " Money")
-        }
-        BroadcastMoneyBalance(player, wallet)
+        GrantRewards(player, route<RouteConfigLib.RouteConfig>.CoinPerPassenger, 0)
     }
 
     event OnTerminalStopProcessed(driverPlayer entity<Player>, terminalIndex int) {
@@ -212,26 +277,13 @@ graph RouteSystem {
         if terminalIndex == 0 && routeStep == 0 {
             routeStep = 1
         } else if terminalIndex == 0 && routeStep >= terminalCount {
-            var routeBonus = route<RouteConfigLib.RouteConfig>.RouteBonusCoins
-            if routeBonus > 0 {
-                var wallet = GetOrCreatePlayerWallet(player)
-                if wallet != nil {
-                    EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, routeBonus)
-                    BroadcastMoneyBalance(player, wallet)
-                }
-            }
-            var fameReward = route<RouteConfigLib.RouteConfig>.FamePerRoute
-            if fameReward > 0 {
-                player<PlayerFameLib.PlayerFame>.Fame = player<PlayerFameLib.PlayerFame>.Fame + fameReward
-                BroadcastPlayerFame(player)
-                LogInfo("King Angkot full route completed; fame " + ConvertLib.ToString(fameReward))
-            }
-            LogInfo("King Angkot full route completed; bonus " + ConvertLib.ToString(routeBonus))
+            GrantRewards(player, route<RouteConfigLib.RouteConfig>.RouteBonusCoins, route<RouteConfigLib.RouteConfig>.FamePerRoute)
             routeStep = 1
         } else if terminalIndex == routeStep && routeStep < terminalCount {
             routeStep += 1
         }
         player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = routeStep
+        SyncNavigation(player)
     }
 
     event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {

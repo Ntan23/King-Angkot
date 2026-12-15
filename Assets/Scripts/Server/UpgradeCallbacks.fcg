@@ -1,0 +1,20 @@
+import "StdLibrary.fcc" as StdLib
+import "Hud.fcc" as HudLib
+import "Player.fcc" as PlayerLib
+import "./VehicleUpgrades.fcg" as Upgrades
+
+// Server HUD callbacks supply the actual player and widget, never a client price.
+[platform_server]
+graph UpgradeCallbacks {
+    func OpenUpgrades(button entity<UIWidgetButton>, player entity<Player>) {
+        Upgrades.Open(player, thisEntity as entity<CustomUI>, button)
+    }
+
+    func CloseUpgrades(button entity<UIWidgetButton>, player entity<Player>) {
+        Upgrades.Close(player, thisEntity as entity<CustomUI>)
+    }
+
+    func BuyUpgrade(button entity<UIWidgetButton>, player entity<Player>) {
+        Upgrades.Purchase(player, thisEntity as entity<CustomUI>, button)
+    }
+}

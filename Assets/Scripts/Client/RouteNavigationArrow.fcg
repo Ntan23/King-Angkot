@@ -211,27 +211,16 @@ graph RouteNavigationArrow {
         RefreshTargetTerminalName()
     }
 
-    func ResetRouteProgress(routeId int) {
+    event OnAngkotNavigationTarget(player entity<Player>, routeId int, terminalIndex int) {
+        if player == nil || player != GetLocalPlayer() || terminalIndex < 0 || terminalIndex >= GetRouteTerminalCount(routeId) {
+            return
+        }
+        localPlayer = player
         activeRouteId = routeId
-        targetTerminalId = 0
+        targetTerminalId = terminalIndex
         lastTargetName = ""
         RefreshTargetTerminalName()
-    }
-
-    func ApplyConfirmedTerminalStop(driverPlayer entity<Player>, terminalIndex int) {
-        if localPlayer == nil || driverPlayer != localPlayer || !arrowActive || isInsideHub {
-            return
-        }
-        var terminalCount = GetRouteTerminalCount(activeRouteId)
-        if terminalCount < 1 || terminalIndex != targetTerminalId {
-            return
-        }
-        targetTerminalId += 1
-        if targetTerminalId >= terminalCount {
-            targetTerminalId = 0
-        }
-        lastTargetName = ""
-        RefreshTargetTerminalName()
+        UpdateNavigationDisplay()
     }
 
     func EnsureNavigationHUD() {
@@ -283,39 +272,19 @@ graph RouteNavigationArrow {
         UpdateNavigationDisplay()
     }
 
-    event OnAngkotEntered(player entity<Player>, vehicle entity<Entity>) {
-        var local = GetLocalPlayer()
-        if local == nil || player != local || vehicle == nil {
-            return
-        }
-        activeAngkot = vehicle
-        arrowActive = true
-        UpdateNavigationDisplay()
-    }
-
-    event OnAngkotLeft(player entity<Player>, vehicle entity<Entity>) {
+    event OnAngkotNavigationRide(player entity<Player>, vehicle entity<Entity>, isDriving bool) {
         var local = GetLocalPlayer()
         if local == nil || player != local {
             return
         }
-        if vehicle == nil || activeAngkot == vehicle {
+        if isDriving && vehicle != nil {
+            activeAngkot = vehicle
+            arrowActive = true
+        } else if !isDriving && (vehicle == nil || activeAngkot == vehicle) {
             activeAngkot = nil
             arrowActive = false
         }
         UpdateNavigationDisplay()
-    }
-
-    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
-        var local = GetLocalPlayer()
-        if local == nil || targetPlayer != local || routeId == activeRouteId {
-            return
-        }
-        ResetRouteProgress(routeId)
-        UpdateNavigationDisplay()
-    }
-
-    event OnTerminalStopProcessed(driverPlayer entity<Player>, terminalIndex int) {
-        ApplyConfirmedTerminalStop(driverPlayer, terminalIndex)
     }
 
     event OnHubTriggerVisibilityChanged(targetPlayer entity<Player>, isInside bool) {
@@ -324,10 +293,6 @@ graph RouteNavigationArrow {
             return
         }
         isInsideHub = isInside
-        if isInside {
-            targetTerminalId = 0
-            lastTargetName = ""
-        }
         UpdateNavigationDisplay()
     }
 }

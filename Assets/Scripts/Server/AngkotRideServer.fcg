@@ -10,6 +10,7 @@ import "Math.fcc" as MathLib
 import "Convert.fcc" as ConvertLib
 import "List.fcc" as ListLib
 import "Time.fcc" as TimeLib
+import "./VehicleUpgrades.fcg" as Upgrades
 
 [platform_server]
 graph AngkotRideServer {
@@ -38,6 +39,10 @@ graph AngkotRideServer {
     steer float
     yaw float
     pitch float
+    roll float
+    roadGrade float
+    chassisLift float
+    crestClearance float
     shownSpeed int
 
     // Entry is owner-only. The prefab can awake before the spawner assigns the owner.
@@ -52,6 +57,7 @@ graph AngkotRideServer {
                 return
             }
             RemoveTag(driver, "KA_Drive_Door")
+            Upgrades.ApplyCapacity(driver, thisEntity<Entity>)
         }
         if returnTicks > 0 {
             returnTicks = returnTicks - 1
@@ -155,7 +161,7 @@ graph AngkotRideServer {
         ListLib.Append(params, driver)
         ListLib.Append(params, thisEntity<Entity>)
         BroadcastCustomEvent(OnAngkotEntered, PlatformType.Server, params)
-        BroadcastCustomEvent(OnAngkotEntered, PlatformType.Client, params)
+        BroadcastCustomEvent(OnAngkotNavigationRide, PlatformType.Client, List<object>{driver, thisEntity<Entity>, true})
 
         driving = true
     }
@@ -164,7 +170,8 @@ graph AngkotRideServer {
         var pos = thisEntity<Transform>.Position
         var s = MathLib.Sin(yaw)
         var c = MathLib.Cos(yaw)
-        var seat = Vector3{pos.X + s * 0.67 + c * 0.32, pos.Y + 0.12, pos.Z + c * 0.67 - s * 0.32}
+        var seatY = pos.Y + 0.12 - MathLib.Sin(pitch) * 0.67 + MathLib.Sin(roll) * 0.32
+        var seat = Vector3{pos.X + s * 0.67 + c * 0.32, seatY, pos.Z + c * 0.67 - s * 0.32}
         inputOrigin = driver<Player>.Position
         if initial || MathLib.Magnitude(inputOrigin - seat) > 0.58 {
             var facing = driver<Player>.Forward
@@ -264,12 +271,15 @@ graph AngkotRideServer {
             RemoveTag(driver, "KA_Drive_AutoGasToggle")
             SetAutoGasEnabled(!autoGasEnabled)
         }
-        if HasTag(driver, "KA_Drive_Brake") || HasTag(driver, "KA_Drive_Reverse") || forwardAxis < 0 {
+        // Explicit pedals override avatar displacement from seat/terrain corrections.
+        var pedalGas = HasTag(driver, "KA_Drive_Gas")
+        var pedalReverse = HasTag(driver, "KA_Drive_Reverse")
+        var gas = pedalGas || (!pedalReverse && forwardAxis > 0)
+        var reverse = pedalReverse || (!pedalGas && forwardAxis < 0)
+        if HasTag(driver, "KA_Drive_Brake") || reverse {
             SetAutoGasEnabled(false)
         }
-        var gas = HasTag(driver, "KA_Drive_Gas") || forwardAxis > 0
         var left = HasTag(driver, "KA_Drive_Left") || rightAxis < 0
-        var reverse = HasTag(driver, "KA_Drive_Reverse") || forwardAxis < 0
         var right = HasTag(driver, "KA_Drive_Right") || rightAxis > 0
         var brake = HasTag(driver, "KA_Drive_Brake") || (gas && reverse)
         if autoGasEnabled {
@@ -287,8 +297,9 @@ graph AngkotRideServer {
         var target = 0.0
         var rate = 3.5
         if gas {
-            target = 15.0
-            rate = 5.8
+            var level = Upgrades.SpeedLevel(driver)
+            target = Upgrades.TopSpeed(level)
+            rate = Upgrades.Acceleration(level)
         }
         if reverse {
             target = -4.5
@@ -299,6 +310,9 @@ graph AngkotRideServer {
             rate = 14.0
         }
         speed = speed + MathLib.Clamp(target - speed, -rate * dt, rate * dt)
+        if speed == 0.0 {
+            return
+        }
         var turnRate = MathLib.Clamp(83.0 - MathLib.Abs(speed) * 2.6, 44.0, 74.0)
         var turn = steer * MathLib.Clamp(speed * 0.25, -1.0, 1.0) * dt * turnRate
         if !TryMove(yaw + turn, speed * dt) {
@@ -316,49 +330,128 @@ graph AngkotRideServer {
         return false
     }
 
+    // Road sample in yaw coordinates: forward grade, pivot height, right grade.
+    // Grades 2 and 3 mark missing and too-steep support (drivable grades are <= 1.03).
+    func ProbeRoad(x float, z float, referenceY float, reach float, s float, c float) Vector3 {
+        var origin = Vector3{x, referenceY + reach, z}
+        var depthLimit = reach * 2.0
+        MultiRaycast(origin, Vector3{0.0, -1.0, 0.0}, depthLimit, List<int>{}, false, out var roads, out var points, out var depths, out var normals)
+        var result = Vector3{2.0, referenceY, 0.0}
+        for index, surface in roads {
+            if depths[index] < depthLimit && (surface == nil || !HasTag(surface, "KA_Drive_Active")) {
+                depthLimit = depths[index]
+                var normal = normals[index]
+                var point = points[index]
+                result = Vector3{3.0, referenceY, 0.0}
+                // Keep the nearest solid hit, even when it rejects this move.
+                if normal.Y >= 0.70 {
+                    var forwardGrade = -(normal.X * s + normal.Z * c) / normal.Y
+                    var rightGrade = (normal.Z * s - normal.X * c) / normal.Y
+                    result = Vector3{forwardGrade, point.Y - 0.045, rightGrade}
+                }
+            }
+        }
+        return result
+    }
+
+    // A flat obstacle top or a missing shoulder must not tilt the van onto a wall.
+    func WheelHeight(nx float, nz float, s float, c float, middle Vector3, forward float, side float) float {
+        var x = nx + s * forward + c * side
+        var z = nz + c * forward - s * side
+        var sample = ProbeRoad(x, z, middle.Y, 1.85, s, c)
+        var predicted = middle.Y + middle.X * forward + middle.Z * side
+        if sample.X > 1.1 {
+            return predicted
+        }
+        var other = middle.Y + sample.X * forward + sample.Z * side
+        if sample.Y < MathLib.Min(predicted, other) - 0.14 || sample.Y > MathLib.Max(predicted, other) + 0.14 {
+            return predicted
+        }
+        return sample.Y
+    }
+
+    func BodyCenter(pos Vector3, angle float, incline float, bank float, clearance float) Vector3 {
+        // Offset the query along the rotated local up axis instead of world Y.
+        var lateral = -MathLib.Sin(bank)
+        var longitudinal = MathLib.Sin(incline) * MathLib.Cos(bank)
+        var s = MathLib.Sin(angle)
+        var c = MathLib.Cos(angle)
+        var up = Vector3{lateral * c + longitudinal * s, MathLib.Cos(incline) * MathLib.Cos(bank), longitudinal * c - lateral * s}
+        return pos + up * 0.94 + Vector3{0.0, clearance, 0.0}
+    }
+
     func TryMove(angle float, distance float) bool {
         var pos = thisEntity<Transform>.Position
         var s = MathLib.Sin(angle)
         var c = MathLib.Cos(angle)
-        var nx = pos.X + s * distance
-        var nz = pos.Z + c * distance
-        var origin = Vector3{nx, pos.Y + 1.15, nz}
-        MultiRaycast(origin, Vector3{0.0, -1.0, 0.0}, 2.5, List<int>{}, false, out var roads, out var points, out var depths, out var normals)
-        var nearest = 3.0
-        var floorY = pos.Y
-        var up = Vector3{0.0, 0.0, 0.0}
-        for index, surface in roads {
-            if depths[index] < nearest {
-                if surface == nil || !HasTag(surface, "KA_Drive_Active") {
-                    nearest = depths[index]
-                    var point = points[index]
-                    floorY = point.Y - 0.045
-                    up = normals[index]
-                }
+        // speed is signed travel along the road, including when backing up.
+        var run = distance * MathLib.Cos(pitch)
+        var nx = pos.X + s * run
+        var nz = pos.Z + c * run
+        var previousRoad = pos.Y - chassisLift
+        var middle = ProbeRoad(nx, nz, previousRoad, 0.9, s, c)
+        if middle.X > 2.5 {
+            return false
+        }
+        if middle.X > 1.1 {
+            // Bridge a narrow mesh seam only when both lips agree on the road height.
+            var near = ProbeRoad(nx - s * 0.12, nz - c * 0.12, previousRoad, 1.05, s, c)
+            var far = ProbeRoad(nx + s * 0.12, nz + c * 0.12, previousRoad, 1.05, s, c)
+            if near.X > 1.1 || far.X > 1.1 || MathLib.Abs(near.Y + near.X * 0.12 - far.Y + far.X * 0.12) > 0.08 {
+                return false
+            }
+            middle = (near + far) * 0.5
+        }
+        var grade = MathLib.Max(MathLib.Abs(middle.X), MathLib.Abs(roadGrade))
+        if MathLib.Abs(middle.Y - previousRoad) > 0.14 + MathLib.Abs(run) * grade {
+            return false
+        }
+
+        var axle = 1.35
+        var side = 0.8
+        var frontLeft = WheelHeight(nx, nz, s, c, middle, axle, -side)
+        var frontRight = WheelHeight(nx, nz, s, c, middle, axle, side)
+        var rearLeft = WheelHeight(nx, nz, s, c, middle, -axle, -side)
+        var rearRight = WheelHeight(nx, nz, s, c, middle, -axle, side)
+        var frontY = (frontLeft + frontRight) * 0.5
+        var rearY = (rearLeft + rearRight) * 0.5
+        var axleY = (frontY + rearY) * 0.5
+        var nextPitch = MathLib.ATan2(rearY - frontY, 2.0 * axle)
+        var bankGrade = (frontRight - frontLeft + rearRight - rearLeft) / (4.0 * side)
+        var nextRoll = MathLib.ATan2(bankGrade * MathLib.Cos(nextPitch), 1.0)
+        // Support the higher diagonal on uneven approaches and the belly on crests.
+        var supportY = MathLib.Max(frontLeft + rearRight, frontRight + rearLeft) * 0.5
+        var nextPos = Vector3{nx, MathLib.Max(middle.Y, supportY), nz}
+        var clearance = MathLib.Clamp((middle.Y - axleY) * 0.4, 0.0, 0.20) as float
+        var rotation = Vector3{nextPitch, angle, nextRoll}
+        var halfSize = Vector3{0.8, 0.56, 1.64}
+        var sweepPitch = (pitch + nextPitch) * 0.5
+        var sweepRoll = (roll + nextRoll) * 0.5
+        var sweepRotation = Vector3{sweepPitch, angle, sweepRoll}
+        var margin = MathLib.Min(0.20, MathLib.Abs(nextPitch - pitch) * 0.01 + MathLib.Abs(nextRoll - roll) * 0.005) as float
+        var center = BodyCenter(pos, angle, sweepPitch, sweepRoll, crestClearance + margin)
+        var finish = BodyCenter(nextPos, angle, sweepPitch, sweepRoll, clearance + margin)
+        var travel = finish - center
+        var length = MathLib.Magnitude(travel)
+        if length > 0.0001 {
+            BoxCast(halfSize, center, sweepRotation, MathLib.Normalize(travel), length, List<int>{}, false, out var walls)
+            if Blocked(walls) {
+                return false
             }
         }
-        if up.Y <= 0.8 || MathLib.Abs(floorY - pos.Y) >= 0.55 {
-            return false
-        }
-        var travel = Vector3{s, 0.0, c}
-        if distance < 0.0 {
-            travel = Vector3{-s, 0.0, -c}
-        }
-        var slope = MathLib.ATan2(up.X * s + up.Z * c, up.Y)
-        pitch = pitch + (slope - pitch) * 0.28
-        var rotation = Vector3{pitch, angle, 0.0}
-        var halfSize = Vector3{0.8, 0.56, 1.64}
-        var center = Vector3{pos.X, pos.Y + 0.94, pos.Z}
-        BoxCast(halfSize, center, rotation, travel, MathLib.Abs(distance) + 0.04, List<int>{}, false, out var walls)
-        if Blocked(walls) {
-            return false
-        }
-        BoxOverlap(halfSize, Vector3{nx, floorY + 0.94, nz}, rotation, List<int>{}, false, out var occupied)
+        var body = BodyCenter(nextPos, angle, nextPitch, nextRoll, clearance)
+        BoxOverlap(halfSize, body, rotation, List<int>{}, false, out var occupied)
         if Blocked(occupied) {
             return false
         }
+        // Commit the ground reference and pose together only after both checks pass.
+        roadGrade = middle.X
+        chassisLift = nextPos.Y - middle.Y
+        crestClearance = clearance
         yaw = angle
-        thisEntity<Transform>.Position = Vector3{nx, floorY, nz}
+        pitch = nextPitch
+        roll = nextRoll
+        thisEntity<Transform>.Position = nextPos
         thisEntity<Transform>.Rotation = rotation
         return true
     }
@@ -444,7 +537,19 @@ graph AngkotRideServer {
         ListLib.Append(params, driver)
         ListLib.Append(params, thisEntity<Entity>)
         BroadcastCustomEvent(OnAngkotLeft, PlatformType.Server, params)
-        BroadcastCustomEvent(OnAngkotLeft, PlatformType.Client, params)
+        BroadcastCustomEvent(OnAngkotNavigationRide, PlatformType.Client, List<object>{driver, thisEntity<Entity>, false})
+    }
+
+    event OnAngkotUpgradePurchased(player entity<Player>) {
+        if player != nil && player == driver {
+            Upgrades.ApplyCapacity(driver, thisEntity<Entity>)
+        }
+    }
+
+    event OnAngkotBalancesLoaded(player entity<Player>) {
+        if player != nil && player == driver {
+            Upgrades.ApplyCapacity(driver, thisEntity<Entity>)
+        }
     }
 
     event OnPlayerQuit(player entity<Player>) {

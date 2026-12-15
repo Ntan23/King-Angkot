@@ -1,6 +1,7 @@
 component AngkotVehicleState {
     maxPassengers int = 7
     currentPassengers int = 0
+    passengerRouteId int = -1
     // Comma-separated passenger counts, one entry per route terminal.
     dest string = ""
     activeTerminalId int = -1

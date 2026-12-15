@@ -81,7 +81,8 @@
       "k25m3qdzqsk-mxl8j4pw-suddvhg3vg8Wm@P=Lhwtwp{Oz9jpAH1",
       "k25m3qdzqsk-mxl8j4pw-suddvhg3vg8{#ts4^J6+$:b$1EZv*^W",
       "k25m3qdzqsk-mxl8j4pw-suddvhg3vg88+x5umn5bL{XQ2c{u%S7",
-      "k25m3qdzqsk-mxl8j4pw-suddvhg3vg8Aikrh9~!3lnoFejw`yOk"
+      "k25m3qdzqsk-mxl8j4pw-suddvhg3vg8Aikrh9~!3lnoFejw`yOk",
+      "k25m3qdzqsk-mxl8j4pw-suddvhg3vg8autogas_4"
     ],
     "jueqybp8eoa-mxl9630g-co7rw70dof4": [
       "jueqybp8eoa-mxl9630g-co7rw70dof4/M|7}PO#K@g`]e6g=7G3"
@@ -513,7 +514,7 @@
       "name": "Van",
       "blockId": "*`q7J21/$C19Y##b^.!h",
       "ecaId": "l3gmf44gpca-mxl8x10e-q5snbdd7byr",
-      "type": "CustomLevelObject&CustomComponent14830598"
+      "type": "CustomLevelObject&CustomComponent14830598&MeshRender&Collider&ColliderShape"
     },
     "l3gmf44gpca-mxl8x10e-q5snbdd7byrx@9Ik_0zL,P=4=4pnXi3": {
       "id": "[Y=VY!z/u%[FiH`TA:E*@P1]Requester",
@@ -638,6 +639,13 @@
       "id": "[%JW}^TfkaqK*O4g7#Nu7P1]Driver",
       "name": "Driver",
       "blockId": "Aikrh9~!3lnoFejw`yOk",
+      "ecaId": "k25m3qdzqsk-mxl8j4pw-suddvhg3vg8",
+      "type": "Player"
+    },
+    "k25m3qdzqsk-mxl8j4pw-suddvhg3vg8autogas_4": {
+      "id": "[autogas_1P1]Driver",
+      "name": "Driver",
+      "blockId": "autogas_4",
       "ecaId": "k25m3qdzqsk-mxl8j4pw-suddvhg3vg8",
       "type": "Player"
     },

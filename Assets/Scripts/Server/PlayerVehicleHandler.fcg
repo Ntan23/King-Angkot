@@ -8,10 +8,12 @@ import "EditorGenLib.fcc" as EditorLib
 import "../../../Assets/Scripts/AngkotVehicleState.fcc" as AngkotVehicleStateLib
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
 import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
+import "./VehicleUpgrades.fcg" as Upgrades
 
 [platform_server]
 graph PlayerVehicleHandler {
     activeVehicle entity<Entity> = nil
+    parkedAngkot entity<Entity> = nil
     activeVehicleTerminalCount int = 0
     isDriving bool = false
 
@@ -112,7 +114,8 @@ graph PlayerVehicleHandler {
         return NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, count)
     }
 
-    func InitializeVehicleState(vehicle entity<Entity>, terminalCount int) {
+    func InitializeVehicleState(vehicle entity<Entity>, routeId int, terminalCount int) {
+        Upgrades.ApplyCapacity(thisEntity as entity<Player>, vehicle)
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             AddComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState), out var added)
             if added {
@@ -126,7 +129,26 @@ graph PlayerVehicleHandler {
             if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers <= 0 {
                 vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
             }
-            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest = NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, terminalCount)
+            var stateCsv = vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest
+            if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.passengerRouteId != routeId {
+                stateCsv = ""
+                vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = -1
+            }
+            var total = 0
+            var index = 0
+            while index < terminalCount {
+                var amount = ReadDestinationCountFromCsv(stateCsv, index)
+                if amount > vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers - total {
+                    stateCsv = ""
+                    total = 0
+                    break
+                }
+                total += amount
+                index += 1
+            }
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.passengerRouteId = routeId
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest = NormalizeDestinationCsv(stateCsv, terminalCount)
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers = total
         }
     }
 
@@ -143,24 +165,19 @@ graph PlayerVehicleHandler {
     }
 
     func ResetActiveVehicleForRouteSwitch(player entity<Player>, routeId int) {
-        if player == nil || activeVehicle == nil || !isDriving {
-            return
-        }
-        if !HasComponent(activeVehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
-            return
+        var vehicle = activeVehicle
+        if !isDriving {
+            vehicle = parkedAngkot
         }
         var terminalCount = GetRouteTerminalCount(routeId)
-        if terminalCount < 1 {
+        if player == nil || vehicle == nil || terminalCount < 1 || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
-
-        activeVehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers = 0
-        activeVehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest = CreateZeroDestCsv(terminalCount)
-        if activeVehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers <= 0 {
-            activeVehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers = 7
+        InitializeVehicleState(vehicle, routeId, terminalCount)
+        if isDriving {
+            activeVehicleTerminalCount = terminalCount
+            BroadcastVehiclePassengerState(player, vehicle, terminalCount)
         }
-        activeVehicleTerminalCount = terminalCount
-        BroadcastVehiclePassengerState(player, activeVehicle, activeVehicleTerminalCount)
     }
 
     func BroadcastPassengerHUDVisibility(player entity<Player>, isVisible bool) {
@@ -189,6 +206,24 @@ graph PlayerVehicleHandler {
         ListLib.Append(params, player)
         ListLib.Append(params, isDriving)
         BroadcastCustomEvent(OnNavigationArrowVehicleChanged, PlatformType.Client, params)
+    }
+
+    func RefreshCapacity(player entity<Player>) {
+        if player == nil || player != (thisEntity as entity<Player>) || !isDriving || activeVehicle == nil {
+            return
+        }
+        if HasComponent(activeVehicle, typeof(AngkotRide)) {
+            Upgrades.ApplyCapacity(player, activeVehicle)
+            BroadcastVehiclePassengerState(player, activeVehicle, activeVehicleTerminalCount)
+        }
+    }
+
+    event OnAngkotUpgradePurchased(player entity<Player>) {
+        RefreshCapacity(player)
+    }
+
+    event OnAngkotBalancesLoaded(player entity<Player>) {
+        RefreshCapacity(player)
     }
 
     event OnRouteSwitchCommitted(targetPlayer entity<Entity>, routeId int) {
@@ -224,7 +259,10 @@ graph PlayerVehicleHandler {
         if routeId < 0 || terminalCount < 1 {
             return
         }
-        InitializeVehicleState(vehicle, terminalCount)
+        InitializeVehicleState(vehicle, routeId, terminalCount)
+        if isAngkot {
+            parkedAngkot = vehicle
+        }
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }

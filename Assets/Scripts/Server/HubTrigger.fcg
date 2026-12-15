@@ -5,6 +5,7 @@ import "Map.fcc" as MapLib
 import "List.fcc" as ListLib
 import "Physics.fcc" as PhysicsLib
 import "EditorGenLib.fcc" as EditorLib
+import "./VehicleUpgrades.fcg" as Upgrades
 
 [platform_server]
 graph HubTrigger {
@@ -20,6 +21,28 @@ graph HubTrigger {
         ListLib.Append(params, player)
         ListLib.Append(params, isInside)
         BroadcastCustomEvent(OnHubTriggerVisibilityChanged, PlatformType.Client, params)
+        if isInside {
+            Upgrades.EnterHub(player)
+        } else {
+            Upgrades.LeaveHub(player)
+            BroadcastCustomEvent(OnHubTriggerVisibilityChanged, PlatformType.Server, params)
+        }
+    }
+
+    event OnPlayerQuit(player entity<Player>) {
+        if player != nil {
+            Upgrades.LeaveHub(player)
+        }
+    }
+
+    event OnAngkotBalancesLoaded(player entity<Player>) {
+        start RefreshAfterRewards(player)
+    }
+
+    async func RefreshAfterRewards(player entity<Player>) {
+        // Let RouteSystem flush pre-load rewards before showing the balance.
+        wait WaitForMillisecond(100)
+        Upgrades.Refresh(player, "Choose an upgrade")
     }
 
     func AddPlayerPresence(player entity<Player>) {
