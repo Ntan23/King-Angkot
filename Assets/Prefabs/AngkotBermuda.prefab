@@ -120,7 +120,14 @@
           },
           "ecaScripts": [],
           "ecaProps": {
-            "MeshRender": {}
+            "MeshRender": {},
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "ColliderShape": {},
+            "Collider": {}
           },
           "propsData": {},
           "entityVersion": 3
@@ -232,7 +239,14 @@
           },
           "ecaScripts": [],
           "ecaProps": {
-            "MeshRender": {}
+            "MeshRender": {},
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "ColliderShape": {},
+            "Collider": {}
           },
           "propsData": {},
           "entityVersion": 3
@@ -368,7 +382,14 @@
           },
           "ecaScripts": [],
           "ecaProps": {
-            "MeshRender": {}
+            "MeshRender": {},
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "ColliderShape": {},
+            "Collider": {}
           },
           "propsData": {},
           "entityVersion": 3
@@ -408,20 +429,46 @@
         2,
         4
       ],
-      "isTrigger": false,
+      "isTrigger": true,
       "collidable": true,
       "physicalLayer": 0,
       "aoiSetting": 0,
       "initialTypes": {},
       "componentList": [
-        "CustomComponent14830598"
+        "CustomComponent14830598",
+        "MeshRender",
+        "Collider",
+        "ColliderShape"
       ],
       "entityTagData": {
         "tagPointers": []
       },
       "mesh": null,
       "materials": [],
-      "colliders": [],
+      "colliders": [
+        {
+          "colliderType": "Box",
+          "position": {
+            "x": 0,
+            "y": 0.83,
+            "z": 0
+          },
+          "size": {
+            "x": 1.6,
+            "y": 1.6,
+            "z": 3.3
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "radius": 0.5,
+          "height": 1,
+          "isConvexIfMesh": false,
+          "enable": true
+        }
+      ],
       "IsNPC": false,
       "isCreateAsEmpty": true,
       "Rigidbody": {
@@ -453,8 +500,18 @@
         }
       ],
       "ecaProps": {
-        "CustomComponent14830598": {},
-        "MeshRender": {}
+        "CustomComponent14830598": {
+          "RideDriver": null,
+          "RidePrompt": null
+        },
+        "MeshRender": {},
+        "Collider": {},
+        "ColliderShape": {},
+        "CustomLevelObject": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {}
       },
       "propsData": {},
       "entityVersion": 3,

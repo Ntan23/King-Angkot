@@ -81,10 +81,10 @@ graph HubTrigger {
         if player != nil {
             return player
         }
-        if HasComponent(target, typeof(Vehicle)) {
-            var vehicle = target as entity<Vehicle>
+        if HasComponent(target, typeof(LevelObjectLib.Vehicle)) {
+            var vehicle = target as entity<LevelObjectLib.Vehicle>
             if vehicle != nil {
-                return vehicle<Vehicle>.Driver
+                return vehicle<LevelObjectLib.Vehicle>.Driver as entity<Player>
             }
         }
         if HasComponent(target, typeof(AngkotRide)) {
@@ -100,7 +100,7 @@ graph HubTrigger {
         if target == nil {
             return
         }
-        if HasComponent(target, typeof(Vehicle)) || HasComponent(target, typeof(AngkotRide)) {
+        if HasComponent(target, typeof(LevelObjectLib.Vehicle)) || HasComponent(target, typeof(AngkotRide)) {
             vehiclesInside[target] = true
             SetVehicleDriver(target, ResolvePlayer(target))
             return
@@ -112,7 +112,7 @@ graph HubTrigger {
         if target == nil {
             return
         }
-        if HasComponent(target, typeof(Vehicle)) || HasComponent(target, typeof(AngkotRide)) {
+        if HasComponent(target, typeof(LevelObjectLib.Vehicle)) || HasComponent(target, typeof(AngkotRide)) {
             ClearVehicleDriver(target)
             if MapLib.ContainKey(vehiclesInside, target) {
                 MapLib.Remove(vehiclesInside, target)

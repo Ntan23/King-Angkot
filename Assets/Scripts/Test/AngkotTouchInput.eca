@@ -791,6 +791,85 @@
             }
           }
         }
+      },
+      {
+        "type": "hbe",
+        "id": "autogas_1",
+        "x": 0,
+        "y": 0,
+        "extraState": {
+          "X": 135,
+          "L": [
+            1
+          ],
+          "O": [
+            "o"
+          ],
+          "T": "OnClick",
+          "OT": "HudButtonWidget"
+        },
+        "fields": {
+          "N": "AutoGasToggle",
+          "H": {
+            "name": "Button",
+            "type": "HudButtonWidget"
+          },
+          "P1": {
+            "name": "Driver",
+            "type": "Player"
+          }
+        },
+        "next": {
+          "block": {
+            "type": "a",
+            "id": "autogas_2",
+            "extraState": {
+              "X": 350,
+              "L": [
+                1,
+                2
+              ],
+              "O": [
+                "",
+                ""
+              ],
+              "T": "AddTag",
+              "OT": null
+            },
+            "inputs": {
+              "P1": {
+                "shadow": {
+                  "type": "tys",
+                  "id": "autogas_3",
+                  "extraState": "entity"
+                },
+                "block": {
+                  "type": "lcg",
+                  "id": "autogas_4",
+                  "fields": {
+                    "VR": "Driver"
+                  }
+                }
+              },
+              "P2": {
+                "shadow": {
+                  "type": "iptag",
+                  "id": "autogas_5",
+                  "fields": {
+                    "P2": ""
+                  }
+                },
+                "block": {
+                  "type": "ipt",
+                  "id": "autogas_6",
+                  "fields": {
+                    "V": "KA_Drive_AutoGasToggle"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     ]
   },

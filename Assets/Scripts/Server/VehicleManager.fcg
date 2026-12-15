@@ -11,7 +11,7 @@ import "Convert.fcc" as ConvertLib
 
 [platform_server]
 static graph VehicleManager_Server {
-    vehiclesByPlayer Map<entity<Player>, entity<Vehicle>> = Map<entity<Player>, entity<Vehicle>>{}
+    vehiclesByPlayer Map<entity<Player>, entity<LevelObjectLib.Vehicle>> = Map<entity<Player>, entity<LevelObjectLib.Vehicle>>{}
 
     // Destroys the player's previous car and clears its ownership entry.
     func ReleaseVehicle(player entity<Player>) {
@@ -26,7 +26,7 @@ static graph VehicleManager_Server {
     }
 
     // Checks ground and car-sized clearance on one side before creating the prefab.
-    func TrySpawnAtSide(position Vector3, right Vector3, heading Vector3, offset float) entity<Vehicle> {
+    func TrySpawnAtSide(position Vector3, right Vector3, heading Vector3, offset float) entity<LevelObjectLib.Vehicle> {
         var rotation = MathLib.DirectionToEulerAngle(heading)
         var side = "right"
         if offset < 0.0 {
@@ -39,7 +39,7 @@ static graph VehicleManager_Server {
             LogInfo("[VehicleSpawn] " + side + " rejected: no usable ground or ground too steep")
             return nil
         }
-        if groundEntity != nil && (HasComponent(groundEntity, typeof(Player)) || HasComponent(groundEntity, typeof(Vehicle))) {
+        if groundEntity != nil && (HasComponent(groundEntity, typeof(Player)) || HasComponent(groundEntity, typeof(LevelObjectLib.Vehicle))) {
             LogInfo("[VehicleSpawn] " + side + " rejected: ray hit a player or vehicle")
             return nil
         }
@@ -57,26 +57,26 @@ static graph VehicleManager_Server {
     }
 
     // Instantiates and positions a Sports Car at the selected location.
-    func SpawnCarAt(spawnPosition Vector3, heading Vector3, side string) entity<Vehicle> {
+    func SpawnCarAt(spawnPosition Vector3, heading Vector3, side string) entity<LevelObjectLib.Vehicle> {
         InstantiatePrefab(out var createdCar, EResPrefab.SportsCar, false)
         if createdCar == nil {
             LogInfo("[VehicleSpawn] " + side + " rejected: prefab instantiation returned nil")
             return nil
         }
-        if !HasComponent(createdCar, typeof(Vehicle)) {
+        if !HasComponent(createdCar, typeof(LevelObjectLib.Vehicle)) {
             LogInfo("[VehicleSpawn] " + side + " rejected: instantiated entity has no Vehicle component")
             Destroy(createdCar)
             return nil
         }
 
-        var vehicle = createdCar as entity<Vehicle>
+        var vehicle = createdCar as entity<LevelObjectLib.Vehicle>
         PlayerLib.Teleport(vehicle, spawnPosition, heading)
         LogInfo("[VehicleSpawn] " + side + " target " + ConvertLib.ToString(spawnPosition) + "; vehicle position after teleport " + ConvertLib.ToString(vehicle<Transform>.Position))
         return vehicle
     }
 
     // Prefers clear ground on either side and still places a car nearby if both checks fail.
-    func SpawnBesidePlayer(player entity<Player>) entity<Vehicle> {
+    func SpawnBesidePlayer(player entity<Player>) entity<LevelObjectLib.Vehicle> {
         var position = player<Player>.Position
         var forward = player<Player>.Forward
         var flatForward = Vector3{forward.X, 0.0, forward.Z}

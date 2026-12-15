@@ -278,17 +278,17 @@ graph PlayerVehicleHandler {
         BroadcastPassengerHUDVisibility(player, false)
     }
 
-    event OnEnterVehicle(vehicle entity<Vehicle>) {
+    event OnEnterVehicle(vehicle entity<LevelObjectLib.Vehicle>) {
         var player = thisEntity as entity<Player>
-        if vehicle == nil || player == nil || vehicle<Vehicle>.Driver != player {
+        if vehicle == nil || player == nil || vehicle<LevelObjectLib.Vehicle>.Driver != player {
             return
         }
         start HandleVehicleEntered(player, vehicle as entity<Entity>, false)
     }
 
-    event OnLeaveVehicle(vehicle entity<Vehicle>) {
+    event OnLeaveVehicle(vehicle entity<LevelObjectLib.Vehicle>) {
         var player = thisEntity as entity<Player>
-        if player == nil || (vehicle != nil && vehicle<Vehicle>.Driver == player) {
+        if player == nil || (vehicle != nil && vehicle<LevelObjectLib.Vehicle>.Driver == player) {
             return
         }
         start HandleVehicleLeft(player, vehicle as entity<Entity>)

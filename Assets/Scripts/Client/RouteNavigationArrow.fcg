@@ -15,11 +15,11 @@ graph RouteNavigationArrow {
     arrowImage entity<UIWidget> = nil
     targetNameText entity<UIWidgetLabel> = nil
     distanceText entity<UIWidgetLabel> = nil
+    navigationHudInitStarted bool = false
     activeRouteId int = -1
     targetTerminalId int = 0
     arrowActive bool = false
     isInsideHub bool = false
-    updateLoopRunning bool = false
     arrowReady bool = false
     baseRotate float = 0
     baseRotateCaptured bool = false
@@ -234,45 +234,41 @@ graph RouteNavigationArrow {
         RefreshTargetTerminalName()
     }
 
-    async func UpdateNavigationHUD() {
-        while true {
-            var player = GetLocalPlayer()
-            if player == nil {
-                arrowActive = false
-                isInsideHub = false
-                activeRouteId = -1
-                targetTerminalId = 0
-                SetPanelVisible(false)
-                wait WaitForMillisecond(100)
-                continue
-            }
-            if localPlayer != player {
-                localPlayer = player
-                activeRouteId = -1
-                targetTerminalId = 0
-            }
-            UpdateNavigationDisplay()
-            wait WaitForMillisecond(50)
-        }
-    }
-
-    func EnsureUpdateLoop() {
-        if updateLoopRunning {
+    func EnsureNavigationHUD() {
+        if navigationHudInitStarted {
             return
         }
-        updateLoopRunning = true
+        navigationHudInitStarted = true
         start InitializeNavigationHUD()
-        start UpdateNavigationHUD()
     }
 
     event OnAwake() {
         localPlayer = GetLocalPlayer()
-        EnsureUpdateLoop()
+        EnsureNavigationHUD()
     }
 
     event OnGameStart() {
         localPlayer = GetLocalPlayer()
-        EnsureUpdateLoop()
+        EnsureNavigationHUD()
+    }
+
+    event OnUpdate() {
+        var player = GetLocalPlayer()
+        if player == nil {
+            activeAngkot = nil
+            arrowActive = false
+            isInsideHub = false
+            activeRouteId = -1
+            targetTerminalId = 0
+            SetPanelVisible(false)
+            return
+        }
+        if localPlayer != player {
+            localPlayer = player
+            activeRouteId = -1
+            targetTerminalId = 0
+        }
+        UpdateNavigationDisplay()
     }
 
     event OnNavigationArrowVehicleChanged(targetPlayer entity<Player>, isDriving bool) {
@@ -293,6 +289,7 @@ graph RouteNavigationArrow {
             return
         }
         activeAngkot = vehicle
+        arrowActive = true
         UpdateNavigationDisplay()
     }
 
@@ -303,6 +300,7 @@ graph RouteNavigationArrow {
         }
         if vehicle == nil || activeAngkot == vehicle {
             activeAngkot = nil
+            arrowActive = false
         }
         UpdateNavigationDisplay()
     }
