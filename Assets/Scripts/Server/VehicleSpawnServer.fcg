@@ -86,7 +86,7 @@ graph VehicleSpawnServer {
             LogInfo("[VehicleSpawn] request ended without a vehicle")
         }
         if vehicle != nil {
-            DispatchEvent(OnSpawnZoneVehicleCreated, thisEntity<Entity>, List<object>{player, vehicle})
+            DispatchEvent(OnSpawnZoneVehicleCreated, thisEntity<Entity>, List<object>{player, vehicle as entity<Entity>})
         }
     }
 }

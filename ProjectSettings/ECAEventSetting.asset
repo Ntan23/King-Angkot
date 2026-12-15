@@ -320,12 +320,13 @@
         },
         {
           "name": "vehicle",
-          "value": "Vehicle",
+          "value": "Entity",
           "key": 1
         }
       ],
       "apiTargetV2": "server",
-      "key": "signal_64593725"
+      "key": "signal_64593725",
+      "eventType": 0
     },
     "signal_98947603": {
       "name": "OnAngkotEntered",
@@ -344,7 +345,7 @@
           "key": 1
         }
       ],
-      "apiTargetV2": "server",
+      "apiTargetV2": "both",
       "key": "signal_98947603"
     },
     "signal_39323051": {
@@ -364,7 +365,7 @@
           "key": 1
         }
       ],
-      "apiTargetV2": "server",
+      "apiTargetV2": "both",
       "key": "signal_39323051"
     },
     "signal_53973533": {
@@ -391,24 +392,24 @@
   },
   "customName": {
     "OnTerminalUpdated": "signal_28417514",
+    "OnVehiclePassengerUpdated": "signal_77808853",
     "OnClientHUDReady": "signal_90986146",
+    "OnPassengerHUDVisibilityChanged": "signal_89836067",
+    "OnTerminalStopProcessed": "signal_50978370",
     "OnPlayerStatsHUDReady": "signal_17163285",
     "OnPassengerDroppedOff": "signal_37215924",
+    "OnFameUpdated": "signal_12485521",
+    "OnRouteUpdated": "signal_23631334",
+    "OnHubTriggerVisibilityChanged": "signal_76981460",
+    "OnRouteSelectionUIAction": "signal_93560703",
     "OnHubVehicleDriverChanged": "signal_72257517",
     "OnRouteSwitchCommitted": "signal_41369480",
     "OnVehicleSpawnRequested": "signal_42598733",
+    "OnNavigationArrowVehicleChanged": "signal_53973533",
+    "OnMoneyBalanceUpdated": "signal_50620582",
     "OnSpawnZoneVehicleCreated": "signal_64593725",
     "OnAngkotEntered": "signal_98947603",
-    "OnAngkotLeft": "signal_39323051",
-    "OnRouteUpdated": "signal_23631334",
-    "OnTerminalStopProcessed": "signal_50978370",
-    "OnVehiclePassengerUpdated": "signal_77808853",
-    "OnPassengerHUDVisibilityChanged": "signal_89836067",
-    "OnHubTriggerVisibilityChanged": "signal_76981460",
-    "OnMoneyBalanceUpdated": "signal_50620582",
-    "OnFameUpdated": "signal_12485521",
-    "OnRouteSelectionUIAction": "signal_93560703",
-    "OnNavigationArrowVehicleChanged": "signal_53973533"
+    "OnAngkotLeft": "signal_39323051"
   },
   "children": []
 }

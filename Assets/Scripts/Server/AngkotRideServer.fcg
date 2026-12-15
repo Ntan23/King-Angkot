@@ -18,10 +18,13 @@ graph AngkotRideServer {
     controls entity<CustomUI>
     doorLabel entity<UIWidgetLabel>
     speedLabel entity<UIWidgetLabel>
+    autoGasButton entity<UIWidgetButton>
+    autoGasLabel entity<UIWidgetLabel>
     rideCamera entity<Camera>
     previousCamera entity<Camera>
     wasVisible bool
     driving bool
+    autoGasEnabled bool
     ownerWait int
     returnTicks int
     boardPoint Vector3
@@ -109,6 +112,7 @@ graph AngkotRideServer {
         RemoveTag(driver, "KA_Drive_Right")
         RemoveTag(driver, "KA_Drive_Brake")
         RemoveTag(driver, "KA_Drive_Door")
+        RemoveTag(driver, "KA_Drive_AutoGasToggle")
     }
 
     func EnterRide() {
@@ -118,6 +122,9 @@ graph AngkotRideServer {
         }
         controls = panel
         speedLabel = GetWidgetFromCustomUI(driver, controls, EResUIAngkotControls.Speed) as entity<UIWidgetLabel>
+        autoGasButton = GetWidgetFromCustomUI(driver, controls, EResUIAngkotControls.AutoGas) as entity<UIWidgetButton>
+        autoGasLabel = GetWidgetFromCustomUI(driver, controls, EResUIAngkotControls.AutoGasText) as entity<UIWidgetLabel>
+        SetAutoGasEnabled(false)
         shownSpeed = -1
         previousCamera = GetCurrentCamera(driver)
         CreateCamera(CameraType.Custom, out var view)
@@ -143,6 +150,13 @@ graph AngkotRideServer {
         if doorLabel != nil {
             doorLabel<UIWidgetLabel>.Content = "EXIT ANGKOT"
         }
+
+        var params = List<object>{}
+        ListLib.Append(params, driver)
+        ListLib.Append(params, thisEntity<Entity>)
+        BroadcastCustomEvent(OnAngkotEntered, PlatformType.Server, params)
+        BroadcastCustomEvent(OnAngkotEntered, PlatformType.Client, params)
+
         driving = true
     }
 
@@ -246,11 +260,21 @@ graph AngkotRideServer {
     // Both sources feed the same controls. Brake wins over throttle.
     func Drive() {
         ReadMovement()
+        if HasTag(driver, "KA_Drive_AutoGasToggle") {
+            RemoveTag(driver, "KA_Drive_AutoGasToggle")
+            SetAutoGasEnabled(!autoGasEnabled)
+        }
+        if HasTag(driver, "KA_Drive_Brake") || HasTag(driver, "KA_Drive_Reverse") || forwardAxis < 0 {
+            SetAutoGasEnabled(false)
+        }
         var gas = HasTag(driver, "KA_Drive_Gas") || forwardAxis > 0
         var left = HasTag(driver, "KA_Drive_Left") || rightAxis < 0
         var reverse = HasTag(driver, "KA_Drive_Reverse") || forwardAxis < 0
         var right = HasTag(driver, "KA_Drive_Right") || rightAxis > 0
         var brake = HasTag(driver, "KA_Drive_Brake") || (gas && reverse)
+        if autoGasEnabled {
+            gas = true
+        }
         var turnTarget = 0.0
         if left {
             turnTarget = turnTarget - 1.0
@@ -365,6 +389,30 @@ graph AngkotRideServer {
         ReleaseRide()
     }
 
+    func SetAutoGasEnabled(enabled bool) {
+        autoGasEnabled = enabled
+        if autoGasButton != nil {
+            if enabled {
+                autoGasButton<UIWidgetButton>.Color = ColorGet(72, 230, 110)
+                autoGasButton<UIWidgetButton>.Alpha = 100.0
+            } else {
+                autoGasButton<UIWidgetButton>.Color = ColorGet(255, 255, 255)
+                autoGasButton<UIWidgetButton>.Alpha = 80.0
+            }
+        }
+        if autoGasLabel != nil {
+            if enabled {
+                autoGasLabel<UIWidgetLabel>.Content = "AUTO ON"
+                autoGasLabel<UIWidgetLabel>.Color = ColorGet(72, 230, 110)
+                autoGasLabel<UIWidgetLabel>.Alpha = 100.0
+            } else {
+                autoGasLabel<UIWidgetLabel>.Content = "Auto GAS"
+                autoGasLabel<UIWidgetLabel>.Color = ColorGet(255, 132, 132)
+                autoGasLabel<UIWidgetLabel>.Alpha = 100.0
+            }
+        }
+    }
+
     func ReleaseRide() {
         if !driving {
             return
@@ -373,6 +421,7 @@ graph AngkotRideServer {
         speed = 0.0
         steer = 0.0
         if driver != nil {
+            SetAutoGasEnabled(false)
             ClearButtons()
             RemoveTag(driver, "KA_Drive_Active")
             driver<Visibility>.IsVisible = wasVisible
@@ -385,9 +434,17 @@ graph AngkotRideServer {
             controls = nil
             speedLabel = nil
         }
+        autoGasButton = nil
+        autoGasLabel = nil
         if doorLabel != nil {
             doorLabel<UIWidgetLabel>.Content = "ENTER ANGKOT"
         }
+
+        var params = List<object>{}
+        ListLib.Append(params, driver)
+        ListLib.Append(params, thisEntity<Entity>)
+        BroadcastCustomEvent(OnAngkotLeft, PlatformType.Server, params)
+        BroadcastCustomEvent(OnAngkotLeft, PlatformType.Client, params)
     }
 
     event OnPlayerQuit(player entity<Player>) {

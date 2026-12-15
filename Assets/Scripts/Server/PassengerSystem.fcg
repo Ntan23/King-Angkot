@@ -7,6 +7,7 @@ import "List.fcc" as ListLib
 import "Strings.fcc" as StringLib
 import "Math.fcc" as MathLib
 import "Convert.fcc" as ConvertLib
+import "Time.fcc" as TimeLib
 import "EditorGenLib.fcc" as EditorLib
 import Res from "EditorGenLib.fcc"
 import "../../../Assets/Scripts/AngkotVehicleState.fcc" as AngkotVehicleStateLib
@@ -29,15 +30,218 @@ graph PassengerSystem_Server {
     // Slot states: 0 = empty, 1 = waiting, 2 = reserved for boarding.
     waitingSlotStates List<int> = List<int>{}
     // Maps a reserved slot to the vehicle boarding from it.
-    reservedBySlot Map<int, entity<Vehicle>> = Map<int, entity<Vehicle>>{}
+    reservedBySlot Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
     // Session counter per vehicle; increments on enter/leave to cancel stale async loops
-    arrivalGeneration Map<entity<Vehicle>, int> = Map<entity<Vehicle>, int>{}
+    arrivalGeneration Map<entity<Entity>, int> = Map<entity<Entity>, int>{}
     // Number of vehicles currently parked inside this terminal trigger
     activeVehicleCount int = 0
+    // Vehicles inside this stop are tracked by authoritative server-side bounds polling.
+    trackedStopVehicles Map<entity<Entity>, entity<Player>> = Map<entity<Entity>, entity<Player>>{}
+    terminalDetectionRadius float = 5.5
+    terminalDetectionHeight float = 3.5
     // Current passenger cap for this terminal
     maxWaitingPassengers int = 0
     // Set after the initial NPC wave and slot state are fully populated.
     isQueueInitialized bool = false
+
+    func GetVehicleDriver(vehicle entity<Entity>) entity<Player> {
+        if vehicle == nil {
+            return nil
+        }
+        if HasComponent(vehicle, typeof(LevelObjectLib.Vehicle)) {
+            return vehicle<LevelObjectLib.Vehicle>.Driver as entity<Player>
+        }
+        if HasComponent(vehicle, typeof(AngkotRide)) {
+            var angkotDriver = vehicle<AngkotRide>.Driver as entity<Player>
+            if angkotDriver != nil && HasTag(angkotDriver, "KA_Drive_Active") {
+                return angkotDriver
+            }
+        }
+        return nil
+    }
+
+    func StartVehicleAtTerminal(vehicle entity<Entity>, driver entity<Player>, currentRouteId int, currentTerminalId int) {
+        if vehicle == nil || driver == nil || currentRouteId < 0 || currentTerminalId < 0 {
+            return
+        }
+        var playerRouteId = GetPlayerActiveRouteId(driver)
+        if playerRouteId != currentRouteId || GetRouteTerminalCount(playerRouteId) < 1 {
+            return
+        }
+        terminalCount = GetRouteTerminalCount(playerRouteId)
+        InitializeVehicleState(vehicle)
+        if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return
+        }
+        if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId {
+            return
+        }
+        vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = currentTerminalId
+        activeVehicleCount += 1
+        var generation = 1
+        if MapLib.ContainKey(arrivalGeneration, vehicle) {
+            generation = arrivalGeneration[vehicle] + 1
+        }
+        arrivalGeneration[vehicle] = generation
+        LogInfo("Angkot vehicle entered route " + ConvertLib.ToString(currentRouteId) + " terminal " + ConvertLib.ToString(currentTerminalId))
+        start ProcessVehicle(vehicle, playerRouteId, currentTerminalId, generation)
+    }
+
+    func EndVehicleAtTerminal(vehicle entity<Entity>, currentTerminalId int) {
+        if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return
+        }
+        if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId {
+            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = -1
+            if activeVehicleCount > 0 {
+                activeVehicleCount -= 1
+            }
+            if MapLib.ContainKey(arrivalGeneration, vehicle) {
+                arrivalGeneration[vehicle] += 1
+            }
+            ReleaseReservations(vehicle)
+            LogInfo("Angkot vehicle departed terminal early or resumed route " + ConvertLib.ToString(currentTerminalId))
+        }
+    }
+
+    func ResolveVehicleEntity(candidate entity<Entity>) entity<Entity> {
+        var current = candidate
+        var depth = 0
+        while current != nil && depth < 8 {
+            if HasComponent(current, typeof(LevelObjectLib.Vehicle)) || HasComponent(current, typeof(AngkotRide)) {
+                return current
+            }
+            current = GetParent(current)
+            depth += 1
+        }
+        return nil
+    }
+
+    func IsVehicleInsideTerminal(vehicle entity<Entity>) bool {
+        if vehicle == nil || !HasComponent(vehicle, typeof(Transform)) || !HasComponent(thisEntity, typeof(Transform)) {
+            return false
+        }
+        // Each PassengerSystem is attached to its terminal's Trigger child. Transform.Position
+        // is world-space, so all 1A-1D checks use their own actual stop trigger locations.
+        var triggerEntity = GetTerminalEntity(ResolveRouteId(), ResolveTerminalId(), "Trigger")
+        var triggerPosition = thisEntity<Transform>.Position
+        var triggerRotation = thisEntity<Transform>.Rotation
+        if triggerEntity != nil && HasComponent(triggerEntity, typeof(Transform)) {
+            triggerPosition = triggerEntity<Transform>.Position
+            triggerRotation = triggerEntity<Transform>.Rotation
+        }
+        var offset = vehicle<Transform>.Position - triggerPosition
+        return MathLib.Abs(offset.X) <= terminalDetectionRadius && MathLib.Abs(offset.Z) <= terminalDetectionRadius && MathLib.Abs(offset.Y) <= terminalDetectionHeight
+    }
+
+    func IsValidActiveRouteVehicle(vehicle entity<Entity>, driver entity<Player>) bool {
+        if vehicle == nil || driver == nil || GetPlayerActiveRouteId(driver) != ResolveRouteId() {
+            return false
+        }
+        if HasComponent(vehicle, typeof(AngkotRide)) && !HasTag(driver, "KA_Drive_Active") {
+            return false
+        }
+        return true
+    }
+
+    func TrackVehicleAtThisTerminal(vehicle entity<Entity>, driver entity<Player>) {
+        if !IsValidActiveRouteVehicle(vehicle, driver) || !IsVehicleInsideTerminal(vehicle) {
+            return
+        }
+        trackedStopVehicles[vehicle] = driver
+        StartVehicleAtTerminal(vehicle, driver, ResolveRouteId(), ResolveTerminalId())
+    }
+
+    event OnAngkotEntered(driver entity<Player>, vehicle entity<Entity>) {
+        if !thisEntity<Entity>.ActiveInHierarchy || driver == nil || vehicle == nil || !HasComponent(vehicle, typeof(AngkotRide)) {
+            return
+        }
+        if !IsValidActiveRouteVehicle(vehicle, driver) {
+            return
+        }
+        trackedStopVehicles[vehicle] = driver
+        TrackVehicleAtThisTerminal(vehicle, driver)
+    }
+
+    event OnAngkotLeft(driver entity<Player>, vehicle entity<Entity>) {
+        if vehicle == nil || !MapLib.ContainKey(trackedStopVehicles, vehicle) {
+            return
+        }
+        MapLib.Remove(trackedStopVehicles, vehicle)
+        EndVehicleAtTerminal(vehicle, ResolveTerminalId())
+    }
+
+    event OnFixedUpdate() {
+        if !thisEntity<Entity>.ActiveInHierarchy || terminalId < 0 {
+            return
+        }
+        var currentRouteId = ResolveRouteId()
+        var currentTerminalId = ResolveTerminalId()
+        if currentRouteId < 0 || currentTerminalId < 0 || !HasComponent(thisEntity, typeof(Transform)) {
+            return
+        }
+
+        // Kinematic AngkotRide uses a trigger-only collider, and trigger-vs-trigger
+        // callbacks are not dependable. Poll a box around this stop and resolve child
+        // colliders back to their vehicle root so custom and native vehicles share flow.
+        var stopPosition = thisEntity<Transform>.Position
+        var stopRotation = thisEntity<Transform>.Rotation
+        var terminalTrigger = GetTerminalEntity(currentRouteId, currentTerminalId, "Trigger")
+        if terminalTrigger != nil && HasComponent(terminalTrigger, typeof(Transform)) {
+            stopPosition = terminalTrigger<Transform>.Position
+            stopRotation = terminalTrigger<Transform>.Rotation
+        }
+        PhysicsLib.BoxOverlap(Vector3{terminalDetectionRadius, terminalDetectionHeight, terminalDetectionRadius}, stopPosition, stopRotation, List<int>{}, true, out var nearbyEntities)
+
+        for overlapIndex, overlapEntity in nearbyEntities {
+            var vehicle = ResolveVehicleEntity(overlapEntity)
+            if vehicle == nil {
+                continue
+            }
+            var driver = GetVehicleDriver(vehicle)
+            if IsValidActiveRouteVehicle(vehicle, driver) {
+                TrackVehicleAtThisTerminal(vehicle, driver)
+            }
+        }
+
+        // Player-tag fallback covers event order/replication races: find each active
+        // angkot owner among the nearby entity colliders even if OnAngkotEntered was missed.
+        var allPlayers = GetAllPlayers()
+        for playerIndex, activePlayer in allPlayers {
+            if activePlayer == nil || !HasTag(activePlayer, "KA_Drive_Active") || GetPlayerActiveRouteId(activePlayer) != currentRouteId {
+                continue
+            }
+            for overlapIndex, overlapEntity in nearbyEntities {
+                var vehicle = ResolveVehicleEntity(overlapEntity)
+                if vehicle != nil && HasComponent(vehicle, typeof(AngkotRide)) && GetVehicleDriver(vehicle) == activePlayer {
+                    TrackVehicleAtThisTerminal(vehicle, activePlayer)
+                }
+            }
+        }
+
+        // Keep event-discovered vehicles alive in the same state machine and end the
+        // stop visit as soon as the vehicle leaves this terminal's world-space bounds.
+        var vehicleKeys = MapLib.GetAllKeys(trackedStopVehicles)
+        for vehicleIndex, vehicleKey in vehicleKeys {
+            var vehicle = vehicleKey as entity<Entity>
+            if vehicle == nil || (!HasComponent(vehicle, typeof(AngkotRide)) && !HasComponent(vehicle, typeof(LevelObjectLib.Vehicle))) || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+                MapLib.Remove(trackedStopVehicles, vehicle)
+                continue
+            }
+            var driver = trackedStopVehicles[vehicle]
+            if !IsValidActiveRouteVehicle(vehicle, driver) {
+                MapLib.Remove(trackedStopVehicles, vehicle)
+                EndVehicleAtTerminal(vehicle, currentTerminalId)
+                continue
+            }
+            if IsVehicleInsideTerminal(vehicle) {
+                TrackVehicleAtThisTerminal(vehicle, driver)
+            } else {
+                EndVehicleAtTerminal(vehicle, currentTerminalId)
+                MapLib.Remove(trackedStopVehicles, vehicle)
+            }
+        }
+    }
 
     func BroadcastTerminalUpdatedEvent() {
         if terminalId < 0 || !thisEntity<Entity>.ActiveInHierarchy {
@@ -67,14 +271,14 @@ graph PassengerSystem_Server {
         BroadcastCustomEvent(OnTerminalUpdated, PlatformType.Client, params)
     }
 
-    func SerializeDestinationCounts(vehicle entity<Vehicle>, requiredCount int) string {
+    func SerializeDestinationCounts(vehicle entity<Entity>, requiredCount int) string {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return NormalizeDestinationCsv("", requiredCount)
         }
         return NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, requiredCount)
     }
 
-    func SendVehiclePassengerUpdatedEvent(vehicle entity<Vehicle>, driver entity<Player>) {
+    func SendVehiclePassengerUpdatedEvent(vehicle entity<Entity>, driver entity<Player>) {
         if driver == nil || !HasComponent(driver, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
             return
         }
@@ -284,14 +488,14 @@ graph PassengerSystem_Server {
         return normalized
     }
 
-    func NormalizeVehicleDestinations(vehicle entity<Vehicle>, requiredCount int) {
+    func NormalizeVehicleDestinations(vehicle entity<Entity>, requiredCount int) {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
         vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest = NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, requiredCount)
     }
 
-    func ResetVehicleDestinations(vehicle entity<Vehicle>, requiredCount int) {
+    func ResetVehicleDestinations(vehicle entity<Entity>, requiredCount int) {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
@@ -299,7 +503,7 @@ graph PassengerSystem_Server {
         vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers = 0
     }
 
-    func InitializeVehicleState(vehicle entity<Vehicle>) {
+    func InitializeVehicleState(vehicle entity<Entity>) {
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             AddComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState), out var added)
             if added {
@@ -317,7 +521,7 @@ graph PassengerSystem_Server {
         }
     }
 
-    func GetDestinationCount(vehicle entity<Vehicle>, destinationId int) int {
+    func GetDestinationCount(vehicle entity<Entity>, destinationId int) int {
         var result int = 0
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return result
@@ -328,7 +532,7 @@ graph PassengerSystem_Server {
         return result
     }
 
-    func SetDestinationCount(vehicle entity<Vehicle>, destinationId int, passengerCount int) {
+    func SetDestinationCount(vehicle entity<Entity>, destinationId int, passengerCount int) {
         if vehicle == nil || destinationId < 0 || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
@@ -389,11 +593,11 @@ graph PassengerSystem_Server {
     }
 
     // Verifies the vehicle is still parked in the same arrival session before processing the next step
-    func IsCurrentArrival(vehicle entity<Vehicle>, currentTerminalId int, generation int) bool {
+    func IsCurrentArrival(vehicle entity<Entity>, currentTerminalId int, generation int) bool {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return false
         }
-        var driver = vehicle<Vehicle>.Driver
+        var driver = GetVehicleDriver(vehicle)
         if GetPlayerActiveRouteId(driver) != routeId {
             return false
         }
@@ -402,7 +606,7 @@ graph PassengerSystem_Server {
     }
 
     // Unlocks any passengers reserved by this vehicle if it drives away mid-boarding
-    func ReleaseReservations(vehicle entity<Vehicle>) {
+    func ReleaseReservations(vehicle entity<Entity>) {
         for slotIndex, slotState in waitingSlotStates {
             if slotState == 2 && MapLib.ContainKey(reservedBySlot, slotIndex) && reservedBySlot[slotIndex] == vehicle {
                 waitingSlotStates[slotIndex] = 1
@@ -438,12 +642,12 @@ graph PassengerSystem_Server {
     // Phase 1: Check route progression.
     // Phase 2: Unloads passengers destined for this terminal
     // Phase 3: Boards waiting passengers up to this vehicle's configured capacity
-    async func ProcessVehicle(vehicle entity<Vehicle>, currentRouteId int, currentTerminalId int, generation int) {
+    async func ProcessVehicle(vehicle entity<Entity>, currentRouteId int, currentTerminalId int, generation int) {
         if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
             return
         }
 
-        var driver = vehicle<Vehicle>.Driver
+        var driver = GetVehicleDriver(vehicle)
         if driver != nil {
             var stopParams = List<object>{}
             ListLib.Append(stopParams, driver)
@@ -462,9 +666,9 @@ graph PassengerSystem_Server {
             }
             SetDestinationCount(vehicle, currentTerminalId, GetDestinationCount(vehicle, currentTerminalId) - 1)
             vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers -= 1
-            var dropDriver = vehicle<Vehicle>.Driver
+            var dropDriver = GetVehicleDriver(vehicle)
             // Send the updated vehicle counts to its driver after each drop-off.
-            SendVehiclePassengerUpdatedEvent(vehicle, vehicle<Vehicle>.Driver)
+            SendVehiclePassengerUpdatedEvent(vehicle, GetVehicleDriver(vehicle))
             var dropOffPoint = GetDropOffPoint(currentRouteId, currentTerminalId)
             if dropOffPoint != nil {
                 LogInfo("Angkot passenger dropped off at terminal " + ConvertLib.ToString(currentTerminalId + 1))
@@ -531,7 +735,7 @@ graph PassengerSystem_Server {
             vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers += 1
             SetDestinationCount(vehicle, destinationId, GetDestinationCount(vehicle, destinationId) + 1)
             // Send the updated vehicle counts to its driver after each boarding.
-            SendVehiclePassengerUpdatedEvent(vehicle, vehicle<Vehicle>.Driver)
+            SendVehiclePassengerUpdatedEvent(vehicle, GetVehicleDriver(vehicle))
             LogInfo("Angkot passenger boarded; capacity " + ConvertLib.ToString(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers) + "/" + ConvertLib.ToString(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers))
         }
     }
@@ -569,53 +773,31 @@ graph PassengerSystem_Server {
         }
         var currentRouteId = ResolveRouteId()
         var currentTerminalId = ResolveTerminalId()
-        if currentRouteId < 0 || currentTerminalId < 0 || !HasComponent(target, typeof(Vehicle)) {
+        if currentRouteId < 0 || currentTerminalId < 0 {
             return
         }
-        var vehicle = target as entity<Vehicle>
-        if vehicle == nil || vehicle<Vehicle>.Driver == nil {
+        var vehicle = ResolveVehicleEntity(target)
+        if vehicle == nil {
             return
         }
-        var driver = vehicle<Vehicle>.Driver
-        var playerRouteId = GetPlayerActiveRouteId(driver)
-        if playerRouteId < 0 || playerRouteId != currentRouteId || GetRouteTerminalCount(playerRouteId) < 1 {
+        var driver = GetVehicleDriver(vehicle)
+        if driver == nil || !IsValidActiveRouteVehicle(vehicle, driver) {
             return
         }
-        terminalCount = GetRouteTerminalCount(playerRouteId)
-        InitializeVehicleState(vehicle)
-        if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId {
-            return
-        }
-        vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = currentTerminalId
-        activeVehicleCount += 1
-        var generation = 1
-        if MapLib.ContainKey(arrivalGeneration, vehicle) {
-            generation = arrivalGeneration[vehicle] + 1
-        }
-        arrivalGeneration[vehicle] = generation
-        LogInfo("Angkot vehicle entered route " + ConvertLib.ToString(currentRouteId) + " terminal " + ConvertLib.ToString(currentTerminalId))
-        start ProcessVehicle(vehicle, playerRouteId, currentTerminalId, generation)
+        TrackVehicleAtThisTerminal(vehicle, driver)
     }
 
     // Cancels ongoing loops and releases unboarded NPC reservations when the vehicle leaves
     event OnTriggerLeave(target entity<Entity>) {
         var currentRouteId = ResolveRouteId()
         var currentTerminalId = ResolveTerminalId()
-        if currentRouteId < 0 || currentTerminalId < 0 || !HasComponent(target, typeof(Vehicle)) {
+        if currentRouteId < 0 || currentTerminalId < 0 {
             return
         }
-        var vehicle = target as entity<Vehicle>
-        if vehicle == nil || vehicle<Vehicle>.Driver == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+        var vehicle = ResolveVehicleEntity(target)
+        if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
-        if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId {
-            vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId = -1
-            activeVehicleCount -= 1
-            if MapLib.ContainKey(arrivalGeneration, vehicle) {
-                arrivalGeneration[vehicle] += 1
-            }
-            ReleaseReservations(vehicle)
-            LogInfo("Angkot vehicle departed terminal early or resumed route " + ConvertLib.ToString(currentTerminalId))
-        }
+        EndVehicleAtTerminal(vehicle, currentTerminalId)
     }
 }

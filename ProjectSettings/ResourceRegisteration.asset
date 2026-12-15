@@ -377,6 +377,14 @@
             {
               "id": "TBdnv6pW",
               "scriptName": "Speed"
+            },
+            {
+              "id": "S1FG0oh9",
+              "scriptName": "AutoGas"
+            },
+            {
+              "id": "iM2Ft5Bj",
+              "scriptName": "AutoGasText"
             }
           ]
         },
