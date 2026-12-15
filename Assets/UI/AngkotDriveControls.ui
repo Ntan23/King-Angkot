@@ -1125,7 +1125,11 @@
         }
       },
       "ecaScripts": [],
-      "ecaProps": {},
+      "ecaProps": {
+        "HudButtonWidget": {},
+        "HudWidget": {},
+        "Entity": {}
+      },
       "componentList": [],
       "entityTagData": {
         "tagPointers": []
@@ -1155,20 +1159,20 @@
         "transform": {
           "rotate": 0,
           "anchorMin": {
-            "x": 0.5,
-            "y": 1
+            "x": 1,
+            "y": 0.5
           },
           "anchorMax": {
-            "x": 0.5,
-            "y": 1
+            "x": 1,
+            "y": 0.5
           },
           "pivot": {
             "x": 0.5,
             "y": 0.5
           },
           "anchoredPosition": {
-            "x": 0,
-            "y": -99
+            "x": -111,
+            "y": 138
           },
           "sizeDelta": {
             "x": 180,
@@ -1229,7 +1233,11 @@
         }
       },
       "ecaScripts": [],
-      "ecaProps": {},
+      "ecaProps": {
+        "HudLabelWidget": {},
+        "HudWidget": {},
+        "Entity": {}
+      },
       "componentList": [],
       "entityTagData": {
         "tagPointers": []
@@ -1259,20 +1267,20 @@
         "transform": {
           "rotate": 0,
           "anchorMin": {
-            "x": 0.5,
-            "y": 1
+            "x": 1,
+            "y": 0.5
           },
           "anchorMax": {
-            "x": 0.5,
-            "y": 1
+            "x": 1,
+            "y": 0.5
           },
           "pivot": {
             "x": 0.5,
             "y": 0.5
           },
           "anchoredPosition": {
-            "x": 0,
-            "y": -61
+            "x": -111,
+            "y": 176
           },
           "sizeDelta": {
             "x": 180,
@@ -1333,7 +1341,11 @@
         }
       },
       "ecaScripts": [],
-      "ecaProps": {},
+      "ecaProps": {
+        "HudLabelWidget": {},
+        "HudWidget": {},
+        "Entity": {}
+      },
       "componentList": [],
       "entityTagData": {
         "tagPointers": []
@@ -1389,7 +1401,10 @@
       "fileType": "eca"
     }
   ],
-  "ecaProps": {},
+  "ecaProps": {
+    "CustomHud": {},
+    "Entity": {}
+  },
   "componentList": [],
   "entityTagData": {
     "tagPointers": []

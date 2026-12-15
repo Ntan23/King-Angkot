@@ -9,8 +9,8 @@ import "EditorGenLib.fcc" as EditorLib
 [platform_server]
 graph HubTrigger {
     playersInside Map<entity<Player>, int> = Map<entity<Player>, int>{}
-    vehiclesInside Map<entity<Vehicle>, bool> = Map<entity<Vehicle>, bool>{}
-    vehicleDrivers Map<entity<Vehicle>, entity<Player>> = Map<entity<Vehicle>, entity<Player>>{}
+    vehiclesInside Map<entity<Entity>, bool> = Map<entity<Entity>, bool>{}
+    vehicleDrivers Map<entity<Entity>, entity<Player>> = Map<entity<Entity>, entity<Player>>{}
 
     func SendHubVisibility(player entity<Player>, isInside bool) {
         if player == nil {
@@ -49,7 +49,7 @@ graph HubTrigger {
         }
     }
 
-    func SetVehicleDriver(vehicle entity<Vehicle>, player entity<Player>) {
+    func SetVehicleDriver(vehicle entity<Entity>, player entity<Player>) {
         if vehicle == nil || player == nil || !MapLib.ContainKey(vehiclesInside, vehicle) {
             return
         }
@@ -64,7 +64,7 @@ graph HubTrigger {
         AddPlayerPresence(player)
     }
 
-    func ClearVehicleDriver(vehicle entity<Vehicle>) {
+    func ClearVehicleDriver(vehicle entity<Entity>) {
         if vehicle == nil || !MapLib.ContainKey(vehicleDrivers, vehicle) {
             return
         }
@@ -87,6 +87,12 @@ graph HubTrigger {
                 return vehicle<Vehicle>.Driver
             }
         }
+        if HasComponent(target, typeof(AngkotRide)) {
+            var angkotDriver = target<AngkotRide>.Driver as entity<Player>
+            if angkotDriver != nil && HasTag(angkotDriver, "KA_Drive_Active") {
+                return angkotDriver
+            }
+        }
         return nil
     }
 
@@ -94,10 +100,9 @@ graph HubTrigger {
         if target == nil {
             return
         }
-        if HasComponent(target, typeof(Vehicle)) {
-            var vehicle = target as entity<Vehicle>
-            vehiclesInside[vehicle] = true
-            SetVehicleDriver(vehicle, vehicle<Vehicle>.Driver)
+        if HasComponent(target, typeof(Vehicle)) || HasComponent(target, typeof(AngkotRide)) {
+            vehiclesInside[target] = true
+            SetVehicleDriver(target, ResolvePlayer(target))
             return
         }
         AddPlayerPresence(target as entity<Player>)
@@ -107,11 +112,10 @@ graph HubTrigger {
         if target == nil {
             return
         }
-        if HasComponent(target, typeof(Vehicle)) {
-            var vehicle = target as entity<Vehicle>
-            ClearVehicleDriver(vehicle)
-            if MapLib.ContainKey(vehiclesInside, vehicle) {
-                MapLib.Remove(vehiclesInside, vehicle)
+        if HasComponent(target, typeof(Vehicle)) || HasComponent(target, typeof(AngkotRide)) {
+            ClearVehicleDriver(target)
+            if MapLib.ContainKey(vehiclesInside, target) {
+                MapLib.Remove(vehiclesInside, target)
             }
             return
         }
@@ -119,14 +123,14 @@ graph HubTrigger {
     }
 
     event OnHubVehicleDriverChanged(targetPlayer entity<Entity>, vehicle entity<Entity>, isDriving bool) {
-        if vehicle == nil || !HasComponent(vehicle, typeof(Vehicle)) {
+        var player = targetPlayer as entity<Player>
+        if vehicle == nil || player == nil {
             return
         }
-        var vehicleEntity = vehicle as entity<Vehicle>
         if isDriving {
-            SetVehicleDriver(vehicleEntity, targetPlayer as entity<Player>)
-        } else if MapLib.ContainKey(vehicleDrivers, vehicleEntity) && vehicleDrivers[vehicleEntity] == (targetPlayer as entity<Player>) {
-            ClearVehicleDriver(vehicleEntity)
+            SetVehicleDriver(vehicle, player)
+        } else if MapLib.ContainKey(vehicleDrivers, vehicle) && vehicleDrivers[vehicle] == player {
+            ClearVehicleDriver(vehicle)
         }
     }
 

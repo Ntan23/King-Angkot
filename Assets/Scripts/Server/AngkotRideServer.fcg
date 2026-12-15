@@ -143,6 +143,13 @@ graph AngkotRideServer {
         if doorLabel != nil {
             doorLabel<UIWidgetLabel>.Content = "EXIT ANGKOT"
         }
+
+        var params = List<object>{}
+        ListLib.Append(params, driver)
+        ListLib.Append(params, thisEntity<Entity>)
+        BroadcastCustomEvent(OnAngkotEntered, PlatformType.Server, params)
+        BroadcastCustomEvent(OnAngkotEntered, PlatformType.Client, params)
+
         driving = true
     }
 
@@ -388,6 +395,12 @@ graph AngkotRideServer {
         if doorLabel != nil {
             doorLabel<UIWidgetLabel>.Content = "ENTER ANGKOT"
         }
+
+        var params = List<object>{}
+        ListLib.Append(params, driver)
+        ListLib.Append(params, thisEntity<Entity>)
+        BroadcastCustomEvent(OnAngkotLeft, PlatformType.Server, params)
+        BroadcastCustomEvent(OnAngkotLeft, PlatformType.Client, params)
     }
 
     event OnPlayerQuit(player entity<Player>) {

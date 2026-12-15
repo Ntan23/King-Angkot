@@ -11,7 +11,7 @@ import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressL
 
 [platform_server]
 graph PlayerVehicleHandler {
-    activeVehicle entity<Vehicle> = nil
+    activeVehicle entity<Entity> = nil
     activeVehicleTerminalCount int = 0
     isDriving bool = false
 
@@ -105,14 +105,14 @@ graph PlayerVehicleHandler {
         return normalized
     }
 
-    func SerializeDestinationCounts(vehicle entity<Vehicle>, count int) string {
+    func SerializeDestinationCounts(vehicle entity<Entity>, count int) string {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return CreateZeroDestCsv(count)
         }
         return NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, count)
     }
 
-    func InitializeVehicleState(vehicle entity<Vehicle>, terminalCount int) {
+    func InitializeVehicleState(vehicle entity<Entity>, terminalCount int) {
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             AddComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState), out var added)
             if added {
@@ -130,7 +130,10 @@ graph PlayerVehicleHandler {
         }
     }
 
-    func BroadcastVehiclePassengerState(player entity<Player>, vehicle entity<Vehicle>, terminalCount int) {
+    func BroadcastVehiclePassengerState(player entity<Player>, vehicle entity<Entity>, terminalCount int) {
+        if player == nil || vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return
+        }
         var params = List<object>{}
         ListLib.Append(params, player)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers)
@@ -140,7 +143,7 @@ graph PlayerVehicleHandler {
     }
 
     func ResetActiveVehicleForRouteSwitch(player entity<Player>, routeId int) {
-        if player == nil || activeVehicle == nil || activeVehicle<Vehicle>.Driver != player {
+        if player == nil || activeVehicle == nil || !isDriving {
             return
         }
         if !HasComponent(activeVehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
@@ -167,7 +170,7 @@ graph PlayerVehicleHandler {
         BroadcastCustomEvent(OnPassengerHUDVisibilityChanged, PlatformType.Client, params)
     }
 
-    func BroadcastHubVehicleDriverChanged(player entity<Player>, vehicle entity<Vehicle>, isDriving bool) {
+    func BroadcastHubVehicleDriverChanged(player entity<Player>, vehicle entity<Entity>, isDriving bool) {
         if player == nil || vehicle == nil {
             return
         }
@@ -199,13 +202,19 @@ graph PlayerVehicleHandler {
         ResetActiveVehicleForRouteSwitch(owner, routeId)
     }
 
-    async func HandleVehicleEntered(vehicle entity<Vehicle>) {
+    async func HandleVehicleEntered(player entity<Player>, vehicle entity<Entity>, isAngkot bool) {
         wait WaitForMillisecond(100)
-        var player = thisEntity as entity<Player>
-        if vehicle == nil || player == nil || vehicle<Vehicle>.Driver != player {
+        var owner = thisEntity as entity<Player>
+        if vehicle == nil || player == nil || owner == nil || player != owner {
+            return
+        }
+        if isAngkot && !HasTag(player, "KA_Drive_Active") {
             return
         }
         if isDriving && activeVehicle == vehicle {
+            return
+        }
+        if isDriving && activeVehicle != vehicle {
             return
         }
         var shouldBroadcastDrivingState = !isDriving
@@ -230,10 +239,10 @@ graph PlayerVehicleHandler {
         }
     }
 
-    async func HandleVehicleLeft(vehicle entity<Vehicle>) {
+    async func HandleVehicleLeft(player entity<Player>, vehicle entity<Entity>) {
         wait WaitForMillisecond(100)
-        var player = thisEntity as entity<Player>
-        if player == nil || !isDriving || (vehicle != nil && vehicle<Vehicle>.Driver == player) {
+        var owner = thisEntity as entity<Player>
+        if player == nil || owner == nil || player != owner || !isDriving {
             return
         }
         if vehicle != nil && activeVehicle != nil && activeVehicle != vehicle {
@@ -270,10 +279,26 @@ graph PlayerVehicleHandler {
     }
 
     event OnEnterVehicle(vehicle entity<Vehicle>) {
-        start HandleVehicleEntered(vehicle)
+        var player = thisEntity as entity<Player>
+        if vehicle == nil || player == nil || vehicle<Vehicle>.Driver != player {
+            return
+        }
+        start HandleVehicleEntered(player, vehicle as entity<Entity>, false)
     }
 
     event OnLeaveVehicle(vehicle entity<Vehicle>) {
-        start HandleVehicleLeft(vehicle)
+        var player = thisEntity as entity<Player>
+        if player == nil || (vehicle != nil && vehicle<Vehicle>.Driver == player) {
+            return
+        }
+        start HandleVehicleLeft(player, vehicle as entity<Entity>)
+    }
+
+    event OnAngkotEntered(player entity<Player>, vehicle entity<Entity>) {
+        start HandleVehicleEntered(player, vehicle, true)
+    }
+
+    event OnAngkotLeft(player entity<Player>, vehicle entity<Entity>) {
+        start HandleVehicleLeft(player, vehicle)
     }
 }

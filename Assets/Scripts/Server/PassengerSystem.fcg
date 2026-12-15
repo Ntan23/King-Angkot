@@ -29,15 +29,31 @@ graph PassengerSystem_Server {
     // Slot states: 0 = empty, 1 = waiting, 2 = reserved for boarding.
     waitingSlotStates List<int> = List<int>{}
     // Maps a reserved slot to the vehicle boarding from it.
-    reservedBySlot Map<int, entity<Vehicle>> = Map<int, entity<Vehicle>>{}
+    reservedBySlot Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
     // Session counter per vehicle; increments on enter/leave to cancel stale async loops
-    arrivalGeneration Map<entity<Vehicle>, int> = Map<entity<Vehicle>, int>{}
+    arrivalGeneration Map<entity<Entity>, int> = Map<entity<Entity>, int>{}
     // Number of vehicles currently parked inside this terminal trigger
     activeVehicleCount int = 0
     // Current passenger cap for this terminal
     maxWaitingPassengers int = 0
     // Set after the initial NPC wave and slot state are fully populated.
     isQueueInitialized bool = false
+
+    func GetVehicleDriver(vehicle entity<Entity>) entity<Player> {
+        if vehicle == nil {
+            return nil
+        }
+        if HasComponent(vehicle, typeof(Vehicle)) {
+            return vehicle<Vehicle>.Driver
+        }
+        if HasComponent(vehicle, typeof(AngkotRide)) {
+            var angkotDriver = vehicle<AngkotRide>.Driver as entity<Player>
+            if angkotDriver != nil && HasTag(angkotDriver, "KA_Drive_Active") {
+                return angkotDriver
+            }
+        }
+        return nil
+    }
 
     func BroadcastTerminalUpdatedEvent() {
         if terminalId < 0 || !thisEntity<Entity>.ActiveInHierarchy {
@@ -67,14 +83,14 @@ graph PassengerSystem_Server {
         BroadcastCustomEvent(OnTerminalUpdated, PlatformType.Client, params)
     }
 
-    func SerializeDestinationCounts(vehicle entity<Vehicle>, requiredCount int) string {
+    func SerializeDestinationCounts(vehicle entity<Entity>, requiredCount int) string {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return NormalizeDestinationCsv("", requiredCount)
         }
         return NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, requiredCount)
     }
 
-    func SendVehiclePassengerUpdatedEvent(vehicle entity<Vehicle>, driver entity<Player>) {
+    func SendVehiclePassengerUpdatedEvent(vehicle entity<Entity>, driver entity<Player>) {
         if driver == nil || !HasComponent(driver, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
             return
         }
@@ -284,14 +300,14 @@ graph PassengerSystem_Server {
         return normalized
     }
 
-    func NormalizeVehicleDestinations(vehicle entity<Vehicle>, requiredCount int) {
+    func NormalizeVehicleDestinations(vehicle entity<Entity>, requiredCount int) {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
         vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest = NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, requiredCount)
     }
 
-    func ResetVehicleDestinations(vehicle entity<Vehicle>, requiredCount int) {
+    func ResetVehicleDestinations(vehicle entity<Entity>, requiredCount int) {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
@@ -299,7 +315,7 @@ graph PassengerSystem_Server {
         vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers = 0
     }
 
-    func InitializeVehicleState(vehicle entity<Vehicle>) {
+    func InitializeVehicleState(vehicle entity<Entity>) {
         if !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             AddComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState), out var added)
             if added {
@@ -317,7 +333,7 @@ graph PassengerSystem_Server {
         }
     }
 
-    func GetDestinationCount(vehicle entity<Vehicle>, destinationId int) int {
+    func GetDestinationCount(vehicle entity<Entity>, destinationId int) int {
         var result int = 0
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return result
@@ -328,7 +344,7 @@ graph PassengerSystem_Server {
         return result
     }
 
-    func SetDestinationCount(vehicle entity<Vehicle>, destinationId int, passengerCount int) {
+    func SetDestinationCount(vehicle entity<Entity>, destinationId int, passengerCount int) {
         if vehicle == nil || destinationId < 0 || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
@@ -389,11 +405,11 @@ graph PassengerSystem_Server {
     }
 
     // Verifies the vehicle is still parked in the same arrival session before processing the next step
-    func IsCurrentArrival(vehicle entity<Vehicle>, currentTerminalId int, generation int) bool {
+    func IsCurrentArrival(vehicle entity<Entity>, currentTerminalId int, generation int) bool {
         if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return false
         }
-        var driver = vehicle<Vehicle>.Driver
+        var driver = GetVehicleDriver(vehicle)
         if GetPlayerActiveRouteId(driver) != routeId {
             return false
         }
@@ -402,7 +418,7 @@ graph PassengerSystem_Server {
     }
 
     // Unlocks any passengers reserved by this vehicle if it drives away mid-boarding
-    func ReleaseReservations(vehicle entity<Vehicle>) {
+    func ReleaseReservations(vehicle entity<Entity>) {
         for slotIndex, slotState in waitingSlotStates {
             if slotState == 2 && MapLib.ContainKey(reservedBySlot, slotIndex) && reservedBySlot[slotIndex] == vehicle {
                 waitingSlotStates[slotIndex] = 1
@@ -438,12 +454,12 @@ graph PassengerSystem_Server {
     // Phase 1: Check route progression.
     // Phase 2: Unloads passengers destined for this terminal
     // Phase 3: Boards waiting passengers up to this vehicle's configured capacity
-    async func ProcessVehicle(vehicle entity<Vehicle>, currentRouteId int, currentTerminalId int, generation int) {
+    async func ProcessVehicle(vehicle entity<Entity>, currentRouteId int, currentTerminalId int, generation int) {
         if !IsCurrentArrival(vehicle, currentTerminalId, generation) {
             return
         }
 
-        var driver = vehicle<Vehicle>.Driver
+        var driver = GetVehicleDriver(vehicle)
         if driver != nil {
             var stopParams = List<object>{}
             ListLib.Append(stopParams, driver)
@@ -462,9 +478,9 @@ graph PassengerSystem_Server {
             }
             SetDestinationCount(vehicle, currentTerminalId, GetDestinationCount(vehicle, currentTerminalId) - 1)
             vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers -= 1
-            var dropDriver = vehicle<Vehicle>.Driver
+            var dropDriver = GetVehicleDriver(vehicle)
             // Send the updated vehicle counts to its driver after each drop-off.
-            SendVehiclePassengerUpdatedEvent(vehicle, vehicle<Vehicle>.Driver)
+            SendVehiclePassengerUpdatedEvent(vehicle, GetVehicleDriver(vehicle))
             var dropOffPoint = GetDropOffPoint(currentRouteId, currentTerminalId)
             if dropOffPoint != nil {
                 LogInfo("Angkot passenger dropped off at terminal " + ConvertLib.ToString(currentTerminalId + 1))
@@ -531,7 +547,7 @@ graph PassengerSystem_Server {
             vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers += 1
             SetDestinationCount(vehicle, destinationId, GetDestinationCount(vehicle, destinationId) + 1)
             // Send the updated vehicle counts to its driver after each boarding.
-            SendVehiclePassengerUpdatedEvent(vehicle, vehicle<Vehicle>.Driver)
+            SendVehiclePassengerUpdatedEvent(vehicle, GetVehicleDriver(vehicle))
             LogInfo("Angkot passenger boarded; capacity " + ConvertLib.ToString(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers) + "/" + ConvertLib.ToString(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers))
         }
     }
@@ -569,14 +585,14 @@ graph PassengerSystem_Server {
         }
         var currentRouteId = ResolveRouteId()
         var currentTerminalId = ResolveTerminalId()
-        if currentRouteId < 0 || currentTerminalId < 0 || !HasComponent(target, typeof(Vehicle)) {
+        if currentRouteId < 0 || currentTerminalId < 0 || (!HasComponent(target, typeof(Vehicle)) && !HasComponent(target, typeof(AngkotRide))) {
             return
         }
-        var vehicle = target as entity<Vehicle>
-        if vehicle == nil || vehicle<Vehicle>.Driver == nil {
+        var vehicle = target
+        if vehicle == nil || GetVehicleDriver(vehicle) == nil {
             return
         }
-        var driver = vehicle<Vehicle>.Driver
+        var driver = GetVehicleDriver(vehicle)
         var playerRouteId = GetPlayerActiveRouteId(driver)
         if playerRouteId < 0 || playerRouteId != currentRouteId || GetRouteTerminalCount(playerRouteId) < 1 {
             return
@@ -601,11 +617,11 @@ graph PassengerSystem_Server {
     event OnTriggerLeave(target entity<Entity>) {
         var currentRouteId = ResolveRouteId()
         var currentTerminalId = ResolveTerminalId()
-        if currentRouteId < 0 || currentTerminalId < 0 || !HasComponent(target, typeof(Vehicle)) {
+        if currentRouteId < 0 || currentTerminalId < 0 || (!HasComponent(target, typeof(Vehicle)) && !HasComponent(target, typeof(AngkotRide))) {
             return
         }
-        var vehicle = target as entity<Vehicle>
-        if vehicle == nil || vehicle<Vehicle>.Driver == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+        var vehicle = target
+        if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
             return
         }
         if vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId {
