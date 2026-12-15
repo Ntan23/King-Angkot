@@ -1,0 +1,28 @@
+{
+  "_entityName": "",
+  "_tag": {
+    "type": "StreamingSetting"
+  },
+  "_entityId": "Vw5hS2l6",
+  "streamings": [
+    {
+      "key": "streaming63568336",
+      "name": "streaming1",
+      "chunkSize": 30,
+      "viewDistance": 60
+    },
+    {
+      "key": "streaming63287404",
+      "name": "streaming2",
+      "chunkSize": 50,
+      "viewDistance": 150
+    },
+    {
+      "key": "streaming33755083",
+      "name": "streaming3",
+      "chunkSize": 100,
+      "viewDistance": 300
+    }
+  ]
+}
+//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}

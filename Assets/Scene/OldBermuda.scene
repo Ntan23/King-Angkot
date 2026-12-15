@@ -225,102 +225,6 @@
       }
     },
     {
-      "_entityName": "Spawn Point",
-      "_tag": {
-        "type": "SceneEditEntity",
-        "resourceId": "Primitive/Empty"
-      },
-      "_entityId": "LIyXIN67",
-      "children": [],
-      "prefabVariant": null,
-      "activeValue": {
-        "selfValue": true,
-        "valueTag": "activeValue"
-      },
-      "unlockedValue": {
-        "selfValue": true,
-        "valueTag": "unlockedValue"
-      },
-      "editorLockValue": false,
-      "editorVisibleValue": true,
-      "position": {
-        "x": 1269.52734375,
-        "y": -0.039000000804662704,
-        "z": 204.843017578125
-      },
-      "scale": {
-        "x": 3,
-        "y": 1,
-        "z": 3
-      },
-      "rotation": {
-        "x": 0,
-        "y": 242.93038940429688,
-        "z": 0
-      },
-      "BTPath": [
-        null
-      ],
-      "visible": true,
-      "VisibilityLayer": 0,
-      "modelOptimization": 0,
-      "streamingLayer": "",
-      "attributes": [
-        2,
-        4
-      ],
-      "isTrigger": false,
-      "collidable": true,
-      "physicalLayer": 0,
-      "aoiSetting": 0,
-      "initialTypes": {},
-      "componentList": [],
-      "entityTagData": {
-        "tagPointers": []
-      },
-      "tempIndex": 1,
-      "itemID": 143,
-      "seParent": null,
-      "ecaScripts": [
-        {
-          "fileId": "BA9iBjOL://whgog58btr-lx1724pg-3h0scyd2o43",
-          "filePath": "BA9iBjOL://Spawn Point Auto Closer.eca",
-          "_tag": {
-            "type": "GFileRefer"
-          },
-          "fileType": "eca"
-        }
-      ],
-      "ecaProps": {
-        "SpawnBox": {},
-        "SpawnPos": {},
-        "LevelObject": {},
-        "Transform": {},
-        "Entity": {},
-        "Visibility": {}
-      },
-      "propsData": {
-        "spawnPointCount": 6,
-        "teamID": 0,
-        "IsMovementLocked": true,
-        "_levelObjectID": 1,
-        "teamIDStr": "All teams"
-      },
-      "_performanceConfigData": {
-        "ItemID": 143,
-        "MeshCount": 38,
-        "ColliderMeshCount": 0,
-        "MaterialCount": 2,
-        "AnimationCount": 0,
-        "BoneCount": 0,
-        "ParticleEmitterCount": 0,
-        "ParticleCount": 0,
-        "TextureMemory": 28088,
-        "ModelMemory": 5524,
-        "AudioMemory": 0
-      }
-    },
-    {
       "_entityName": "Sports Car",
       "_tag": {
         "type": "SceneEditEntity",
@@ -374,7 +278,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 2,
+      "tempIndex": 106,
       "itemID": 129,
       "seParent": null,
       "ecaScripts": [
@@ -1073,7 +977,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 3,
+              "tempIndex": 107,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -1895,7 +1799,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 4,
+              "tempIndex": 108,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -2720,7 +2624,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 5,
+              "tempIndex": 109,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3545,7 +3449,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 6,
+              "tempIndex": 110,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3791,7 +3695,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 7,
+          "tempIndex": 111,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -3873,7 +3777,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 8,
+          "tempIndex": 112,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -3957,7 +3861,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 9,
+          "tempIndex": 113,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -4706,7 +4610,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 12,
+              "tempIndex": 114,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -6291,7 +6195,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 13,
+              "tempIndex": 115,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -7876,7 +7780,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 14,
+              "tempIndex": 116,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -9445,7 +9349,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 15,
+              "tempIndex": 117,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -11014,7 +10918,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 16,
+              "tempIndex": 118,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -12583,7 +12487,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 17,
+              "tempIndex": 119,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -14152,7 +14056,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 18,
+              "tempIndex": 120,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -15721,7 +15625,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 19,
+              "tempIndex": 121,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -16672,7 +16576,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
@@ -16811,7 +16718,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "position": {
             "x": -353.705810546875,
             "y": 14.43809700012207,
@@ -16950,7 +16860,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "position": {
             "x": -414.60565185546875,
             "y": 7.29664421081543,
@@ -17089,7 +17002,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "position": {
             "x": -708.8612060546875,
             "y": 6.629541397094727,
@@ -17228,7 +17144,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "position": {
             "x": -697.6524047851562,
             "y": 13.132890701293945,
@@ -17367,7 +17286,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "position": {
             "x": -758.4903564453125,
             "y": 13.133081436157227,
@@ -17506,7 +17428,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "position": {
             "x": -466.68365478515625,
             "y": 8.853513717651367,
@@ -17645,7 +17570,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "position": {
             "x": -110.7373046875,
             "y": 14.79979133605957,
@@ -17784,7 +17712,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "position": {
             "x": 140.9093017578125,
             "y": -5.325834274291992,
@@ -17916,7 +17847,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -17983,10 +17917,104 @@
         "LevelObject": {},
         "Transform": {},
         "Entity": {},
-        "Visibility": {}
+        "Visibility": {},
+        "MeshRender": {}
       },
       "propsData": {},
       "entityVersion": 3
+    },
+    {
+      "_entityName": "Spawn Point",
+      "_tag": {
+        "type": "SceneEditEntity",
+        "resourceId": "Primitive/Empty"
+      },
+      "_entityId": "sI2liW73",
+      "children": [],
+      "prefabVariant": null,
+      "activeValue": {
+        "selfValue": true,
+        "valueTag": "activeValue"
+      },
+      "unlockedValue": null,
+      "editorLockValue": false,
+      "editorVisibleValue": true,
+      "position": {
+        "x": 563.892822265625,
+        "y": -2.271268844604492,
+        "z": 483.4842834472656
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "BTPath": [
+        null
+      ],
+      "visible": true,
+      "VisibilityLayer": 0,
+      "modelOptimization": 0,
+      "streamingLayer": "",
+      "attributes": [
+        2,
+        4
+      ],
+      "isTrigger": false,
+      "collidable": true,
+      "physicalLayer": 0,
+      "aoiSetting": 0,
+      "initialTypes": {},
+      "componentList": [],
+      "entityTagData": {
+        "tagPointers": []
+      },
+      "tempIndex": 122,
+      "itemID": 143,
+      "seParent": null,
+      "ecaScripts": [
+        {
+          "fileId": "BA9iBjOL://whgog58btr-lx1724pg-3h0scyd2o43",
+          "filePath": "BA9iBjOL://Spawn Point Auto Closer.eca",
+          "_tag": {
+            "type": "GFileRefer"
+          },
+          "fileType": "eca"
+        }
+      ],
+      "ecaProps": {
+        "SpawnBox": {},
+        "SpawnPos": {},
+        "LevelObject": {},
+        "Transform": {},
+        "Entity": {},
+        "Visibility": {}
+      },
+      "propsData": {
+        "spawnPointCount": 6,
+        "teamID": 0,
+        "IsMovementLocked": true,
+        "_levelObjectID": 1,
+        "teamIDStr": "All teams"
+      },
+      "_performanceConfigData": {
+        "ItemID": 143,
+        "MeshCount": 38,
+        "ColliderMeshCount": 0,
+        "MaterialCount": 2,
+        "AnimationCount": 0,
+        "BoneCount": 0,
+        "ParticleEmitterCount": 0,
+        "ParticleCount": 0,
+        "TextureMemory": 28088,
+        "ModelMemory": 5524,
+        "AudioMemory": 0
+      }
     }
   ],
   "prefabVariant": null,
