@@ -94,7 +94,8 @@
           "y": -204,
           "z": -9
         },
-        "skyMaterial": null
+        "skyMaterial": null,
+        "enableSkyboxFogBlend": false
       }
     },
     {
@@ -278,7 +279,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 64,
+      "tempIndex": 1,
       "itemID": 143,
       "seParent": null,
       "ecaScripts": [
@@ -501,7 +502,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 65,
+      "tempIndex": 2,
       "itemID": 224,
       "seParent": null,
       "ecaScripts": [
@@ -573,7 +574,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -637,7 +641,8 @@
             "z": 1
           },
           "radius": 0.5,
-          "height": 1
+          "height": 1,
+          "isConvexIfMesh": false
         }
       ],
       "IsNPC": false,
@@ -677,7 +682,8 @@
         "Entity": {},
         "Visibility": {},
         "Collider": {},
-        "ColliderShape": {}
+        "ColliderShape": {},
+        "MeshRender": {}
       },
       "propsData": {},
       "entityVersion": 3
@@ -1321,7 +1327,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 67,
+              "tempIndex": 3,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -1431,7 +1437,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 68,
+              "tempIndex": 4,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -3463,7 +3469,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 69,
+              "tempIndex": 5,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3573,7 +3579,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 70,
+              "tempIndex": 6,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -5587,7 +5593,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 71,
+              "tempIndex": 7,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -5697,7 +5703,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 72,
+              "tempIndex": 8,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -7711,7 +7717,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 73,
+              "tempIndex": 9,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -7821,7 +7827,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 74,
+              "tempIndex": 10,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -9256,7 +9262,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 75,
+          "tempIndex": 11,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -9338,7 +9344,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 76,
+          "tempIndex": 12,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -9422,7 +9428,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 77,
+          "tempIndex": 13,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -10181,7 +10187,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 78,
+              "tempIndex": 14,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -10293,7 +10299,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 79,
+              "tempIndex": 15,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -12323,7 +12329,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 80,
+              "tempIndex": 16,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -12435,7 +12441,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 81,
+              "tempIndex": 17,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -14465,7 +14471,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 82,
+              "tempIndex": 18,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -14577,7 +14583,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 83,
+              "tempIndex": 19,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -16591,7 +16597,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 84,
+              "tempIndex": 20,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -16703,7 +16709,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 85,
+              "tempIndex": 21,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -18717,7 +18723,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 86,
+              "tempIndex": 22,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -18829,7 +18835,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 87,
+              "tempIndex": 23,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -20843,7 +20849,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 88,
+              "tempIndex": 24,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -20955,7 +20961,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 89,
+              "tempIndex": 25,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -22969,7 +22975,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 90,
+              "tempIndex": 26,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -23081,7 +23087,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 91,
+              "tempIndex": 27,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -25095,7 +25101,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 92,
+              "tempIndex": 28,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -25207,7 +25213,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 93,
+              "tempIndex": 29,
               "itemID": 222,
               "seParent": null,
               "ecaScripts": [
@@ -27987,4 +27993,4 @@
     ]
   }
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}
