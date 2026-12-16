@@ -1,0 +1,62 @@
+{
+  "fileId": "tmrf6iavd77-mxpu5vc3-92tl87hu4r8",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.4",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74.~@FFFUB",
+        "MeshName": "tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "spbu",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "tripo_material_64e2098c-9d64-489a-9da4-cf6e9322fa74"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "tmrf6iavd77-mxpu5vc3-92tl87hu4r8-tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74.~@FFFUB": 0
+  }
+}
