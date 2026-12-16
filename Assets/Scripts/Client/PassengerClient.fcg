@@ -13,6 +13,10 @@ graph PassengerClient {
     pendingTerminalCounts List<int> = List<int>{}
     localWaitingPassengerVisuals Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
     activeDropOffVisualCounts Map<int, int> = Map<int, int>{}
+    passengerClientInitializing bool = false
+    passengerClientInitialized bool = false
+    passengerVisualRefreshRunning bool = false
+    passengerVisualRefreshRequested bool = false
     terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"}
 
     func GetRouteEntity(targetRouteId int) entity<Entity> {
@@ -133,14 +137,22 @@ graph PassengerClient {
         if HasComponent(createdPassenger, typeof(Collider)) {
             createdPassenger<Collider>.Enable = false
         }
+        if HasComponent(createdPassenger, typeof(Visibility)) {
+            var routeId = GetLocalActiveRouteId()
+            if routeId == 0 {
+                createdPassenger<Visibility>.VisibilityLayer = 14
+            } else if routeId == 1 {
+                createdPassenger<Visibility>.VisibilityLayer = 15
+            }
+        }
         createdPassenger<Transform>.Position = point<Transform>.Position
         createdPassenger<Transform>.Rotation = Vector3{0, point<Transform>.Rotation.Y, 0}
         return createdPassenger
     }
 
-    func ReconcileTerminalPassengerVisuals(routeId int, terminalId int, waitingCount int) {
+    func ReconcileTerminalPassengerVisuals(routeId int, terminalId int, waitingCount int) int {
         if routeId < 0 || terminalId < 0 || waitingCount < 0 {
-            return
+            return 0
         }
         var boundedCount = waitingCount
         if boundedCount > 4 {
@@ -148,6 +160,7 @@ graph PassengerClient {
         }
         var queueTerminalId = routeId * maxSlots + terminalId
         var slotIndex = 0
+        var createdCount = 0
         while slotIndex < 4 {
             var visualKey = GetLocalPassengerVisualKey(queueTerminalId, slotIndex)
             if slotIndex < boundedCount {
@@ -157,6 +170,7 @@ graph PassengerClient {
                     var visual = SpawnLocalPassengerVisual(waitingPoint)
                     if visual != nil {
                         localWaitingPassengerVisuals[visualKey] = visual
+                        createdCount += 1
                     }
                 }
             } else {
@@ -164,6 +178,7 @@ graph PassengerClient {
             }
             slotIndex += 1
         }
+        return createdCount
     }
 
     func ClearLocalRoutePassengerVisuals(routeId int) {
@@ -179,31 +194,49 @@ graph PassengerClient {
         }
     }
 
-    func RefreshLocalPassengerVisuals(routeId int) {
+    async func RefreshLocalPassengerVisuals(routeId int) {
         if routeId < 0 {
             return
         }
-        EnsurePendingTerminalList()
-        var otherRouteId = 0
-        while otherRouteId < 2 {
-            if otherRouteId != routeId {
-                ClearLocalRoutePassengerVisuals(otherRouteId)
+        passengerVisualRefreshRequested = true
+        if passengerVisualRefreshRunning {
+            return
+        }
+        passengerVisualRefreshRunning = true
+        var createdCount = 0
+        while passengerVisualRefreshRequested {
+            passengerVisualRefreshRequested = false
+            var activeRouteId = GetLocalActiveRouteId()
+            if activeRouteId < 0 {
+                activeRouteId = routeId
             }
-            otherRouteId += 1
-        }
-        var terminalCount = GetRouteTerminalCount(routeId)
-        if terminalCount > maxSlots {
-            terminalCount = maxSlots
-        }
-        var terminalId = 0
-        while terminalId < terminalCount {
-            var queueTerminalId = routeId * maxSlots + terminalId
-            var waitingCount = pendingTerminalCounts[queueTerminalId]
-            if waitingCount >= 0 {
-                ReconcileTerminalPassengerVisuals(routeId, terminalId, waitingCount)
+            EnsurePendingTerminalList()
+            var otherRouteId = 0
+            while otherRouteId < 2 {
+                if otherRouteId != activeRouteId {
+                    ClearLocalRoutePassengerVisuals(otherRouteId)
+                }
+                otherRouteId += 1
             }
-            terminalId += 1
+            var terminalCount = GetRouteTerminalCount(activeRouteId)
+            if terminalCount > maxSlots {
+                terminalCount = maxSlots
+            }
+            var terminalId = 0
+            while terminalId < terminalCount {
+                var queueTerminalId = activeRouteId * maxSlots + terminalId
+                var waitingCount = pendingTerminalCounts[queueTerminalId]
+                if waitingCount >= 0 {
+                    createdCount += ReconcileTerminalPassengerVisuals(activeRouteId, terminalId, waitingCount)
+                    if createdCount >= 24 {
+                        createdCount = 0
+                        wait WaitForNextFrame()
+                    }
+                }
+                terminalId += 1
+            }
         }
+        passengerVisualRefreshRunning = false
     }
 
     async func DestroyLocalPassengerVisualAfterDelay(visual entity<Entity>, queueTerminalId int, delayMilliseconds int) {
@@ -227,7 +260,8 @@ graph PassengerClient {
         if routeId == GetLocalActiveRouteId() && queueTerminalId >= 0 && queueTerminalId < ListLib.Length(pendingTerminalCounts) {
             var waitingCount = pendingTerminalCounts[queueTerminalId]
             if waitingCount >= 0 {
-                ReconcileTerminalPassengerVisuals(routeId, terminalId, waitingCount)
+                passengerVisualRefreshRequested = true
+                start RefreshLocalPassengerVisuals(routeId)
             }
         }
     }
@@ -257,25 +291,43 @@ graph PassengerClient {
         }
         var routeId = GetLocalActiveRouteId()
         if routeId >= 0 {
-            RefreshLocalPassengerVisuals(routeId)
+            start RefreshLocalPassengerVisuals(routeId)
         }
     }
 
     async func InitPassengerClient() {
+        if passengerClientInitializing || passengerClientInitialized {
+            return
+        }
+        passengerClientInitializing = true
+        var waitCount = 0
         while localPlayer == nil {
             localPlayer = GetLocalPlayer()
             if localPlayer == nil {
+                if waitCount >= 49 {
+                    passengerClientInitializing = false
+                    return
+                }
                 wait WaitForMillisecond(100)
+                waitCount += 1
             }
         }
-        while !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+        waitCount = 0
+        while !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) && waitCount < 50 {
             wait WaitForMillisecond(100)
+            waitCount += 1
+        }
+        if !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            passengerClientInitializing = false
+            return
         }
         EnsurePendingTerminalList()
         var routeId = GetLocalActiveRouteId()
         if routeId >= 0 {
-            RefreshLocalPassengerVisuals(routeId)
+            start RefreshLocalPassengerVisuals(routeId)
         }
+        passengerClientInitialized = true
+        passengerClientInitializing = false
     }
 
     event OnAwake() {
@@ -292,7 +344,8 @@ graph PassengerClient {
         if routeId >= 0 && GetQueueEventRouteId(queueTerminalId) == routeId {
             var exitInProgress = MapLib.ContainKey(activeDropOffVisualCounts, queueTerminalId) && activeDropOffVisualCounts[queueTerminalId] > 0
             if !exitInProgress {
-                ReconcileTerminalPassengerVisuals(routeId, GetQueueEventTerminalId(queueTerminalId), waitingCount)
+                passengerVisualRefreshRequested = true
+                start RefreshLocalPassengerVisuals(routeId)
             }
         }
     }

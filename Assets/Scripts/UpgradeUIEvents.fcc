@@ -1,0 +1,9 @@
+import "StdLibrary.fcc" as StdLibrary
+import "Player.fcc" as Player
+
+[platform_client]
+[platform_server]
+event OnUpgradeUIAction(targetPlayer entity<Player>, action int)
+
+[platform_client]
+event OnUpgradeUIRefresh(targetPlayer entity<Player>, speedLevel int, capacityLevel int, available bool, message string)

@@ -6,8 +6,14 @@
   "_entityId": "vj4FWoXm",
   "children": [],
   "prefabVariant": null,
-  "activeValue": null,
-  "unlockedValue": null,
+  "activeValue": {
+    "selfValue": true,
+    "valueTag": "activeValue"
+  },
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "modId": 8,
@@ -28,6 +34,7 @@
   "ecaProps": {},
   "ecaScript": null,
   "ecaScripts": [],
-  "_entityName": "FE_0_HW_CAMERA_TITLE"
+  "_entityName": "FE_0_HW_CAMERA_TITLE",
+  "showSwitch": false
 }
-//"{FE:{"v":"0.0.0","c":{"FF":4701},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

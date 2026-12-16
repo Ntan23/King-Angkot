@@ -111,6 +111,14 @@
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
+    },
+    {
+      "fileId": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+      "filePath": "Assets\\Scripts\\Client\\UpgradeHUD.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
     }
   ],
   "_entityName": "Global模组",

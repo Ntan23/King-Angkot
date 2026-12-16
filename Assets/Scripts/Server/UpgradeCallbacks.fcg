@@ -1,20 +1,42 @@
 import "StdLibrary.fcc" as StdLib
-import "Hud.fcc" as HudLib
 import "Player.fcc" as PlayerLib
-import "./VehicleUpgrades.fcg" as Upgrades
+import "Hud.fcc" as HudLib
+import "List.fcc" as ListLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/UpgradeUIEvents.fcc" as UpgradeEvents
 
-// Server HUD callbacks supply the actual player and widget, never a client price.
-[platform_server]
+[platform_client]
 graph UpgradeCallbacks {
-    func OpenUpgrades(button entity<UIWidgetButton>, player entity<Player>) {
-        Upgrades.Open(player, thisEntity as entity<CustomUI>, button)
+    func SendUpgradeUIAction(player entity<Player>, action int, target PlatformType) {
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, action)
+        BroadcastCustomEvent(OnUpgradeUIAction, target, params)
     }
 
-    func CloseUpgrades(button entity<UIWidgetButton>, player entity<Player>) {
-        Upgrades.Close(player, thisEntity as entity<CustomUI>)
+    func OnUpgradeButtonClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        SendUpgradeUIAction(player, 0, PlatformType.Client)
     }
 
-    func BuyUpgrade(button entity<UIWidgetButton>, player entity<Player>) {
-        Upgrades.Purchase(player, thisEntity as entity<CustomUI>, button)
+    func OnUpgradeCloseClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        SendUpgradeUIAction(player, 1, PlatformType.Client)
+    }
+
+    func OnUpgradeBuyClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        if player == nil || player != GetLocalPlayer() || button == nil {
+            return
+        }
+        var popup = thisEntity as entity<CustomUI>
+        if popup == nil {
+            return
+        }
+        if button == (GetCustomUIWidget(popup, EResUIUpgradePopup.SpeedBuy) as entity<UIWidgetButton>) {
+            SendUpgradeUIAction(player, 2, PlatformType.Server)
+        } else if button == (GetCustomUIWidget(popup, EResUIUpgradePopup.CapacityBuy) as entity<UIWidgetButton>) {
+            SendUpgradeUIAction(player, 3, PlatformType.Server)
+        }
     }
 }

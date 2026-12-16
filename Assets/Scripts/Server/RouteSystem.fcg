@@ -121,8 +121,14 @@ graph RouteSystem {
     }
 
     event OnHubVehicleDriverChanged(targetPlayer entity<Entity>, vehicle entity<Entity>, isDriving bool) {
+        var player = targetPlayer as entity<Player>
+        if player == nil {
+            return
+        }
+        // Vehicle entry may replace the active camera after route initialization.
+        start RefreshPlayerRouteCamera(player)
         if isDriving {
-            SyncNavigation(targetPlayer as entity<Player>)
+            SyncNavigation(player)
         }
     }
 

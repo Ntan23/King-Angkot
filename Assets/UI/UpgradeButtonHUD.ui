@@ -27,7 +27,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -128,7 +131,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -160,8 +166,8 @@
             "priority": 0,
             "image": {
               "source": {
-                "fileId": "ea8252b34b9c53df84ba3fe341f5e6aa",
-                "filePath": "lib://fftextures/WorkshopIconLibrary/UI_Customize_Switch_icon.png",
+                "fileId": "f69acbf28d24ba85d26d4b2db7379ffd",
+                "filePath": "lib://fftextures/WorkshopIconLibrary/Bigfoot_Icon_repair.png",
                 "_tag": {
                   "type": "GFileRefer"
                 },
@@ -210,7 +216,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudImageWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -223,7 +233,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "propsData": {
@@ -271,8 +284,8 @@
           "clickHandlers": [
             {
               "type": "ugcscript",
-              "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
-              "funcKey": "OpenUpgrades",
+              "fileID": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+              "funcKey": "OnUpgradeButtonClicked",
               "eventName": "OnClick"
             }
           ],
@@ -315,7 +328,11 @@
         }
       },
       "ecaScripts": [],
-      "ecaProps": {},
+      "ecaProps": {
+        "HudButtonWidget": {},
+        "HudWidget": {},
+        "Entity": {}
+      },
       "componentList": [],
       "entityTagData": {
         "tagPointers": []
@@ -327,7 +344,10 @@
     "selfValue": true,
     "valueTag": "activeValue"
   },
-  "unlockedValue": null,
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "propsData": {
@@ -360,21 +380,24 @@
   },
   "ecaScripts": [
     {
-      "fileId": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
-      "filePath": "Assets\\Scripts\\Server\\UpgradeCallbacks.fcg",
+      "fileId": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+      "filePath": "Assets\\Scripts\\Client\\UpgradeHUD.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
     }
   ],
-  "ecaProps": {},
+  "ecaProps": {
+    "CustomHud": {},
+    "Entity": {}
+  },
   "componentList": [],
   "entityTagData": {
     "tagPointers": []
   },
   "IsUIRootLike": true,
-  "layer": 2,
+  "layer": 3,
   "discriminator": "ISceneLike",
   "version": 3
 }

@@ -126,14 +126,14 @@ graph ChooseRouteHUD {
                 buttonLabel<UIWidgetLabel>.Content = routeName
             }
 
-            SetRouteWidgetVisible(GetWidgetFromCustomUI(player, popupHUD, routeGroupWidgetIds[i]) as entity<UIWidget>, true)
-            var unlocked = GetWidgetFromCustomUI(player, popupHUD, routeUnlockedWidgetIds[i]) as entity<UIWidget>
-            var unlockedLabel = GetWidgetFromCustomUI(player, popupHUD, routeUnlockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
-            var selected = GetWidgetFromCustomUI(player, popupHUD, routeSelectedWidgetIds[i]) as entity<UIWidget>
-            var selectedLabel = GetWidgetFromCustomUI(player, popupHUD, routeSelectedLabelWidgetIds[i]) as entity<UIWidgetLabel>
-            var locked = GetWidgetFromCustomUI(player, popupHUD, routeLockedWidgetIds[i]) as entity<UIWidget>
-            var lockedLabel = GetWidgetFromCustomUI(player, popupHUD, routeLockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
-            var fameLabel = GetWidgetFromCustomUI(player, popupHUD, routeFameLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            SetRouteWidgetVisible(GetCustomUIWidget(popupHUD, routeGroupWidgetIds[i]) as entity<UIWidget>, true)
+            var unlocked = GetCustomUIWidget(popupHUD, routeUnlockedWidgetIds[i]) as entity<UIWidget>
+            var unlockedLabel = GetCustomUIWidget(popupHUD, routeUnlockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            var selected = GetCustomUIWidget(popupHUD, routeSelectedWidgetIds[i]) as entity<UIWidget>
+            var selectedLabel = GetCustomUIWidget(popupHUD, routeSelectedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            var locked = GetCustomUIWidget(popupHUD, routeLockedWidgetIds[i]) as entity<UIWidget>
+            var lockedLabel = GetCustomUIWidget(popupHUD, routeLockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            var fameLabel = GetCustomUIWidget(popupHUD, routeFameLabelWidgetIds[i]) as entity<UIWidgetLabel>
 
             if unlockedLabel != nil {
                 unlockedLabel<UIWidgetLabel>.Content = routeName
@@ -164,20 +164,32 @@ graph ChooseRouteHUD {
             return
         }
         routeInitializingByPlayer[player] = true
-        while !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+        var attempts = 0
+        while !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) && attempts < 50 {
             wait WaitForMillisecond(100)
+            attempts += 1
+        }
+        if !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            routeInitializingByPlayer[player] = false
+            return
         }
 
         var buttonHUD entity<CustomUI> = nil
         if MapLib.ContainKey(routeButtonByPlayer, player) {
             buttonHUD = routeButtonByPlayer[player]
         }
-        while buttonHUD == nil {
+        attempts = 0
+        while buttonHUD == nil && attempts < 30 {
             CreateCustomUIClient(out var createdButtonHUD, EResUI.ChooseRouteButtonHUD)
             buttonHUD = createdButtonHUD
+            attempts += 1
             if buttonHUD == nil {
                 wait WaitForMillisecond(100)
             }
+        }
+        if buttonHUD == nil {
+            routeInitializingByPlayer[player] = false
+            return
         }
         routeButtonByPlayer[player] = buttonHUD
 
@@ -185,17 +197,23 @@ graph ChooseRouteHUD {
         if MapLib.ContainKey(routePopupByPlayer, player) {
             popupHUD = routePopupByPlayer[player]
         }
-        while popupHUD == nil {
+        attempts = 0
+        while popupHUD == nil && attempts < 30 {
             CreateCustomUIClient(out var createdPopupHUD, EResUI.ChooseRoutePopup)
             popupHUD = createdPopupHUD
+            attempts += 1
             if popupHUD == nil {
                 wait WaitForMillisecond(100)
             }
         }
+        if popupHUD == nil {
+            routeInitializingByPlayer[player] = false
+            return
+        }
         routePopupByPlayer[player] = popupHUD
         buttonHUD<CustomUI>.IsVisible = false
         popupHUD<CustomUI>.IsVisible = false
-        routeButtonLabelByPlayer[player] = GetWidgetFromCustomUI(player, buttonHUD, EResUIChooseRouteButtonHUD.RouteLabel) as entity<UIWidgetLabel>
+        routeButtonLabelByPlayer[player] = GetCustomUIWidget(buttonHUD, EResUIChooseRouteButtonHUD.RouteLabel) as entity<UIWidgetLabel>
 
         routeReadyByPlayer[player] = true
         RefreshRouteSelectionState(player)
@@ -294,4 +312,5 @@ graph ChooseRouteHUD {
             CloseRouteSelectionPopup(player)
         }
     }
+
 }

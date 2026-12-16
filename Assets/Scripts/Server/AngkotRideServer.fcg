@@ -94,7 +94,7 @@ graph AngkotRideServer {
             CreateCustomUI(out var prompt, driver, EResUI.AngkotDoor)
             door = prompt
             if door != nil {
-                doorLabel = GetWidgetFromCustomUI(driver, door, EResUIAngkotDoor.DoorLabel) as entity<UIWidgetLabel>
+                doorLabel = GetCustomUIWidget(door, EResUIAngkotDoor.DoorLabel) as entity<UIWidgetLabel>
             }
         }
         if door != nil && HasTag(driver, "KA_Drive_Door") {
@@ -127,9 +127,9 @@ graph AngkotRideServer {
             return
         }
         controls = panel
-        speedLabel = GetWidgetFromCustomUI(driver, controls, EResUIAngkotControls.Speed) as entity<UIWidgetLabel>
-        autoGasButton = GetWidgetFromCustomUI(driver, controls, EResUIAngkotControls.AutoGas) as entity<UIWidgetButton>
-        autoGasLabel = GetWidgetFromCustomUI(driver, controls, EResUIAngkotControls.AutoGasText) as entity<UIWidgetLabel>
+        speedLabel = GetCustomUIWidget(controls, EResUIAngkotControls.Speed) as entity<UIWidgetLabel>
+        autoGasButton = GetCustomUIWidget(controls, EResUIAngkotControls.AutoGas) as entity<UIWidgetButton>
+        autoGasLabel = GetCustomUIWidget(controls, EResUIAngkotControls.AutoGasText) as entity<UIWidgetLabel>
         SetAutoGasEnabled(false)
         shownSpeed = -1
         previousCamera = GetCurrentCamera(driver)

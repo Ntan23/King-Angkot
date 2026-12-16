@@ -183,24 +183,36 @@ graph RouteNavigationArrow {
     }
 
     async func InitializeNavigationHUD() {
-        while localPlayer == nil {
+        var attempts = 0
+        while localPlayer == nil && attempts < 50 {
             localPlayer = GetLocalPlayer()
             if localPlayer == nil {
                 wait WaitForMillisecond(100)
+                attempts += 1
             }
         }
-        while arrowHUD == nil {
+        if localPlayer == nil {
+            navigationHudInitStarted = false
+            return
+        }
+        attempts = 0
+        while arrowHUD == nil && attempts < 30 {
             CreateCustomUIClient(out var createdHUD, EResUI.NavigationArrow)
             arrowHUD = createdHUD
+            attempts += 1
             if arrowHUD == nil {
                 wait WaitForMillisecond(100)
             }
         }
+        if arrowHUD == nil {
+            navigationHudInitStarted = false
+            return
+        }
 
-        panelWidget = GetWidgetFromCustomUI(localPlayer, arrowHUD, EResUINavigationArrow.Panel) as entity<UIWidget>
-        arrowImage = GetWidgetFromCustomUI(localPlayer, arrowHUD, EResUINavigationArrow.Image) as entity<UIWidget>
-        targetNameText = GetWidgetFromCustomUI(localPlayer, arrowHUD, EResUINavigationArrow.NextTerminalText) as entity<UIWidgetLabel>
-        distanceText = GetWidgetFromCustomUI(localPlayer, arrowHUD, EResUINavigationArrow.DistanceText) as entity<UIWidgetLabel>
+        panelWidget = GetCustomUIWidget(arrowHUD, EResUINavigationArrow.Panel) as entity<UIWidget>
+        arrowImage = GetCustomUIWidget(arrowHUD, EResUINavigationArrow.Image) as entity<UIWidget>
+        targetNameText = GetCustomUIWidget(arrowHUD, EResUINavigationArrow.NextTerminalText) as entity<UIWidgetLabel>
+        distanceText = GetCustomUIWidget(arrowHUD, EResUINavigationArrow.DistanceText) as entity<UIWidgetLabel>
         if arrowImage != nil {
             baseRotate = arrowImage<UIWidget>.Angle
             baseRotateCaptured = true

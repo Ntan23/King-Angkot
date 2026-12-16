@@ -483,14 +483,6 @@
               "scriptName": "Title"
             },
             {
-              "id": "YegD469J",
-              "scriptName": "MoneyIcon"
-            },
-            {
-              "id": "khq0WcdE",
-              "scriptName": "Balance"
-            },
-            {
               "id": "kJV4yhzq",
               "scriptName": "SpeedGroup"
             },
@@ -555,14 +547,6 @@
               "scriptName": "CapacityNext"
             },
             {
-              "id": "VeyWb88E",
-              "scriptName": "CapacityBuy"
-            },
-            {
-              "id": "h7PNrxum",
-              "scriptName": "CapacityAction"
-            },
-            {
               "id": "H6wHLtd3",
               "scriptName": "Feedback"
             },
@@ -573,6 +557,30 @@
             {
               "id": "VL5vldNh",
               "scriptName": "CloseText"
+            },
+            {
+              "id": "zqAWaOwt",
+              "scriptName": "SpeedCostText"
+            },
+            {
+              "id": "rKsT8bvN",
+              "scriptName": "SpeedIcon"
+            },
+            {
+              "id": "s8xynRpz",
+              "scriptName": "CapacityCostText"
+            },
+            {
+              "id": "ypg1G5SQ",
+              "scriptName": "CapacityIcon"
+            },
+            {
+              "id": "ex96imCU",
+              "scriptName": "CapacityBuy"
+            },
+            {
+              "id": "M6i5greK",
+              "scriptName": "CapacityAction"
             }
           ]
         }

@@ -1001,7 +1001,7 @@
     "tagPointers": []
   },
   "IsUIRootLike": true,
-  "layer": 10,
+  "layer": 50,
   "discriminator": "ISceneLike",
   "version": 3,
   "editorLockValue": false,

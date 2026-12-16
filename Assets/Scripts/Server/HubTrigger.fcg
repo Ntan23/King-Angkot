@@ -42,7 +42,7 @@ graph HubTrigger {
     async func RefreshAfterRewards(player entity<Player>) {
         // Let RouteSystem flush pre-load rewards before showing the balance.
         wait WaitForMillisecond(100)
-        Upgrades.Refresh(player, "Choose an upgrade")
+        Upgrades.RefreshClient(player, "Choose an upgrade")
     }
 
     func AddPlayerPresence(player entity<Player>) {

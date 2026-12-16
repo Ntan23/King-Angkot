@@ -1,0 +1,336 @@
+import "StdLibrary.fcc" as StdLib
+import "Hud.fcc" as HudLib
+import "Player.fcc" as PlayerLib
+import "Convert.fcc" as ConvertLib
+import "Math.fcc" as MathLib
+import "List.fcc" as ListLib
+import "Map.fcc" as MapLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/UpgradeUIEvents.fcc" as UpgradeEvents
+
+[platform_client]
+graph UpgradeHUD {
+    upgradeButtonByPlayer Map<entity<Player>, entity<CustomUI>> = Map<entity<Player>, entity<CustomUI>>{}
+    upgradePopupByPlayer Map<entity<Player>, entity<CustomUI>> = Map<entity<Player>, entity<CustomUI>>{}
+    upgradeReadyByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    upgradeInitializingByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    upgradeHubInsideByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    upgradePopupOpenByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    upgradeSpeedLevelByPlayer Map<entity<Player>, int> = Map<entity<Player>, int>{}
+    upgradeCapacityLevelByPlayer Map<entity<Player>, int> = Map<entity<Player>, int>{}
+    upgradeAvailableByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    upgradeMessageByPlayer Map<entity<Player>, string> = Map<entity<Player>, string>{}
+
+    func FormatScaledNumber(scaledValue int) string {
+        var formatted = ConvertLib.ToString(scaledValue / 100)
+        var fraction = scaledValue % 100
+        if fraction > 0 {
+            formatted = formatted + "."
+            if fraction < 10 {
+                formatted = formatted + "0"
+            }
+            if fraction % 10 == 0 {
+                formatted = formatted + ConvertLib.ToString(fraction / 10)
+            } else {
+                formatted = formatted + ConvertLib.ToString(fraction)
+            }
+        }
+        return formatted
+    }
+
+    // Keep the PlayerStatsHUD rounding, suffix, and decimal rules for upgrade costs.
+    func FormatNumber(value float) string {
+        var isNegative = value < 0
+        var absoluteValue = value
+        if isNegative {
+            absoluteValue = 0 - value
+        }
+
+        var divisor float = 1
+        var suffix = ""
+        if absoluteValue >= 1000000000 {
+            divisor = 1000000000
+            suffix = "B"
+        } else if absoluteValue >= 1000000 {
+            divisor = 1000000
+            suffix = "M"
+        } else if absoluteValue >= 1000 {
+            divisor = 1000
+            suffix = "K"
+        }
+
+        var scaledValue = MathLib.Round((absoluteValue / divisor) * 100)
+        var formatted = FormatScaledNumber(scaledValue)
+        if isNegative && scaledValue > 0 {
+            formatted = "-" + formatted
+        }
+        return formatted + suffix
+    }
+
+    func UpgradeSpeedValue(level int) string {
+        // 15 + 2*level m/s, displayed as tenths of km/h using integer math.
+        var tenths = (15 + 2 * level) * 36
+        var whole = tenths / 10
+        var digit = tenths - whole * 10
+        var value = ConvertLib.ToString(whole)
+        if digit > 0 {
+            value = value + "." + ConvertLib.ToString(digit)
+        }
+        return value + " km/h"
+    }
+
+    func UpgradeCapacityValue(level int) string {
+        return ConvertLib.ToString(7 + 2 * level) + " seats"
+    }
+
+    func UpgradePrice(level int) int {
+        if level == 0 {
+            return 2000
+        }
+        if level == 1 {
+            return 5000
+        }
+        if level == 2 {
+            return 10000
+        }
+        return 0
+    }
+
+    func SetUpgradeText(player entity<Player>, popup entity<CustomUI>, widgetId CustomUIWidgetID, value string) {
+        var label = GetCustomUIWidget(popup, widgetId) as entity<UIWidgetLabel>
+        if label != nil {
+            label<UIWidgetLabel>.Content = value
+        }
+    }
+
+    func SetUpgradeWidgetVisible(player entity<Player>, popup entity<CustomUI>, widgetId CustomUIWidgetID, visible bool) {
+        var widget = GetCustomUIWidget(popup, widgetId) as entity<UIWidget>
+        if widget != nil {
+            widget<UIWidget>.IsVisible = visible
+        }
+    }
+
+    func DrawUpgradeCard(player entity<Player>, popup entity<CustomUI>, level int, speed bool, available bool) {
+        var rank = "LEVEL " + ConvertLib.ToString(level) + " / 3"
+        var value = UpgradeCapacityValue(level)
+        if speed {
+            value = UpgradeSpeedValue(level)
+        }
+        var nextText = "Maximum level"
+        var costText = "MAX"
+        var showIcon = false
+        if !available {
+            rank = "LOADING"
+            value = "..."
+            nextText = "Waiting for player data"
+            costText = "..."
+        } else if level < 3 {
+            var nextValue = UpgradeCapacityValue(level + 1)
+            if speed {
+                nextValue = UpgradeSpeedValue(level + 1)
+            }
+            nextText = "Next   " + nextValue
+            costText = FormatNumber(UpgradePrice(level) as float)
+            showIcon = true
+        }
+
+        if speed {
+            SetUpgradeText(player, popup, EResUIUpgradePopup.SpeedLevel, rank)
+            SetUpgradeText(player, popup, EResUIUpgradePopup.SpeedValue, value)
+            SetUpgradeText(player, popup, EResUIUpgradePopup.SpeedNext, nextText)
+            SetUpgradeText(player, popup, EResUIUpgradePopup.SpeedCostText, costText)
+            SetUpgradeWidgetVisible(player, popup, EResUIUpgradePopup.SpeedIcon, showIcon)
+        } else {
+            SetUpgradeText(player, popup, EResUIUpgradePopup.CapacityLevel, rank)
+            SetUpgradeText(player, popup, EResUIUpgradePopup.CapacityValue, value)
+            SetUpgradeText(player, popup, EResUIUpgradePopup.CapacityNext, nextText)
+            SetUpgradeText(player, popup, EResUIUpgradePopup.CapacityCostText, costText)
+            SetUpgradeWidgetVisible(player, popup, EResUIUpgradePopup.CapacityIcon, showIcon)
+        }
+    }
+
+    func RefreshUpgradePopup(player entity<Player>) {
+        if player == nil || !MapLib.ContainKey(upgradePopupByPlayer, player) {
+            return
+        }
+        var popup = upgradePopupByPlayer[player]
+        if popup == nil {
+            return
+        }
+        DrawUpgradeCard(player, popup, upgradeSpeedLevelByPlayer[player], true, upgradeAvailableByPlayer[player])
+        DrawUpgradeCard(player, popup, upgradeCapacityLevelByPlayer[player], false, upgradeAvailableByPlayer[player])
+        SetUpgradeText(player, popup, EResUIUpgradePopup.Feedback, upgradeMessageByPlayer[player])
+    }
+
+    func SendUpgradeServerRefresh(player entity<Player>) {
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        BroadcastCustomEvent(OnUpgradeUIAction, PlatformType.Server, List<object>{player, 4})
+    }
+
+    func SendUpgradeUIAction(player entity<Player>, action int, target PlatformType) {
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        BroadcastCustomEvent(OnUpgradeUIAction, target, List<object>{player, action})
+    }
+
+    func OnUpgradeButtonClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        SendUpgradeUIAction(player, 0, PlatformType.Client)
+    }
+
+    func OnUpgradeCloseClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        SendUpgradeUIAction(player, 1, PlatformType.Client)
+    }
+
+    func OnUpgradeBuyClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        if player == nil || player != GetLocalPlayer() || button == nil {
+            return
+        }
+        var popup = thisEntity as entity<CustomUI>
+        if popup == nil {
+            return
+        }
+        if button == (GetCustomUIWidget(popup, EResUIUpgradePopup.SpeedBuy) as entity<UIWidgetButton>) {
+            SendUpgradeUIAction(player, 2, PlatformType.Server)
+        } else if button == (GetCustomUIWidget(popup, EResUIUpgradePopup.CapacityBuy) as entity<UIWidgetButton>) {
+            SendUpgradeUIAction(player, 3, PlatformType.Server)
+        }
+    }
+
+    async func InitUpgradeUI(player entity<Player>) {
+        if player == nil || (MapLib.ContainKey(upgradeReadyByPlayer, player) && upgradeReadyByPlayer[player]) || (MapLib.ContainKey(upgradeInitializingByPlayer, player) && upgradeInitializingByPlayer[player]) {
+            return
+        }
+        upgradeInitializingByPlayer[player] = true
+
+        var button = upgradeButtonByPlayer[player]
+        var attempts = 0
+        while button == nil && attempts < 30 {
+            CreateCustomUIClient(out var createdButton, EResUI.UpgradeButtonHUD)
+            button = createdButton
+            attempts += 1
+            if button == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+        if button == nil {
+            upgradeInitializingByPlayer[player] = false
+            return
+        }
+        upgradeButtonByPlayer[player] = button
+
+        var popup = upgradePopupByPlayer[player]
+        attempts = 0
+        while popup == nil && attempts < 30 {
+            CreateCustomUIClient(out var createdPopup, EResUI.UpgradePopup)
+            popup = createdPopup
+            attempts += 1
+            if popup == nil {
+                wait WaitForMillisecond(100)
+            }
+        }
+        if popup == nil {
+            upgradeInitializingByPlayer[player] = false
+            return
+        }
+        upgradePopupByPlayer[player] = popup
+        button<CustomUI>.IsVisible = false
+        popup<CustomUI>.IsVisible = false
+        upgradeReadyByPlayer[player] = true
+        upgradeInitializingByPlayer[player] = false
+        if MapLib.ContainKey(upgradeHubInsideByPlayer, player) && upgradeHubInsideByPlayer[player] {
+            button<CustomUI>.IsVisible = true
+            SendUpgradeServerRefresh(player)
+        }
+    }
+
+    func OpenUpgradePopup(player entity<Player>) {
+        if player == nil || !MapLib.ContainKey(upgradeReadyByPlayer, player) || !upgradeReadyByPlayer[player] || !MapLib.ContainKey(upgradeHubInsideByPlayer, player) || !upgradeHubInsideByPlayer[player] {
+            return
+        }
+        if MapLib.ContainKey(upgradePopupOpenByPlayer, player) && upgradePopupOpenByPlayer[player] {
+            return
+        }
+        upgradePopupOpenByPlayer[player] = true
+        upgradeButtonByPlayer[player]<CustomUI>.IsVisible = false
+        upgradePopupByPlayer[player]<CustomUI>.IsVisible = true
+        RefreshUpgradePopup(player)
+        SendUpgradeServerRefresh(player)
+    }
+
+    func CloseUpgradePopup(player entity<Player>) {
+        if player == nil {
+            return
+        }
+        upgradePopupOpenByPlayer[player] = false
+        if MapLib.ContainKey(upgradePopupByPlayer, player) && upgradePopupByPlayer[player] != nil {
+            upgradePopupByPlayer[player]<CustomUI>.IsVisible = false
+        }
+        if MapLib.ContainKey(upgradeButtonByPlayer, player) && upgradeButtonByPlayer[player] != nil {
+            upgradeButtonByPlayer[player]<CustomUI>.IsVisible = MapLib.ContainKey(upgradeHubInsideByPlayer, player) && upgradeHubInsideByPlayer[player]
+        }
+    }
+
+    event OnAwake() {
+        var player = GetLocalPlayer()
+        if player != nil {
+            start InitUpgradeUI(player)
+        }
+    }
+
+    event OnGameStart() {
+        var player = GetLocalPlayer()
+        if player != nil {
+            start InitUpgradeUI(player)
+        }
+    }
+
+    event OnHubTriggerVisibilityChanged(targetPlayer entity<Player>, isInside bool) {
+        var player = targetPlayer
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        upgradeHubInsideByPlayer[player] = isInside
+        if !isInside {
+            CloseUpgradePopup(player)
+            if MapLib.ContainKey(upgradeButtonByPlayer, player) && upgradeButtonByPlayer[player] != nil {
+                upgradeButtonByPlayer[player]<CustomUI>.IsVisible = false
+            }
+            return
+        }
+        if !MapLib.ContainKey(upgradeReadyByPlayer, player) || !upgradeReadyByPlayer[player] {
+            start InitUpgradeUI(player)
+            return
+        }
+        if !MapLib.ContainKey(upgradePopupOpenByPlayer, player) || !upgradePopupOpenByPlayer[player] {
+            upgradeButtonByPlayer[player]<CustomUI>.IsVisible = true
+        }
+        SendUpgradeServerRefresh(player)
+    }
+
+    event OnUpgradeUIAction(targetPlayer entity<Player>, action int) {
+        var player = targetPlayer
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        if action == 0 {
+            OpenUpgradePopup(player)
+        } else if action == 1 {
+            CloseUpgradePopup(player)
+        }
+    }
+
+    event OnUpgradeUIRefresh(targetPlayer entity<Player>, speedLevel int, capacityLevel int, available bool, message string) {
+        var player = targetPlayer
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        upgradeSpeedLevelByPlayer[player] = speedLevel
+        upgradeCapacityLevelByPlayer[player] = capacityLevel
+        upgradeAvailableByPlayer[player] = available
+        upgradeMessageByPlayer[player] = message
+        RefreshUpgradePopup(player)
+    }
+}

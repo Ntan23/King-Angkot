@@ -32,6 +32,9 @@
   "multicolumnSheets": [],
   "multicolumnSheetsClient": [],
   "craftlandLeadboard": null,
-  "showSwitch": true
+  "showSwitch": true,
+  "codeRedemptionSheets": [],
+  "codeIssuanceSheets": [],
+  "checkPlayerMatchState": false
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

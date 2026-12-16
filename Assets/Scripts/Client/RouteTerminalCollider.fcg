@@ -10,6 +10,7 @@ import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressL
 graph RouteTerminalCollider {
     routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
     localShelterColliders Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
+    localShelterColliderInitStarted bool = false
     maxTerminalSlots int = 12
     terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"}
 
@@ -109,10 +110,20 @@ graph RouteTerminalCollider {
     }
 
     async func InitLocalShelterColliders() {
+        if localShelterColliderInitStarted {
+            return
+        }
+        localShelterColliderInitStarted = true
         var player = GetLocalPlayer()
-        while player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+        var attempts = 0
+        while (player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress))) && attempts < 50 {
             player = GetLocalPlayer()
             wait WaitForMillisecond(100)
+            attempts += 1
+        }
+        if player == nil || !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            localShelterColliderInitStarted = false
+            return
         }
         var activeRouteId = GetLocalActiveRouteId(player)
         if activeRouteId >= 0 {

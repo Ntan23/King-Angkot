@@ -93,23 +93,35 @@ graph PlayerStatsHUD {
             return
         }
         isInitializingHUD = true
-        while localPlayer == nil {
+        var attempts = 0
+        while localPlayer == nil && attempts < 50 {
             localPlayer = GetLocalPlayer()
             if localPlayer == nil {
                 wait WaitForMillisecond(100)
+                attempts += 1
             }
         }
+        if localPlayer == nil {
+            isInitializingHUD = false
+            return
+        }
 
-        while hudUI == nil {
+        attempts = 0
+        while hudUI == nil && attempts < 30 {
             CreateCustomUIClient(out var createdHUD, EResUI.PlayerStatsHUD)
             hudUI = createdHUD
+            attempts += 1
             if hudUI == nil {
                 wait WaitForMillisecond(100)
             }
         }
+        if hudUI == nil {
+            isInitializingHUD = false
+            return
+        }
 
-        moneyAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPlayerStatsHUD.MoneyAmount) as entity<UIWidgetLabel>
-        fameAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPlayerStatsHUD.FameAmount) as entity<UIWidgetLabel>
+        moneyAmountText = GetCustomUIWidget(hudUI, EResUIPlayerStatsHUD.MoneyAmount) as entity<UIWidgetLabel>
+        fameAmountText = GetCustomUIWidget(hudUI, EResUIPlayerStatsHUD.FameAmount) as entity<UIWidgetLabel>
         SetBalance(0)
         SetFame(0)
         hudUI<CustomUI>.IsVisible = true

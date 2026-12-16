@@ -37,7 +37,7 @@ graph RouteSelectionCallbacks {
             return
         }
         for i, routeId in routeIds {
-            var routeButton = GetWidgetFromCustomUI(player, popupHUD, routeSelectButtonIds[i]) as entity<UIWidgetButton>
+            var routeButton = GetCustomUIWidget(popupHUD, routeSelectButtonIds[i]) as entity<UIWidgetButton>
             if routeButton == button {
                 var params = List<object>{}
                 ListLib.Append(params, player)

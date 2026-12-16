@@ -277,8 +277,10 @@ graph PassengersHUD {
     async func ApplyHUDVisibility(isVisible bool) {
         if !isHUDReady {
             start InitHUD()
-            while !isHUDReady {
+            var waitCount = 0
+            while !isHUDReady && waitCount < 100 {
                 wait WaitForMillisecond(100)
+                waitCount += 1
             }
         }
         if hudUI == nil {
@@ -303,91 +305,109 @@ graph PassengersHUD {
         isInitializingHUD = true
         EnsurePendingTerminalList()
 
-        while localPlayer == nil {
+        var attempts = 0
+        while localPlayer == nil && attempts < 50 {
             localPlayer = GetLocalPlayer()
             if localPlayer == nil {
                 wait WaitForMillisecond(100)
+                attempts += 1
             }
         }
-        while !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
-            wait WaitForMillisecond(100)
+        if localPlayer == nil {
+            isInitializingHUD = false
+            return
         }
-        while hudUI == nil {
+        attempts = 0
+        while !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) && attempts < 50 {
+            wait WaitForMillisecond(100)
+            attempts += 1
+        }
+        if !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            isInitializingHUD = false
+            return
+        }
+        attempts = 0
+        while hudUI == nil && attempts < 30 {
             CreateCustomUIClient(out var createdHUD, EResUI.PassengerHUD)
             hudUI = createdHUD
+            attempts += 1
             if hudUI == nil {
                 wait WaitForMillisecond(100)
             }
         }
+        if hudUI == nil {
+            isInitializingHUD = false
+            return
+        }
         hudUI<CustomUI>.IsVisible = false
 
-        passengerAmountText = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.PassengerAmountText) as entity<UIWidgetLabel>
-        panelWidget = GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.Panel) as entity<UIWidget>
+        passengerAmountText = GetCustomUIWidget(hudUI, EResUIPassengerHUD.PassengerAmountText) as entity<UIWidgetLabel>
+        panelWidget = GetCustomUIWidget(hudUI, EResUIPassengerHUD.Panel) as entity<UIWidget>
         if panelWidget != nil {
             basePanelSize = panelWidget<UIWidget>.Size
             basePanelAnchorPos = panelWidget<UIWidget>.AnchorPosition
         }
 
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalAInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalANameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalAWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalADropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalAInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalANameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalAWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalADropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalBDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalBInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalBNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalBWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalBDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalCDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalCInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalCNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalCWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalCDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalDDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalDInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalDNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalDWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalDDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalEInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalENameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalEWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalEDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalEInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalENameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalEWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalEDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalFInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalFNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalFWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalFDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalFInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalFNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalFWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalFDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalGInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalGNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalGWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalGDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalGInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalGNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalGWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalGDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalHInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalHNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalHWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalHDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalHInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalHNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalHWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalHDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalIInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalINameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalIWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalIDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalIInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalINameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalIWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalIDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalJInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalJNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalJWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalJDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalJInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalJNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalJWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalJDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalKInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalKNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalKWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalKDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalKInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalKNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalKWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalKDropAmount) as entity<UIWidgetLabel>)
         AddTerminalRow(
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLInfoText) as entity<UIWidget>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLNameText) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLWaitingAmount) as entity<UIWidgetLabel>,
-            GetWidgetFromCustomUI(localPlayer, hudUI, EResUIPassengerHUD.TerminalLDropAmount) as entity<UIWidgetLabel>)
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalLInfoText) as entity<UIWidget>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalLNameText) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalLWaitingAmount) as entity<UIWidgetLabel>,
+            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalLDropAmount) as entity<UIWidgetLabel>)
 
         SetLabel(passengerAmountText, "0/" + ConvertLib.ToString(pendingMaxPassengers), ColorGet(255, 255, 255))
         isHUDReady = true
@@ -412,8 +432,10 @@ graph PassengersHUD {
     async func RefreshAfterRouteReplication(expectedRouteId int) {
         if !isHUDReady {
             start InitHUD()
-            while !isHUDReady {
+            var initWaitCount = 0
+            while !isHUDReady && initWaitCount < 100 {
                 wait WaitForMillisecond(100)
+                initWaitCount += 1
             }
         }
         var waitCount = 0

@@ -27,7 +27,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -72,14 +75,7 @@
               "disabled": "#494949",
               "onClicks": [],
               "enableBorderImage": true,
-              "clickHandlers": [
-                {
-                  "type": "ugcscript",
-                  "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
-                  "funcKey": "CloseUpgrades",
-                  "eventName": "OnClick"
-                }
-              ],
+              "clickHandlers": [],
               "disableCollider": false,
               "fillType": 1,
               "slicedBorder": {
@@ -119,14 +115,18 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudButtonWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
           }
         },
         {
-          "_entityName": "Text",
+          "_entityName": "UpgradeYourAngkotText",
           "_tag": {
             "type": "UITextEntity",
             "resourceId": ""
@@ -138,7 +138,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -220,217 +223,18 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
           }
         },
         {
-          "_entityName": "Image",
-          "_tag": {
-            "type": "UIImageEntity",
-            "resourceId": ""
-          },
-          "_entityId": "YegD469J",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": null,
-          "editorLockValue": false,
-          "editorVisibleValue": true,
-          "propsData": {
-            "activeSelf": true,
-            "transform": {
-              "rotate": 0,
-              "anchorMin": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "anchorMax": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "anchoredPosition": {
-                "x": -130,
-                "y": 225
-              },
-              "sizeDelta": {
-                "x": 42,
-                "y": 42
-              }
-            },
-            "alpha": 100,
-            "priority": 0,
-            "image": {
-              "source": {
-                "fileId": "79ed553ce8b38be0c2bd27fac5014dbc",
-                "filePath": "lib://fftextures/WorkshopIconLibrary/T_34_M_WS_ICON_MONEY.png",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "texture"
-              },
-              "color": "#FFFFFF",
-              "reverse": {
-                "x": false,
-                "y": false
-              },
-              "isApplyAnimation": false,
-              "animationAtlasID": null,
-              "animationFrameRate": 30,
-              "animationLoop": true,
-              "fillType": 1,
-              "slicedBorder": {
-                "left": 0,
-                "right": 0,
-                "top": 0,
-                "bottom": 0
-              },
-              "tiledBorder": {
-                "left": 0,
-                "right": 0,
-                "top": 0,
-                "bottom": 0
-              },
-              "centerInvisible": false,
-              "fillDir": 0,
-              "fillAmount": 0,
-              "invertFill": false,
-              "flip": 0,
-              "gradient": 0,
-              "gradientTop": {
-                "r": 255,
-                "g": 255,
-                "b": 255,
-                "a": 1
-              },
-              "gradientBottom": {
-                "r": 255,
-                "g": 255,
-                "b": 255,
-                "a": 1
-              }
-            }
-          },
-          "ecaScripts": [],
-          "ecaProps": {},
-          "componentList": [],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "m_ApplyingPreviewAnimation": false
-        },
-        {
-          "_entityName": "Text (1)",
-          "_tag": {
-            "type": "UITextEntity",
-            "resourceId": ""
-          },
-          "_entityId": "khq0WcdE",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": null,
-          "editorLockValue": false,
-          "editorVisibleValue": true,
-          "propsData": {
-            "activeSelf": true,
-            "transform": {
-              "rotate": 0,
-              "anchorMin": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "anchorMax": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "anchoredPosition": {
-                "x": 28,
-                "y": 225
-              },
-              "sizeDelta": {
-                "x": 310,
-                "y": 54
-              }
-            },
-            "alpha": 100,
-            "priority": 0,
-            "text": {
-              "value": "Money   0",
-              "key": "",
-              "font": "Default",
-              "fontSize": 32,
-              "fontStyle": {
-                "bold": false,
-                "italic": false,
-                "underline": false
-              },
-              "color": "#FFD85A",
-              "alignment": {
-                "h": "center",
-                "v": "middle"
-              },
-              "lineSpacing": 0,
-              "background": false,
-              "backgroundColor": "#e7b200",
-              "overflow": 0,
-              "backgroundRGBA": {
-                "r": 0,
-                "g": 0,
-                "b": 0,
-                "a": 0
-              },
-              "shadow": false,
-              "shadowColor": "#000000",
-              "shadowOffset": {
-                "x": 1,
-                "y": 1
-              },
-              "shadowAlpha": 1,
-              "gradient": 0,
-              "gradientTop": {
-                "r": 255,
-                "g": 255,
-                "b": 255,
-                "a": 1
-              },
-              "gradientBottom": {
-                "r": 255,
-                "g": 255,
-                "b": 255,
-                "a": 1
-              },
-              "outline": false,
-              "outlineColor": "#000000",
-              "outlineAlpha": 1,
-              "outlineOffset": 1
-            }
-          },
-          "ecaScripts": [],
-          "ecaProps": {},
-          "componentList": [],
-          "entityTagData": {
-            "tagPointers": []
-          }
-        },
-        {
-          "_entityName": "Empty",
+          "_entityName": "SpeedUpgradeGroup",
           "_tag": {
             "type": "UIEmptyEntity",
             "resourceId": ""
@@ -450,7 +254,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -552,7 +359,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -642,7 +452,7 @@
               "m_ApplyingPreviewAnimation": false
             },
             {
-              "_entityName": "Text",
+              "_entityName": "UpgradeTypeText",
               "_tag": {
                 "type": "UITextEntity",
                 "resourceId": ""
@@ -654,7 +464,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -736,14 +549,18 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
               }
             },
             {
-              "_entityName": "Text (1)",
+              "_entityName": "LevelText",
               "_tag": {
                 "type": "UITextEntity",
                 "resourceId": ""
@@ -755,7 +572,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -837,14 +657,18 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
               }
             },
             {
-              "_entityName": "Text (2)",
+              "_entityName": "CurrentAmountText",
               "_tag": {
                 "type": "UITextEntity",
                 "resourceId": ""
@@ -856,7 +680,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -938,14 +765,18 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
               }
             },
             {
-              "_entityName": "Text (3)",
+              "_entityName": "NextAmountText",
               "_tag": {
                 "type": "UITextEntity",
                 "resourceId": ""
@@ -957,7 +788,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -1039,14 +873,18 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
               }
             },
             {
-              "_entityName": "Button",
+              "_entityName": "UpgradeButton",
               "_tag": {
                 "type": "UIButtonEntity",
                 "resourceId": ""
@@ -1054,7 +892,7 @@
               "_entityId": "loj4UmPA",
               "children": [
                 {
-                  "_entityName": "Text",
+                  "_entityName": "UpgradeText",
                   "_tag": {
                     "type": "UITextEntity",
                     "resourceId": ""
@@ -1066,7 +904,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "editorLockValue": false,
                   "editorVisibleValue": true,
                   "propsData": {
@@ -1086,23 +927,23 @@
                         "y": 0.5
                       },
                       "anchoredPosition": {
-                        "x": 0,
+                        "x": -100,
                         "y": 0
                       },
                       "sizeDelta": {
-                        "x": 375,
-                        "y": 70
+                        "x": 100,
+                        "y": 50
                       }
                     },
                     "alpha": 100,
                     "priority": 0,
                     "text": {
-                      "value": "Upgrade   2,000",
+                      "value": "UPGRADE",
                       "key": "",
                       "font": "Default",
                       "fontSize": 29,
                       "fontStyle": {
-                        "bold": false,
+                        "bold": true,
                         "italic": false,
                         "underline": false
                       },
@@ -1148,11 +989,229 @@
                     }
                   },
                   "ecaScripts": [],
-                  "ecaProps": {},
+                  "ecaProps": {
+                    "HudLabelWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
                   "componentList": [],
                   "entityTagData": {
                     "tagPointers": []
                   }
+                },
+                {
+                  "_entityName": "Icon",
+                  "_tag": {
+                    "type": "UIImageEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "rKsT8bvN",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": null,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true,
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 50,
+                        "y": 50
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "image": {
+                      "source": {
+                        "fileId": "79ed553ce8b38be0c2bd27fac5014dbc",
+                        "filePath": "lib://fftextures/WorkshopIconLibrary/T_34_M_WS_ICON_MONEY.png",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "texture"
+                      },
+                      "color": "#F2AC0A",
+                      "reverse": {
+                        "x": false,
+                        "y": false
+                      },
+                      "isApplyAnimation": false,
+                      "animationAtlasID": null,
+                      "animationFrameRate": 30,
+                      "animationLoop": true,
+                      "fillType": 1,
+                      "slicedBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "tiledBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "centerInvisible": false,
+                      "fillDir": 0,
+                      "fillAmount": 0,
+                      "invertFill": false,
+                      "flip": 0,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      }
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "HudImageWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "m_ApplyingPreviewAnimation": false
+                },
+                {
+                  "_entityName": "CostText",
+                  "_tag": {
+                    "type": "UITextEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "zqAWaOwt",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 80,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 100,
+                        "y": 50
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "text": {
+                      "value": "100.0K",
+                      "key": "",
+                      "font": "Default",
+                      "fontSize": 29,
+                      "fontStyle": {
+                        "bold": false,
+                        "italic": false,
+                        "underline": false
+                      },
+                      "color": "#0C201D",
+                      "alignment": {
+                        "h": "left",
+                        "v": "middle"
+                      },
+                      "lineSpacing": 0,
+                      "background": false,
+                      "backgroundColor": "#e7b200",
+                      "overflow": 0,
+                      "backgroundRGBA": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 0
+                      },
+                      "shadow": false,
+                      "shadowColor": "#000000",
+                      "shadowOffset": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "shadowAlpha": 1,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "outline": false,
+                      "outlineColor": "#000000",
+                      "outlineAlpha": 1,
+                      "outlineOffset": 1
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "HudLabelWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
                 }
               ],
               "prefabVariant": null,
@@ -1160,7 +1219,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -1168,12 +1230,12 @@
                 "transform": {
                   "rotate": 0,
                   "anchorMin": {
-                    "x": 0.5,
-                    "y": 0.5
+                    "x": 0,
+                    "y": 0
                   },
                   "anchorMax": {
-                    "x": 0.5,
-                    "y": 0.5
+                    "x": 1,
+                    "y": 1
                   },
                   "pivot": {
                     "x": 0.5,
@@ -1184,8 +1246,8 @@
                     "y": -118
                   },
                   "sizeDelta": {
-                    "x": 390,
-                    "y": 74
+                    "x": -80,
+                    "y": -294
                   }
                 },
                 "alpha": 100,
@@ -1208,8 +1270,8 @@
                   "clickHandlers": [
                     {
                       "type": "ugcscript",
-                      "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
-                      "funcKey": "BuyUpgrade",
+                      "fileID": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+                      "funcKey": "OnUpgradeBuyClicked",
                       "eventName": "OnClick"
                     }
                   ],
@@ -1252,7 +1314,11 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudButtonWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
@@ -1264,7 +1330,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -1296,14 +1365,18 @@
             "priority": 0
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudEmptyWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
           }
         },
         {
-          "_entityName": "Empty (1)",
+          "_entityName": "MaxPassengersUpgradeGroup",
           "_tag": {
             "type": "UIEmptyEntity",
             "resourceId": ""
@@ -1323,7 +1396,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -1405,7 +1481,11 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudImageWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
@@ -1425,7 +1505,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -1507,7 +1590,11 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudImageWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
@@ -1515,7 +1602,7 @@
               "m_ApplyingPreviewAnimation": false
             },
             {
-              "_entityName": "Text",
+              "_entityName": "UpgradeTypeText",
               "_tag": {
                 "type": "UITextEntity",
                 "resourceId": ""
@@ -1527,7 +1614,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -1609,14 +1699,18 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
               }
             },
             {
-              "_entityName": "Text (1)",
+              "_entityName": "LevelText",
               "_tag": {
                 "type": "UITextEntity",
                 "resourceId": ""
@@ -1628,7 +1722,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -1710,14 +1807,18 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
               }
             },
             {
-              "_entityName": "Text (2)",
+              "_entityName": "CurrentAmountText",
               "_tag": {
                 "type": "UITextEntity",
                 "resourceId": ""
@@ -1729,7 +1830,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -1811,14 +1915,18 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
               }
             },
             {
-              "_entityName": "Text (3)",
+              "_entityName": "NextAmountText",
               "_tag": {
                 "type": "UITextEntity",
                 "resourceId": ""
@@ -1830,7 +1938,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -1912,36 +2023,41 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
               }
             },
             {
-              "_entityName": "Button",
+              "_entityName": "UpgradeButton",
               "_tag": {
                 "type": "UIButtonEntity",
                 "resourceId": ""
               },
-              "_entityId": "VeyWb88E",
+              "_entityId": "ex96imCU",
               "children": [
                 {
-                  "_entityName": "Text",
+                  "_entityName": "UpgradeText",
                   "_tag": {
                     "type": "UITextEntity",
                     "resourceId": ""
                   },
-                  "_entityId": "h7PNrxum",
+                  "_entityId": "M6i5greK",
                   "children": [],
                   "prefabVariant": null,
                   "activeValue": {
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
-                  "editorLockValue": false,
-                  "editorVisibleValue": true,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "propsData": {
                     "activeSelf": true,
                     "transform": {
@@ -1959,23 +2075,23 @@
                         "y": 0.5
                       },
                       "anchoredPosition": {
-                        "x": 0,
+                        "x": -100,
                         "y": 0
                       },
                       "sizeDelta": {
-                        "x": 375,
-                        "y": 70
+                        "x": 100,
+                        "y": 50
                       }
                     },
                     "alpha": 100,
                     "priority": 0,
                     "text": {
-                      "value": "Upgrade   2,000",
+                      "value": "UPGRADE",
                       "key": "",
                       "font": "Default",
                       "fontSize": 29,
                       "fontStyle": {
-                        "bold": false,
+                        "bold": true,
                         "italic": false,
                         "underline": false
                       },
@@ -2021,11 +2137,231 @@
                     }
                   },
                   "ecaScripts": [],
-                  "ecaProps": {},
+                  "ecaProps": {
+                    "HudLabelWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
                   "componentList": [],
                   "entityTagData": {
                     "tagPointers": []
-                  }
+                  },
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Icon",
+                  "_tag": {
+                    "type": "UIImageEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "ypg1G5SQ",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": null,
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 50,
+                        "y": 50
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "image": {
+                      "source": {
+                        "fileId": "79ed553ce8b38be0c2bd27fac5014dbc",
+                        "filePath": "lib://fftextures/WorkshopIconLibrary/T_34_M_WS_ICON_MONEY.png",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "texture"
+                      },
+                      "color": "#F2AC0A",
+                      "reverse": {
+                        "x": false,
+                        "y": false
+                      },
+                      "isApplyAnimation": false,
+                      "animationAtlasID": null,
+                      "animationFrameRate": 30,
+                      "animationLoop": true,
+                      "fillType": 1,
+                      "slicedBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "tiledBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "centerInvisible": false,
+                      "fillDir": 0,
+                      "fillAmount": 0,
+                      "invertFill": false,
+                      "flip": 0,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      }
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "HudImageWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "m_ApplyingPreviewAnimation": false,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "CostText",
+                  "_tag": {
+                    "type": "UITextEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "s8xynRpz",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 80,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 100,
+                        "y": 50
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "text": {
+                      "value": "100.0K",
+                      "key": "",
+                      "font": "Default",
+                      "fontSize": 29,
+                      "fontStyle": {
+                        "bold": false,
+                        "italic": false,
+                        "underline": false
+                      },
+                      "color": "#0C201D",
+                      "alignment": {
+                        "h": "left",
+                        "v": "middle"
+                      },
+                      "lineSpacing": 0,
+                      "background": false,
+                      "backgroundColor": "#e7b200",
+                      "overflow": 0,
+                      "backgroundRGBA": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 0
+                      },
+                      "shadow": false,
+                      "shadowColor": "#000000",
+                      "shadowOffset": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "shadowAlpha": 1,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "outline": false,
+                      "outlineColor": "#000000",
+                      "outlineAlpha": 1,
+                      "outlineOffset": 1
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "HudLabelWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
                 }
               ],
               "prefabVariant": null,
@@ -2033,9 +2369,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
-              "editorLockValue": false,
-              "editorVisibleValue": true,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "propsData": {
                 "activeSelf": true,
                 "transform": {
@@ -2081,8 +2418,8 @@
                   "clickHandlers": [
                     {
                       "type": "ugcscript",
-                      "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
-                      "funcKey": "BuyUpgrade",
+                      "fileID": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+                      "funcKey": "OnUpgradeBuyClicked",
                       "eventName": "OnClick"
                     }
                   ],
@@ -2125,11 +2462,17 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudButtonWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
-              }
+              },
+              "editorLockValue": false,
+              "editorVisibleValue": true
             }
           ],
           "prefabVariant": null,
@@ -2137,7 +2480,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -2169,14 +2515,18 @@
             "priority": 0
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudEmptyWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
           }
         },
         {
-          "_entityName": "Text (2)",
+          "_entityName": "UpgradedLabelText",
           "_tag": {
             "type": "UITextEntity",
             "resourceId": ""
@@ -2188,7 +2538,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -2270,14 +2623,18 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
           }
         },
         {
-          "_entityName": "Button (1)",
+          "_entityName": "CloseButton",
           "_tag": {
             "type": "UIButtonEntity",
             "resourceId": ""
@@ -2297,7 +2654,10 @@
                 "selfValue": true,
                 "valueTag": "activeValue"
               },
-              "unlockedValue": null,
+              "unlockedValue": {
+                "selfValue": true,
+                "valueTag": "unlockedValue"
+              },
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
@@ -2379,7 +2739,11 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudLabelWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
@@ -2391,7 +2755,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -2439,8 +2806,8 @@
               "clickHandlers": [
                 {
                   "type": "ugcscript",
-                  "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
-                  "funcKey": "CloseUpgrades",
+                  "fileID": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+                  "funcKey": "OnUpgradeCloseClicked",
                   "eventName": "OnClick"
                 }
               ],
@@ -2483,7 +2850,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudButtonWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -2495,7 +2866,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "propsData": {
@@ -2550,7 +2924,12 @@
         }
       },
       "ecaScripts": [],
-      "ecaProps": {},
+      "ecaProps": {
+        "HudEmptyPanel": {},
+        "HudPanel": {},
+        "HudWidget": {},
+        "Entity": {}
+      },
       "componentList": [],
       "entityTagData": {
         "tagPointers": []
@@ -2563,7 +2942,10 @@
     "selfValue": true,
     "valueTag": "activeValue"
   },
-  "unlockedValue": null,
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "propsData": {
@@ -2596,21 +2978,24 @@
   },
   "ecaScripts": [
     {
-      "fileId": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
-      "filePath": "Assets\\Scripts\\Server\\UpgradeCallbacks.fcg",
+      "fileId": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+      "filePath": "Assets\\Scripts\\Client\\UpgradeHUD.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
     }
   ],
-  "ecaProps": {},
+  "ecaProps": {
+    "CustomHud": {},
+    "Entity": {}
+  },
   "componentList": [],
   "entityTagData": {
     "tagPointers": []
   },
   "IsUIRootLike": true,
-  "layer": 5,
+  "layer": 20,
   "discriminator": "ISceneLike",
   "version": 3
 }
