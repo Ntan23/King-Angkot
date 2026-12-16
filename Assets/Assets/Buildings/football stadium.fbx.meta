@@ -1,0 +1,63 @@
+{
+  "fileId": "hdq6om9d4gm-mxpzqhor-kcnwyamhwjk",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_ef877c2c.~@FFFUB",
+        "MeshName": "tripo_node_ef877c2c",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "football stadium",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "tripo_mat_ef877c2c"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_ef877c2c",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              1,
+              0.00049012,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "hdq6om9d4gm-mxpzqhor-kcnwyamhwjk-tripo_node_ef877c2c.~@FFFUB": 0
+  }
+}

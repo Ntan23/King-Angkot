@@ -93,7 +93,8 @@
           "y": -204,
           "z": -9
         },
-        "skyMaterial": null
+        "skyMaterial": null,
+        "enableSkyboxFogBlend": false
       }
     },
     {
@@ -20374,117 +20375,6 @@
       "aiPrompt": "Overall two-route Indonesian urban environment"
     },
     {
-      "_entityName": "Sports Car",
-      "_tag": {
-        "type": "SceneEditEntity",
-        "resourceId": "Primitive/Empty"
-      },
-      "_entityId": "GhKNvLxX",
-      "children": [],
-      "prefabVariant": null,
-      "activeValue": {
-        "selfValue": true,
-        "valueTag": "activeValue"
-      },
-      "unlockedValue": {
-        "selfValue": true,
-        "valueTag": "unlockedValue"
-      },
-      "editorLockValue": false,
-      "editorVisibleValue": true,
-      "position": {
-        "x": -585.96484375,
-        "y": 0.20003052055835724,
-        "z": 590.0159912109375
-      },
-      "scale": {
-        "x": 1,
-        "y": 1,
-        "z": 1
-      },
-      "rotation": {
-        "x": 0,
-        "y": 88.75553894042969,
-        "z": 0
-      },
-      "BTPath": [
-        null
-      ],
-      "visible": true,
-      "VisibilityLayer": 0,
-      "modelOptimization": 0,
-      "streamingLayer": "",
-      "attributes": [
-        2,
-        4
-      ],
-      "isTrigger": false,
-      "collidable": true,
-      "physicalLayer": 0,
-      "aoiSetting": 0,
-      "initialTypes": {},
-      "componentList": [],
-      "entityTagData": {
-        "tagPointers": []
-      },
-      "tempIndex": 18,
-      "itemID": 129,
-      "seParent": null,
-      "ecaScripts": [
-        null
-      ],
-      "ecaProps": {
-        "CarVehicle": {},
-        "Car": {},
-        "Vehicle": {},
-        "LevelObject": {},
-        "Transform": {},
-        "Entity": {},
-        "Visibility": {},
-        "ResetableEntity": {},
-        "BuffableEntity": {},
-        "FightingEntity": {},
-        "AimableEntity": {}
-      },
-      "propsData": {
-        "resetEveryRound": true,
-        "GearShiftingDelay": 0.05,
-        "EngineTorque": 2000,
-        "BrakeTorque": 2000,
-        "HighSpeedSteerAngle": 20,
-        "HighSpeedSteerAngleAtspeed": 40,
-        "MaxSpeed": 50,
-        "IdleBrakeInput": 0.375,
-        "CrashMessFactor": 1,
-        "CrashMaxSpeed": 60,
-        "CrashMinDamage": 20,
-        "CrashMaxDamage": 150,
-        "ExplodeDelay": 5,
-        "ExplodeRange": 2.5,
-        "ExplodeDamage": 100,
-        "BurnTime": 5,
-        "BurnDamage": 10,
-        "BurnInterval": 5,
-        "MaxHP": 800,
-        "SkinID": null,
-        "vehicleSkinResPath": "",
-        "OverloadByPlayerSkin": false
-      },
-      "_performanceConfigData": {
-        "ItemID": 129,
-        "MeshCount": 3441,
-        "ColliderMeshCount": 34,
-        "MaterialCount": 2,
-        "AnimationCount": 0,
-        "BoneCount": 0,
-        "ParticleEmitterCount": 0,
-        "ParticleCount": 0,
-        "TextureMemory": 482264,
-        "ModelMemory": 222354,
-        "AudioMemory": 0
-      }
-    },
-    {
       "_entityName": "Box001 (3)",
       "_tag": {
         "type": "UGCSceneEntity",
@@ -22817,409 +22707,6 @@
       "editorVisibleValue": true
     },
     {
-      "_entityName": "tripo_node_170d5784-afe5-4628-a605-0e34668562de",
-      "_tag": {
-        "type": "UGCSceneEntity",
-        "resourceId": ""
-      },
-      "_entityId": "usBeFnEG",
-      "children": [],
-      "prefabVariant": null,
-      "activeValue": {
-        "selfValue": true,
-        "valueTag": "activeValue"
-      },
-      "unlockedValue": null,
-      "editorLockValue": false,
-      "editorVisibleValue": true,
-      "position": {
-        "x": -951.2596435546875,
-        "y": 0,
-        "z": 687.8698120117188
-      },
-      "scale": {
-        "x": 100,
-        "y": 100,
-        "z": 100
-      },
-      "rotation": {
-        "x": 356,
-        "y": 0.033000003546476364,
-        "z": 1.0447490789156078e-10
-      },
-      "BTPath": [
-        null
-      ],
-      "visible": true,
-      "VisibilityLayer": 0,
-      "modelOptimization": 0,
-      "streamingLayer": "",
-      "attributes": [
-        2,
-        4
-      ],
-      "isTrigger": false,
-      "collidable": true,
-      "physicalLayer": 0,
-      "aoiSetting": 0,
-      "initialTypes": {},
-      "componentList": [
-        "MeshRender",
-        "ColliderShape",
-        "Collider"
-      ],
-      "entityTagData": {
-        "tagPointers": []
-      },
-      "mesh": {
-        "fileId": "uits8d5g63-mxpu1r29-i7k0eibn09-tripo_node_170d5784-afe5-4628-a605-0e34668562de.~@FFFUB",
-        "filePath": "fab://Assets\\Assets\\Buildings\\indomaret.fbx\\tripo_node_170d5784-afe5-4628-a605-0e34668562de.mesh",
-        "_tag": {
-          "type": "GFileRefer"
-        },
-        "fileType": "mesh"
-      },
-      "materials": [
-        null
-      ],
-      "colliders": [
-        {
-          "enable": true,
-          "colliderType": "MeshCollider",
-          "meshUUID": {
-            "fileId": "uits8d5g63-mxpu1r29-i7k0eibn09-tripo_node_170d5784-afe5-4628-a605-0e34668562de.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Buildings\\indomaret.fbx\\tripo_node_170d5784-afe5-4628-a605-0e34668562de.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "position": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "size": {
-            "x": 1,
-            "y": 1,
-            "z": 1
-          },
-          "rotation": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "radius": 0.5,
-          "height": 1,
-          "isConvexIfMesh": false
-        }
-      ],
-      "IsNPC": false,
-      "isCreateAsEmpty": false,
-      "Rigidbody": {
-        "Type": 1,
-        "Mass": 1,
-        "CenterOfMass": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "UseGravity": true,
-        "Drag": 0.05,
-        "AngularDrag": 0.05,
-        "FreezePosX": false,
-        "FreezeRotX": false,
-        "FreezePosY": false,
-        "FreezeRotY": false,
-        "FreezePosZ": false,
-        "FreezeRotZ": false
-      },
-      "ecaScripts": [],
-      "ecaProps": {
-        "CustomLevelObject": {},
-        "LevelObject": {},
-        "Transform": {},
-        "Entity": {},
-        "Visibility": {},
-        "MeshRender": {},
-        "ColliderShape": {},
-        "Collider": {}
-      },
-      "propsData": {},
-      "entityVersion": 3
-    },
-    {
-      "_entityName": "tripo_node_170d5784-afe5-4628-a605-0e34668562de (1)",
-      "_tag": {
-        "type": "UGCSceneEntity",
-        "resourceId": ""
-      },
-      "_entityId": "acH09elo",
-      "children": [],
-      "prefabVariant": null,
-      "activeValue": {
-        "selfValue": true,
-        "valueTag": "activeValue"
-      },
-      "unlockedValue": null,
-      "editorLockValue": false,
-      "editorVisibleValue": true,
-      "position": {
-        "x": -949.0806884765625,
-        "y": 0,
-        "z": 688.2924194335938
-      },
-      "scale": {
-        "x": 200,
-        "y": 200,
-        "z": 200
-      },
-      "rotation": {
-        "x": 270,
-        "y": 90.07844543457031,
-        "z": 0
-      },
-      "BTPath": [
-        null
-      ],
-      "visible": true,
-      "VisibilityLayer": 0,
-      "modelOptimization": 0,
-      "streamingLayer": "",
-      "attributes": [
-        2,
-        4
-      ],
-      "isTrigger": false,
-      "collidable": true,
-      "physicalLayer": 0,
-      "aoiSetting": 0,
-      "initialTypes": {},
-      "componentList": [
-        "MeshRender",
-        "ColliderShape",
-        "Collider"
-      ],
-      "entityTagData": {
-        "tagPointers": []
-      },
-      "mesh": {
-        "fileId": "uits8d5g63-mxpu1r29-i7k0eibn09-tripo_node_170d5784-afe5-4628-a605-0e34668562de.~@FFFUB",
-        "filePath": "fab://Assets\\Assets\\Buildings\\indomaret.fbx\\tripo_node_170d5784-afe5-4628-a605-0e34668562de.mesh",
-        "_tag": {
-          "type": "GFileRefer"
-        },
-        "fileType": "mesh"
-      },
-      "materials": [
-        {
-          "fileId": "5g4nmqqq2gr-mxptjf34-7ex7zmq3d0s",
-          "filePath": "Assets\\Materials\\indomaret.jpg.mat",
-          "_tag": {
-            "type": "GFileRefer"
-          },
-          "fileType": "material"
-        }
-      ],
-      "colliders": [
-        {
-          "enable": true,
-          "colliderType": "MeshCollider",
-          "meshUUID": {
-            "fileId": "uits8d5g63-mxpu1r29-i7k0eibn09-tripo_node_170d5784-afe5-4628-a605-0e34668562de.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Buildings\\indomaret.fbx\\tripo_node_170d5784-afe5-4628-a605-0e34668562de.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "position": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "size": {
-            "x": 1,
-            "y": 1,
-            "z": 1
-          },
-          "rotation": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "radius": 0.5,
-          "height": 1,
-          "isConvexIfMesh": false
-        }
-      ],
-      "IsNPC": false,
-      "isCreateAsEmpty": false,
-      "Rigidbody": {
-        "Type": 1,
-        "Mass": 1,
-        "CenterOfMass": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "UseGravity": true,
-        "Drag": 0.05,
-        "AngularDrag": 0.05,
-        "FreezePosX": false,
-        "FreezeRotX": false,
-        "FreezePosY": false,
-        "FreezeRotY": false,
-        "FreezePosZ": false,
-        "FreezeRotZ": false
-      },
-      "ecaScripts": [],
-      "ecaProps": {
-        "CustomLevelObject": {},
-        "LevelObject": {},
-        "Transform": {},
-        "Entity": {},
-        "Visibility": {},
-        "MeshRender": {},
-        "ColliderShape": {},
-        "Collider": {}
-      },
-      "propsData": {},
-      "entityVersion": 3
-    },
-    {
-      "_entityName": "tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74",
-      "_tag": {
-        "type": "UGCSceneEntity",
-        "resourceId": ""
-      },
-      "_entityId": "EYYFwbY5",
-      "children": [],
-      "prefabVariant": null,
-      "activeValue": {
-        "selfValue": true,
-        "valueTag": "activeValue"
-      },
-      "unlockedValue": null,
-      "editorLockValue": false,
-      "editorVisibleValue": true,
-      "position": {
-        "x": -965.0199584960938,
-        "y": 0.000003814697265625,
-        "z": 687.0612182617188
-      },
-      "scale": {
-        "x": 100,
-        "y": 100,
-        "z": 100
-      },
-      "rotation": {
-        "x": 356,
-        "y": 0.033000003546476364,
-        "z": 1.0447490789156078e-10
-      },
-      "BTPath": [
-        null
-      ],
-      "visible": true,
-      "VisibilityLayer": 0,
-      "modelOptimization": 0,
-      "streamingLayer": "",
-      "attributes": [
-        2,
-        4
-      ],
-      "isTrigger": false,
-      "collidable": true,
-      "physicalLayer": 0,
-      "aoiSetting": 0,
-      "initialTypes": {},
-      "componentList": [
-        "MeshRender",
-        "ColliderShape",
-        "Collider"
-      ],
-      "entityTagData": {
-        "tagPointers": []
-      },
-      "mesh": {
-        "fileId": "tmrf6iavd77-mxpu5vc3-92tl87hu4r8-tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74.~@FFFUB",
-        "filePath": "fab://Assets\\Assets\\Buildings\\spbu.fbx\\tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74.mesh",
-        "_tag": {
-          "type": "GFileRefer"
-        },
-        "fileType": "mesh"
-      },
-      "materials": [
-        null
-      ],
-      "colliders": [
-        {
-          "enable": true,
-          "colliderType": "MeshCollider",
-          "meshUUID": {
-            "fileId": "tmrf6iavd77-mxpu5vc3-92tl87hu4r8-tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Buildings\\spbu.fbx\\tripo_node_64e2098c-9d64-489a-9da4-cf6e9322fa74.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "position": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "size": {
-            "x": 1,
-            "y": 1,
-            "z": 1
-          },
-          "rotation": {
-            "x": 0,
-            "y": 0,
-            "z": 0
-          },
-          "radius": 0.5,
-          "height": 1,
-          "isConvexIfMesh": false
-        }
-      ],
-      "IsNPC": false,
-      "isCreateAsEmpty": false,
-      "Rigidbody": {
-        "Type": 1,
-        "Mass": 1,
-        "CenterOfMass": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "UseGravity": true,
-        "Drag": 0.05,
-        "AngularDrag": 0.05,
-        "FreezePosX": false,
-        "FreezeRotX": false,
-        "FreezePosY": false,
-        "FreezeRotY": false,
-        "FreezePosZ": false,
-        "FreezeRotZ": false
-      },
-      "ecaScripts": [],
-      "ecaProps": {
-        "CustomLevelObject": {},
-        "LevelObject": {},
-        "Transform": {},
-        "Entity": {},
-        "Visibility": {},
-        "MeshRender": {},
-        "ColliderShape": {},
-        "Collider": {}
-      },
-      "propsData": {},
-      "entityVersion": 3
-    },
-    {
       "_entityName": "tripo_node_170d5784-afe5-4628-a605-0e34668562de (2)",
       "_tag": {
         "type": "UGCSceneEntity",
@@ -23232,7 +22719,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -23371,7 +22861,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -23510,7 +23003,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -23663,4 +23159,4 @@
     ]
   }
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

@@ -94,7 +94,8 @@
           "y": -204,
           "z": -9
         },
-        "skyMaterial": null
+        "skyMaterial": null,
+        "enableSkyboxFogBlend": false
       }
     },
     {
@@ -278,7 +279,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 106,
+      "tempIndex": 1,
       "itemID": 129,
       "seParent": null,
       "ecaScripts": [
@@ -977,7 +978,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 107,
+              "tempIndex": 2,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -1799,7 +1800,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 108,
+              "tempIndex": 3,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -2624,7 +2625,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 109,
+              "tempIndex": 4,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3449,7 +3450,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 110,
+              "tempIndex": 5,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -3695,7 +3696,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 111,
+          "tempIndex": 6,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -3777,7 +3778,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 112,
+          "tempIndex": 7,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -3861,7 +3862,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 113,
+          "tempIndex": 8,
           "itemID": 137,
           "seParent": null,
           "ecaScripts": [
@@ -4610,7 +4611,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 114,
+              "tempIndex": 9,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -6195,7 +6196,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 115,
+              "tempIndex": 10,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -7780,7 +7781,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 116,
+              "tempIndex": 11,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -9349,7 +9350,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 117,
+              "tempIndex": 12,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -10918,7 +10919,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 118,
+              "tempIndex": 13,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -12487,7 +12488,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 119,
+              "tempIndex": 14,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -14056,7 +14057,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 120,
+              "tempIndex": 15,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -15625,7 +15626,7 @@
               "entityTagData": {
                 "tagPointers": []
               },
-              "tempIndex": 121,
+              "tempIndex": 16,
               "itemID": 224,
               "seParent": null,
               "ecaScripts": [
@@ -17936,7 +17937,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -17974,7 +17978,7 @@
       "entityTagData": {
         "tagPointers": []
       },
-      "tempIndex": 122,
+      "tempIndex": 17,
       "itemID": 143,
       "seParent": null,
       "ecaScripts": [
@@ -18043,4 +18047,4 @@
     ]
   }
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}
