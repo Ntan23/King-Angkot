@@ -255,6 +255,7 @@ graph PassengerSystem_Server {
         if terminalId < 0 || player == nil {
             return
         }
+        wait WaitForMillisecond(terminalId * 50)
         var waitCount = 0
         while !isQueueInitialized && thisEntity<Entity>.ActiveInHierarchy && waitCount < 120 {
             wait WaitForMillisecond(100)

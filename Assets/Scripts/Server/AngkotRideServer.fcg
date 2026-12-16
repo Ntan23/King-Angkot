@@ -27,6 +27,7 @@ graph AngkotRideServer {
     driving bool
     autoGasEnabled bool
     ownerWait int
+    doorCreateRetryTicks int
     returnTicks int
     boardPoint Vector3
     inputOrigin Vector3
@@ -91,10 +92,16 @@ graph AngkotRideServer {
             return
         }
         if door == nil {
-            CreateCustomUI(out var prompt, driver, EResUI.AngkotDoor)
-            door = prompt
-            if door != nil {
-                doorLabel = GetCustomUIWidget(door, EResUIAngkotDoor.DoorLabel) as entity<UIWidgetLabel>
+            if doorCreateRetryTicks > 0 {
+                doorCreateRetryTicks -= 1
+            } else {
+                CreateCustomUI(out var prompt, driver, EResUI.AngkotDoor)
+                door = prompt
+                if door != nil {
+                    doorLabel = GetCustomUIWidget(door, EResUIAngkotDoor.DoorLabel) as entity<UIWidgetLabel>
+                } else {
+                    doorCreateRetryTicks = 15
+                }
             }
         }
         if door != nil && HasTag(driver, "KA_Drive_Door") {

@@ -31,6 +31,9 @@ graph ChooseRouteHUD {
     routeButtonLabelByPlayer Map<entity<Player>, entity<UIWidgetLabel>> = Map<entity<Player>, entity<UIWidgetLabel>>{}
     routeReadyByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
     routeInitializingByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    routeHUDRecoveryStarted bool = false
+    routeAwakeDiagnosticLogged bool = false
+    routeCreateDiagnosticLogged bool = false
     hubInsideByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
     popupOpenByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
 
@@ -164,25 +167,23 @@ graph ChooseRouteHUD {
             return
         }
         routeInitializingByPlayer[player] = true
-        var attempts = 0
-        while !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) && attempts < 50 {
-            wait WaitForMillisecond(100)
-            attempts += 1
-        }
-        if !HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
-            routeInitializingByPlayer[player] = false
-            return
-        }
-
         var buttonHUD entity<CustomUI> = nil
         if MapLib.ContainKey(routeButtonByPlayer, player) {
             buttonHUD = routeButtonByPlayer[player]
         }
-        attempts = 0
+        var attempts = 0
         while buttonHUD == nil && attempts < 30 {
             CreateCustomUIClient(out var createdButtonHUD, EResUI.ChooseRouteButtonHUD)
             buttonHUD = createdButtonHUD
             attempts += 1
+            if !routeCreateDiagnosticLogged {
+                if buttonHUD != nil {
+                    LogInfo("[HUDInitDiag] ChooseRouteHUD.CreateCustomUIClient button succeeded")
+                } else {
+                    LogInfo("[HUDInitDiag] ChooseRouteHUD.CreateCustomUIClient button returned nil")
+                }
+                routeCreateDiagnosticLogged = true
+            }
             if buttonHUD == nil {
                 wait WaitForMillisecond(100)
             }
@@ -223,6 +224,22 @@ graph ChooseRouteHUD {
         routeInitializingByPlayer[player] = false
     }
 
+    async func RecoverRouteSelectionUI() {
+        var attempts = 0
+        while attempts < 10 {
+            wait WaitForMillisecond(1000)
+            var player = GetLocalPlayer()
+            if player != nil && (!MapLib.ContainKey(routeReadyByPlayer, player) || !routeReadyByPlayer[player]) {
+                start InitRouteSelectionUI(player)
+            } else if player != nil {
+                routeHUDRecoveryStarted = false
+                return
+            }
+            attempts += 1
+        }
+        routeHUDRecoveryStarted = false
+    }
+
     func OpenRouteSelectionPopup(player entity<Player>) {
         if player == nil || !MapLib.ContainKey(routeReadyByPlayer, player) || !routeReadyByPlayer[player] {
             return
@@ -248,9 +265,17 @@ graph ChooseRouteHUD {
     }
 
     event OnAwake() {
+        if !routeAwakeDiagnosticLogged {
+            LogInfo("[HUDInitDiag] ChooseRouteHUD.OnAwake executed")
+            routeAwakeDiagnosticLogged = true
+        }
         var player = GetLocalPlayer()
         if player != nil {
             start InitRouteSelectionUI(player)
+        }
+        if !routeHUDRecoveryStarted {
+            routeHUDRecoveryStarted = true
+            start RecoverRouteSelectionUI()
         }
     }
 
@@ -258,6 +283,10 @@ graph ChooseRouteHUD {
         var player = GetLocalPlayer()
         if player != nil {
             start InitRouteSelectionUI(player)
+        }
+        if !routeHUDRecoveryStarted {
+            routeHUDRecoveryStarted = true
+            start RecoverRouteSelectionUI()
         }
     }
 

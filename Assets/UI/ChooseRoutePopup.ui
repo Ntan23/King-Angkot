@@ -27,7 +27,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -250,7 +253,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -1613,7 +1619,10 @@
                             "selfValue": true,
                             "valueTag": "activeValue"
                           },
-                          "unlockedValue": null,
+                          "unlockedValue": {
+                            "selfValue": true,
+                            "valueTag": "unlockedValue"
+                          },
                           "propsData": {
                             "activeSelf": true,
                             "transform": {
@@ -3111,7 +3120,10 @@
                             "selfValue": true,
                             "valueTag": "activeValue"
                           },
-                          "unlockedValue": null,
+                          "unlockedValue": {
+                            "selfValue": true,
+                            "valueTag": "unlockedValue"
+                          },
                           "editorLockValue": false,
                           "editorVisibleValue": true,
                           "propsData": {
@@ -3791,8 +3803,8 @@
     "tagPointers": []
   },
   "IsUIRootLike": true,
-  "layer": 5,
+  "layer": 10,
   "discriminator": "ISceneLike",
   "version": 3
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

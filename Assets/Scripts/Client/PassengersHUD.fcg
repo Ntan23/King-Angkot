@@ -15,6 +15,8 @@ graph PassengersHUD {
     hudUI entity<CustomUI> = nil
     isInitializingHUD bool = false
     isHUDReady bool = false
+    hudAwakeDiagnosticLogged bool = false
+    hudCreateDiagnosticLogged bool = false
     hasSentHUDReady bool = false
 
     pendingTerminalCounts List<int> = List<int>{}
@@ -318,19 +320,18 @@ graph PassengersHUD {
             return
         }
         attempts = 0
-        while !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) && attempts < 50 {
-            wait WaitForMillisecond(100)
-            attempts += 1
-        }
-        if !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
-            isInitializingHUD = false
-            return
-        }
-        attempts = 0
         while hudUI == nil && attempts < 30 {
             CreateCustomUIClient(out var createdHUD, EResUI.PassengerHUD)
             hudUI = createdHUD
             attempts += 1
+            if !hudCreateDiagnosticLogged {
+                if hudUI != nil {
+                    LogInfo("[HUDInitDiag] PassengersHUD.CreateCustomUIClient succeeded")
+                } else {
+                    LogInfo("[HUDInitDiag] PassengersHUD.CreateCustomUIClient returned nil")
+                }
+                hudCreateDiagnosticLogged = true
+            }
             if hudUI == nil {
                 wait WaitForMillisecond(100)
             }
@@ -451,6 +452,10 @@ graph PassengersHUD {
     }
 
     event OnAwake() {
+        if !hudAwakeDiagnosticLogged {
+            LogInfo("[HUDInitDiag] PassengersHUD.OnAwake executed")
+            hudAwakeDiagnosticLogged = true
+        }
         start InitHUD()
     }
 
@@ -504,6 +509,22 @@ graph PassengersHUD {
             return
         }
         start ApplyHUDVisibility(isVisible)
+    }
+
+    event OnUpdate() {
+        if !isHUDReady || hudUI == nil {
+            return
+        }
+        if localPlayer == nil {
+            localPlayer = GetLocalPlayer()
+        }
+        if localPlayer == nil {
+            return
+        }
+        var shouldBeVisible = HasTag(localPlayer, "KA_Drive_Active")
+        if hudUI<CustomUI>.IsVisible != shouldBeVisible {
+            hudUI<CustomUI>.IsVisible = shouldBeVisible
+        }
     }
 
     event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {

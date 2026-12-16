@@ -1,6 +1,7 @@
 import "StdLibrary.fcc" as StdLib
 import "List.fcc" as ListLib
 import "Map.fcc" as MapLib
+import "Convert.fcc" as ConvertLib
 import "EditorGenLib.fcc" as EditorLib
 import Res from "EditorGenLib.fcc"
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
@@ -126,7 +127,7 @@ graph PassengerClient {
         MapLib.Remove(localWaitingPassengerVisuals, key)
     }
 
-    func SpawnLocalPassengerVisual(point entity<Transform>) entity<Entity> {
+    func SpawnLocalPassengerVisual(point entity<Transform>, routeId int) entity<Entity> {
         if point == nil {
             return nil
         }
@@ -138,7 +139,6 @@ graph PassengerClient {
             createdPassenger<Collider>.Enable = false
         }
         if HasComponent(createdPassenger, typeof(Visibility)) {
-            var routeId = GetLocalActiveRouteId()
             if routeId == 0 {
                 createdPassenger<Visibility>.VisibilityLayer = 14
             } else if routeId == 1 {
@@ -160,17 +160,19 @@ graph PassengerClient {
         }
         var queueTerminalId = routeId * maxSlots + terminalId
         var slotIndex = 0
-        var createdCount = 0
+        var spawnAttempts = 0
         while slotIndex < 4 {
             var visualKey = GetLocalPassengerVisualKey(queueTerminalId, slotIndex)
             if slotIndex < boundedCount {
                 var visualExists = MapLib.ContainKey(localWaitingPassengerVisuals, visualKey) && localWaitingPassengerVisuals[visualKey] != nil
                 if !visualExists {
                     var waitingPoint = GetTerminalEntity(routeId, terminalId, "PassengerWaitingPoint" + GetTerminalLetter(slotIndex)) as entity<Transform>
-                    var visual = SpawnLocalPassengerVisual(waitingPoint)
-                    if visual != nil {
-                        localWaitingPassengerVisuals[visualKey] = visual
-                        createdCount += 1
+                    if waitingPoint != nil {
+                        spawnAttempts += 1
+                        var visual = SpawnLocalPassengerVisual(waitingPoint, routeId)
+                        if visual != nil {
+                            localWaitingPassengerVisuals[visualKey] = visual
+                        }
                     }
                 }
             } else {
@@ -178,7 +180,7 @@ graph PassengerClient {
             }
             slotIndex += 1
         }
-        return createdCount
+        return spawnAttempts
     }
 
     func ClearLocalRoutePassengerVisuals(routeId int) {
@@ -203,7 +205,7 @@ graph PassengerClient {
             return
         }
         passengerVisualRefreshRunning = true
-        var createdCount = 0
+        var spawnAttempts = 0
         while passengerVisualRefreshRequested {
             passengerVisualRefreshRequested = false
             var activeRouteId = GetLocalActiveRouteId()
@@ -227,9 +229,9 @@ graph PassengerClient {
                 var queueTerminalId = activeRouteId * maxSlots + terminalId
                 var waitingCount = pendingTerminalCounts[queueTerminalId]
                 if waitingCount >= 0 {
-                    createdCount += ReconcileTerminalPassengerVisuals(activeRouteId, terminalId, waitingCount)
-                    if createdCount >= 24 {
-                        createdCount = 0
+                    spawnAttempts += ReconcileTerminalPassengerVisuals(activeRouteId, terminalId, waitingCount)
+                    if spawnAttempts >= 4 {
+                        spawnAttempts = 0
                         wait WaitForNextFrame()
                     }
                 }
@@ -268,7 +270,7 @@ graph PassengerClient {
 
     func SpawnLocalDropOffVisual(routeId int, terminalId int) {
         var dropOffPoint = GetTerminalEntity(routeId, terminalId, "DropOffPoint") as entity<Transform>
-        var visual = SpawnLocalPassengerVisual(dropOffPoint)
+        var visual = SpawnLocalPassengerVisual(dropOffPoint, routeId)
         if visual != nil {
             var queueTerminalId = routeId * maxSlots + terminalId
             var activeCount = 0

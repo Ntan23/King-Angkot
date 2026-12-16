@@ -5,6 +5,7 @@ import "Convert.fcc" as ConvertLib
 import "EditorGenLib.fcc" as EditorLib
 import Res from "EditorGenLib.fcc"
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
 
 [platform_client]
 graph RouteNavigationArrow {
@@ -16,6 +17,7 @@ graph RouteNavigationArrow {
     targetNameText entity<UIWidgetLabel> = nil
     distanceText entity<UIWidgetLabel> = nil
     navigationHudInitStarted bool = false
+    navigationHUDRecoveryStarted bool = false
     activeRouteId int = -1
     targetTerminalId int = 0
     arrowActive bool = false
@@ -223,6 +225,18 @@ graph RouteNavigationArrow {
         RefreshTargetTerminalName()
     }
 
+    async func RecoverNavigationHUD() {
+        var attempts = 0
+        while attempts < 10 && !arrowReady {
+            wait WaitForMillisecond(1000)
+            if !arrowReady {
+                EnsureNavigationHUD()
+            }
+            attempts += 1
+        }
+        navigationHUDRecoveryStarted = false
+    }
+
     event OnAngkotNavigationTarget(player entity<Player>, routeId int, terminalIndex int) {
         if player == nil || player != GetLocalPlayer() || terminalIndex < 0 || terminalIndex >= GetRouteTerminalCount(routeId) {
             return
@@ -246,11 +260,19 @@ graph RouteNavigationArrow {
     event OnAwake() {
         localPlayer = GetLocalPlayer()
         EnsureNavigationHUD()
+        if !navigationHUDRecoveryStarted {
+            navigationHUDRecoveryStarted = true
+            start RecoverNavigationHUD()
+        }
     }
 
     event OnGameStart() {
         localPlayer = GetLocalPlayer()
         EnsureNavigationHUD()
+        if !navigationHUDRecoveryStarted {
+            navigationHUDRecoveryStarted = true
+            start RecoverNavigationHUD()
+        }
     }
 
     event OnUpdate() {
@@ -268,6 +290,20 @@ graph RouteNavigationArrow {
             localPlayer = player
             activeRouteId = -1
             targetTerminalId = 0
+        }
+        if HasTag(player, "KA_Drive_Active") {
+            arrowActive = true
+        } else if arrowActive {
+            arrowActive = false
+            activeAngkot = nil
+        }
+        if activeRouteId < 0 && HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+            activeRouteId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+            targetTerminalId = player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep as int
+            var terminalCount = GetRouteTerminalCount(activeRouteId)
+            if targetTerminalId >= terminalCount || targetTerminalId < 0 {
+                targetTerminalId = 0
+            }
         }
         UpdateNavigationDisplay()
     }

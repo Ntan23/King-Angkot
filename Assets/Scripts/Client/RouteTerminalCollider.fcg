@@ -1,6 +1,7 @@
 import "StdLibrary.fcc" as StdLib
 import "List.fcc" as ListLib
 import "Map.fcc" as MapLib
+import "Convert.fcc" as ConvertLib
 import "EditorGenLib.fcc" as EditorLib
 import Res from "EditorGenLib.fcc"
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
@@ -11,6 +12,9 @@ graph RouteTerminalCollider {
     routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
     localShelterColliders Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
     localShelterColliderInitStarted bool = false
+    shelterColliderRefreshRunning bool = false
+    shelterColliderRefreshRequested bool = false
+    requestedShelterRouteId int = -1
     maxTerminalSlots int = 12
     terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"}
 
@@ -52,48 +56,67 @@ graph RouteTerminalCollider {
         }
     }
 
-    func CreateLocalShelterCollider(routeId int, terminalId int) {
+    func CreateLocalShelterCollider(routeId int, terminalId int) bool {
         var sourceShelter = GetShelterEntity(routeId, terminalId) as entity<Transform>
         if sourceShelter == nil {
-            return
+            return false
         }
         InstantiatePrefab(out var proxy, EResPrefab.TerminalCollisionProxy, false)
         if proxy == nil {
-            return
+            return false
         }
         proxy<Transform>.Position = sourceShelter<Transform>.Position
         proxy<Transform>.Rotation = sourceShelter<Transform>.Rotation
         proxy<Transform>.Scale = sourceShelter<Transform>.Scale
         localShelterColliders[GetShelterProxyKey(routeId, terminalId)] = proxy
+        return true
     }
 
-    func RefreshLocalShelterColliders(routeId int) {
-        var otherRouteId = 0
-        while otherRouteId < 2 {
-            if otherRouteId != routeId {
-                ClearLocalShelterColliders(otherRouteId)
-            }
-            otherRouteId += 1
-        }
-        if routeId < 0 || routeId >= ListLib.Length(routeRegistrationEntities) {
+    async func RefreshLocalShelterColliders(routeId int) {
+        requestedShelterRouteId = routeId
+        shelterColliderRefreshRequested = true
+        if shelterColliderRefreshRunning {
             return
         }
-        var routeEntity = routeRegistrationEntities[routeId]
-        if routeEntity == nil || !HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
-            return
-        }
-        var terminalCount = routeEntity<RouteConfigLib.RouteConfig>.TerminalCount as int
-        if terminalCount > maxTerminalSlots {
-            terminalCount = maxTerminalSlots
-        }
-        var terminalId = 0
-        while terminalId < terminalCount {
-            var key = GetShelterProxyKey(routeId, terminalId)
-            if !MapLib.ContainKey(localShelterColliders, key) || localShelterColliders[key] == nil {
-                CreateLocalShelterCollider(routeId, terminalId)
+        shelterColliderRefreshRunning = true
+        var spawnAttempts = 0
+        while shelterColliderRefreshRequested {
+            shelterColliderRefreshRequested = false
+            var activeRouteId = requestedShelterRouteId
+            var otherRouteId = 0
+            while otherRouteId < 2 {
+                if otherRouteId != activeRouteId {
+                    ClearLocalShelterColliders(otherRouteId)
+                }
+                otherRouteId += 1
             }
-            terminalId += 1
+            if activeRouteId < 0 || activeRouteId >= ListLib.Length(routeRegistrationEntities) {
+                continue
+            }
+            var routeEntity = routeRegistrationEntities[activeRouteId]
+            if routeEntity == nil || !HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
+                continue
+            }
+            var terminalCount = routeEntity<RouteConfigLib.RouteConfig>.TerminalCount as int
+            if terminalCount > maxTerminalSlots {
+                terminalCount = maxTerminalSlots
+            }
+            var terminalId = 0
+            while terminalId < terminalCount {
+                var key = GetShelterProxyKey(activeRouteId, terminalId)
+                if !MapLib.ContainKey(localShelterColliders, key) || localShelterColliders[key] == nil {
+                    if CreateLocalShelterCollider(activeRouteId, terminalId) {
+                        spawnAttempts += 1
+                        if spawnAttempts >= 4 {
+                            spawnAttempts = 0
+                            wait WaitForNextFrame()
+                        }
+                    }
+                }
+                terminalId += 1
+            }
         }
+        shelterColliderRefreshRunning = false
     }
 
     async func RefreshLocalShelterCollidersAfterReplication(expectedRouteId int) {
@@ -105,7 +128,7 @@ graph RouteTerminalCollider {
         }
         var activeRouteId = GetLocalActiveRouteId(player)
         if activeRouteId >= 0 {
-            RefreshLocalShelterColliders(activeRouteId)
+            start RefreshLocalShelterColliders(activeRouteId)
         }
     }
 
@@ -127,7 +150,7 @@ graph RouteTerminalCollider {
         }
         var activeRouteId = GetLocalActiveRouteId(player)
         if activeRouteId >= 0 {
-            RefreshLocalShelterColliders(activeRouteId)
+            start RefreshLocalShelterColliders(activeRouteId)
         }
     }
 
