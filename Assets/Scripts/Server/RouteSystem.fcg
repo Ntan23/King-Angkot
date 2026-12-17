@@ -14,6 +14,31 @@ graph RouteSystem {
     routeAVisibilityLayer int = 14
     routeBVisibilityLayer int = 15
     hasSentInitialRouteSync bool = false
+    initialRouteSyncInFlight bool = false
+
+    async func EnsureInitialRouteSync(player entity<Player>) {
+        if player == nil || hasSentInitialRouteSync || initialRouteSyncInFlight {
+            return
+        }
+        initialRouteSyncInFlight = true
+        var retryDelayMilliseconds = 250
+        while !hasSentInitialRouteSync && player != nil {
+            InitializePlayerRoute(player)
+            if HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
+                var routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+                if GetRouteEntity(routeId) != nil {
+                    start RefreshPlayerRouteCamera(player)
+                    BroadcastActiveRoute(player)
+                    break
+                }
+            }
+            wait WaitForMillisecond(retryDelayMilliseconds)
+            if retryDelayMilliseconds < 1000 {
+                retryDelayMilliseconds += 250
+            }
+        }
+        initialRouteSyncInFlight = false
+    }
 
     async func RefreshPlayerRouteCamera(player entity<Player>) {
         if player == nil {
@@ -151,6 +176,7 @@ graph RouteSystem {
         ListLib.Append(params, routeId)
         BroadcastCustomEvent(OnRouteUpdated, PlatformType.Client, params)
         SyncNavigation(player)
+        hasSentInitialRouteSync = true
     }
 
     func BroadcastRouteSwitchCommitted(player entity<Entity>, routeId int) {
@@ -168,14 +194,7 @@ graph RouteSystem {
         if player == nil || targetPlayer != (player as entity<Entity>) {
             return
         }
-        if hasSentInitialRouteSync {
-            SyncNavigation(player)
-            return
-        }
-        InitializePlayerRoute(player)
-        start RefreshPlayerRouteCamera(player)
-        BroadcastActiveRoute(player)
-        hasSentInitialRouteSync = true
+        start EnsureInitialRouteSync(player)
     }
 
     event OnGameStart() {
@@ -184,6 +203,7 @@ graph RouteSystem {
             return
         }
         InitializePlayerRoute(player)
+        start EnsureInitialRouteSync(player)
         start RefreshPlayerRouteCamera(player)
         var wallet = GetOrCreatePlayerWallet(player)
         if wallet != nil {

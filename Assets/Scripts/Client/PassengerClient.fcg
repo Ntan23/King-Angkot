@@ -297,6 +297,44 @@ graph PassengerClient {
         }
     }
 
+    async func HandleRouteUpdated(targetPlayer entity<Player>, routeId int) {
+        var waitCount = 0
+        while localPlayer == nil && waitCount < 50 {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+                waitCount += 1
+            }
+        }
+        if localPlayer == nil || targetPlayer != localPlayer {
+            return
+        }
+        start RefreshAfterRouteReplication(routeId)
+    }
+
+    async func RefreshAfterVehicleEntry(targetPlayer entity<Player>) {
+        var waitCount = 0
+        while localPlayer == nil && waitCount < 50 {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+                waitCount += 1
+            }
+        }
+        if localPlayer == nil || targetPlayer != localPlayer {
+            return
+        }
+        waitCount = 0
+        while !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) && waitCount < 50 {
+            wait WaitForMillisecond(100)
+            waitCount += 1
+        }
+        var routeId = GetLocalActiveRouteId()
+        if routeId >= 0 {
+            start RefreshAfterRouteReplication(routeId)
+        }
+    }
+
     async func InitPassengerClient() {
         if passengerClientInitializing || passengerClientInitialized {
             return
@@ -364,10 +402,13 @@ graph PassengerClient {
         }
     }
 
-    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
-        if targetPlayer != GetLocalPlayer() {
-            return
+    event OnPassengerHUDVisibilityChanged(targetPlayer entity<Player>, isVisible bool) {
+        if isVisible {
+            start RefreshAfterVehicleEntry(targetPlayer)
         }
-        start RefreshAfterRouteReplication(routeId)
+    }
+
+    event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
+        start HandleRouteUpdated(targetPlayer, routeId)
     }
 }

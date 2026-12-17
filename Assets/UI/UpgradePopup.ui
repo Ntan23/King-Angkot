@@ -58,7 +58,7 @@
                 "y": 0
               }
             },
-            "alpha": 75,
+            "alpha": 50,
             "priority": 0,
             "button": {
               "spriteName": {
@@ -1012,7 +1012,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "editorLockValue": false,
                   "editorVisibleValue": true,
                   "propsData": {
@@ -1270,7 +1273,7 @@
                   "clickHandlers": [
                     {
                       "type": "ugcscript",
-                      "fileID": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+                      "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
                       "funcKey": "OnUpgradeBuyClicked",
                       "eventName": "OnClick"
                     }
@@ -2162,7 +2165,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "propsData": {
                     "activeSelf": true,
                     "transform": {
@@ -2418,7 +2424,7 @@
                   "clickHandlers": [
                     {
                       "type": "ugcscript",
-                      "fileID": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+                      "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
                       "funcKey": "OnUpgradeBuyClicked",
                       "eventName": "OnClick"
                     }
@@ -2806,7 +2812,7 @@
               "clickHandlers": [
                 {
                   "type": "ugcscript",
-                  "fileID": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+                  "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
                   "funcKey": "OnUpgradeCloseClicked",
                   "eventName": "OnClick"
                 }
@@ -2911,9 +2917,9 @@
             "fileType": "texture"
           },
           "bgColor": {
-            "r": 255,
-            "g": 255,
-            "b": 255,
+            "r": 0,
+            "g": 0,
+            "b": 0,
             "a": 0.2
           },
           "clippingType": 0,
@@ -2978,8 +2984,8 @@
   },
   "ecaScripts": [
     {
-      "fileId": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
-      "filePath": "Assets\\Scripts\\Client\\UpgradeHUD.fcg",
+      "fileId": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
+      "filePath": "Assets\\Scripts\\Server\\UpgradeCallbacks.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
@@ -2999,4 +3005,4 @@
   "discriminator": "ISceneLike",
   "version": 3
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

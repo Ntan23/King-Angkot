@@ -1,7 +1,9 @@
 import "StdLibrary.fcc" as StdLib
 import "Player.fcc" as PlayerLib
 import "Hud.fcc" as HudLib
+import "Convert.fcc" as ConvertLib
 import "List.fcc" as ListLib
+import "Map.fcc" as MapLib
 import "EditorGenLib.fcc" as EditorLib
 
 [platform_client]
@@ -9,6 +11,14 @@ graph RouteSelectionCallbacks {
     // Add a route by appending its ID and registered select-button widget ID.
     routeIds List<int> = List<int>{0, 1}
     routeSelectButtonIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteASelectButton, EResUIChooseRoutePopup.RouteBSelectButton}
+    routeRequestInFlightByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+
+    async func ClearRouteRequestInFlight(player entity<Player>) {
+        wait WaitForMillisecond(500)
+        if player != nil {
+            routeRequestInFlightByPlayer[player] = false
+        }
+    }
 
     func SendRouteSelectionUIAction(player entity<Player>, action int) {
         if player == nil || player != GetLocalPlayer() {
@@ -39,10 +49,15 @@ graph RouteSelectionCallbacks {
         for i, routeId in routeIds {
             var routeButton = GetCustomUIWidget(popupHUD, routeSelectButtonIds[i]) as entity<UIWidgetButton>
             if routeButton == button {
+                if MapLib.ContainKey(routeRequestInFlightByPlayer, player) && routeRequestInFlightByPlayer[player] {
+                    return
+                }
+                routeRequestInFlightByPlayer[player] = true
                 var params = List<object>{}
                 ListLib.Append(params, player)
                 ListLib.Append(params, routeId)
                 BroadcastCustomEvent(OnRouteUpdated, PlatformType.Server, params)
+                start ClearRouteRequestInFlight(player)
                 return
             }
         }

@@ -108,10 +108,18 @@ graph PlayerVehicleHandler {
     }
 
     func SerializeDestinationCounts(vehicle entity<Entity>, count int) string {
-        if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
-            return CreateZeroDestCsv(count)
+        // PassengerHUD exposes at most twelve destination rows; keep replicated state bounded to that UI contract.
+        var boundedCount = count
+        if boundedCount < 0 {
+            boundedCount = 0
         }
-        return NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, count)
+        if boundedCount > 12 {
+            boundedCount = 12
+        }
+        if vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return CreateZeroDestCsv(boundedCount)
+        }
+        return NormalizeDestinationCsv(vehicle<AngkotVehicleStateLib.AngkotVehicleState>.dest, boundedCount)
     }
 
     func InitializeVehicleState(vehicle entity<Entity>, routeId int, terminalCount int) {
@@ -160,7 +168,21 @@ graph PlayerVehicleHandler {
         ListLib.Append(params, player)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers)
-        ListLib.Append(params, SerializeDestinationCounts(vehicle, terminalCount))
+        var destCsv = SerializeDestinationCounts(vehicle, terminalCount)
+        ListLib.Append(params, destCsv)
+        BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
+    }
+
+    func BroadcastRouteResetPassengerState(player entity<Player>, vehicle entity<Entity>) {
+        if player == nil || vehicle == nil || !HasComponent(vehicle, typeof(AngkotVehicleStateLib.AngkotVehicleState)) {
+            return
+        }
+        // Route switching has reset all destination counts. An empty CSV means all HUD rows are zero.
+        var params = List<object>{}
+        ListLib.Append(params, player)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers)
+        ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers)
+        ListLib.Append(params, "")
         BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
     }
 
@@ -176,7 +198,7 @@ graph PlayerVehicleHandler {
         InitializeVehicleState(vehicle, routeId, terminalCount)
         if isDriving {
             activeVehicleTerminalCount = terminalCount
-            BroadcastVehiclePassengerState(player, vehicle, terminalCount)
+            BroadcastRouteResetPassengerState(player, vehicle)
         }
     }
 

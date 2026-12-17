@@ -284,7 +284,7 @@
           "clickHandlers": [
             {
               "type": "ugcscript",
-              "fileID": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
+              "fileID": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
               "funcKey": "OnUpgradeButtonClicked",
               "eventName": "OnClick"
             }
@@ -380,8 +380,8 @@
   },
   "ecaScripts": [
     {
-      "fileId": "gz41l6l4yts-mxpsxxbc-9h99c0ydlnk",
-      "filePath": "Assets\\Scripts\\Client\\UpgradeHUD.fcg",
+      "fileId": "z94ye68yn7-mxot8w6l-6dw5hbd008j",
+      "filePath": "Assets\\Scripts\\Server\\UpgradeCallbacks.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
@@ -401,4 +401,4 @@
   "discriminator": "ISceneLike",
   "version": 3
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

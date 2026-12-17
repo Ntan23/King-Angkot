@@ -15,6 +15,8 @@ graph UpgradeHUD {
     upgradeReadyByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
     upgradeInitializingByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
     upgradeButtonCreationAttemptedByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    upgradePopupCreatingByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    upgradePopupCreateAttemptsByPlayer Map<entity<Player>, int> = Map<entity<Player>, int>{}
     upgradeHubInsideByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
     upgradePopupOpenByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
     upgradeSpeedLevelByPlayer Map<entity<Player>, int> = Map<entity<Player>, int>{}
@@ -162,9 +164,25 @@ graph UpgradeHUD {
         if popup == nil {
             return
         }
-        DrawUpgradeCard(player, popup, upgradeSpeedLevelByPlayer[player], true, upgradeAvailableByPlayer[player])
-        DrawUpgradeCard(player, popup, upgradeCapacityLevelByPlayer[player], false, upgradeAvailableByPlayer[player])
-        SetUpgradeText(player, popup, EResUIUpgradePopup.Feedback, upgradeMessageByPlayer[player])
+        var speedLevel = 0
+        var capacityLevel = 0
+        var available = false
+        var message = ""
+        if MapLib.ContainKey(upgradeSpeedLevelByPlayer, player) {
+            speedLevel = upgradeSpeedLevelByPlayer[player]
+        }
+        if MapLib.ContainKey(upgradeCapacityLevelByPlayer, player) {
+            capacityLevel = upgradeCapacityLevelByPlayer[player]
+        }
+        if MapLib.ContainKey(upgradeAvailableByPlayer, player) {
+            available = upgradeAvailableByPlayer[player]
+        }
+        if MapLib.ContainKey(upgradeMessageByPlayer, player) {
+            message = upgradeMessageByPlayer[player]
+        }
+        DrawUpgradeCard(player, popup, speedLevel, true, available)
+        DrawUpgradeCard(player, popup, capacityLevel, false, available)
+        SetUpgradeText(player, popup, EResUIUpgradePopup.Feedback, message)
     }
 
     func SendUpgradeServerRefresh(player entity<Player>) {
@@ -177,6 +195,10 @@ graph UpgradeHUD {
     func SendUpgradeUIAction(player entity<Player>, action int, target PlatformType) {
         if player == nil || player != GetLocalPlayer() {
             return
+        }
+        var targetName = "Server"
+        if target == PlatformType.Client {
+            targetName = "Client"
         }
         BroadcastCustomEvent(OnUpgradeUIAction, target, List<object>{player, action})
     }
@@ -211,7 +233,10 @@ graph UpgradeHUD {
         upgradeInitializingByPlayer[player] = true
         upgradeButtonCreationAttemptedByPlayer[player] = true
 
-        var button = upgradeButtonByPlayer[player]
+        var button entity<CustomUI> = nil
+        if MapLib.ContainKey(upgradeButtonByPlayer, player) {
+            button = upgradeButtonByPlayer[player]
+        }
         if button == nil {
             CreateCustomUIClient(out var createdButton, EResUI.UpgradeButtonHUD)
             button = createdButton
@@ -231,24 +256,47 @@ graph UpgradeHUD {
         }
     }
 
-    func OpenUpgradePopup(player entity<Player>) {
+    async func OpenUpgradePopup(player entity<Player>) {
         if !IsGlobalUpgradeContext() || player == nil || !MapLib.ContainKey(upgradeReadyByPlayer, player) || !upgradeReadyByPlayer[player] || !MapLib.ContainKey(upgradeHubInsideByPlayer, player) || !upgradeHubInsideByPlayer[player] {
             return
         }
         if MapLib.ContainKey(upgradePopupOpenByPlayer, player) && upgradePopupOpenByPlayer[player] {
             return
         }
-        var popup = upgradePopupByPlayer[player]
+        if MapLib.ContainKey(upgradePopupCreatingByPlayer, player) && upgradePopupCreatingByPlayer[player] {
+            return
+        }
+        upgradePopupCreatingByPlayer[player] = true
+        wait WaitForNextFrame()
+        if !MapLib.ContainKey(upgradePopupCreatingByPlayer, player) || !upgradePopupCreatingByPlayer[player] || !MapLib.ContainKey(upgradeHubInsideByPlayer, player) || !upgradeHubInsideByPlayer[player] {
+            upgradePopupCreatingByPlayer[player] = false
+            return
+        }
+        var popup entity<CustomUI> = nil
+        if MapLib.ContainKey(upgradePopupByPlayer, player) {
+            popup = upgradePopupByPlayer[player]
+        }
         if popup == nil {
+            var createAttempt = 1
+            if MapLib.ContainKey(upgradePopupCreateAttemptsByPlayer, player) {
+                createAttempt = upgradePopupCreateAttemptsByPlayer[player] + 1
+            }
+            upgradePopupCreateAttemptsByPlayer[player] = createAttempt
             CreateCustomUIClient(out var createdPopup, EResUI.UpgradePopup)
             popup = createdPopup
             if popup == nil {
+                upgradePopupCreatingByPlayer[player] = false
                 return
             }
             upgradePopupByPlayer[player] = popup
             popup<CustomUI>.IsVisible = false
         }
         upgradePopupOpenByPlayer[player] = true
+        upgradePopupCreatingByPlayer[player] = false
+        if !MapLib.ContainKey(upgradeButtonByPlayer, player) || upgradeButtonByPlayer[player] == nil {
+            upgradePopupOpenByPlayer[player] = false
+            return
+        }
         upgradeButtonByPlayer[player]<CustomUI>.IsVisible = false
         popup<CustomUI>.IsVisible = true
         RefreshUpgradePopup(player)
@@ -256,12 +304,15 @@ graph UpgradeHUD {
     }
 
     func CloseUpgradePopup(player entity<Player>) {
-        if player == nil {
+        if !IsGlobalUpgradeContext() || player == nil {
             return
         }
         upgradePopupOpenByPlayer[player] = false
+        upgradePopupCreatingByPlayer[player] = false
         if MapLib.ContainKey(upgradePopupByPlayer, player) && upgradePopupByPlayer[player] != nil {
-            upgradePopupByPlayer[player]<CustomUI>.IsVisible = false
+            var popup = upgradePopupByPlayer[player]
+            DestroyCustomUI(popup)
+            upgradePopupByPlayer[player] = nil
         }
         if MapLib.ContainKey(upgradeButtonByPlayer, player) && upgradeButtonByPlayer[player] != nil {
             upgradeButtonByPlayer[player]<CustomUI>.IsVisible = MapLib.ContainKey(upgradeHubInsideByPlayer, player) && upgradeHubInsideByPlayer[player]
@@ -308,6 +359,11 @@ graph UpgradeHUD {
             start InitUpgradeUI(player)
             return
         }
+        if !MapLib.ContainKey(upgradeButtonByPlayer, player) || upgradeButtonByPlayer[player] == nil {
+            upgradeReadyByPlayer[player] = false
+            start InitUpgradeUI(player)
+            return
+        }
         if !MapLib.ContainKey(upgradePopupOpenByPlayer, player) || !upgradePopupOpenByPlayer[player] {
             upgradeButtonByPlayer[player]<CustomUI>.IsVisible = true
         }
@@ -315,18 +371,24 @@ graph UpgradeHUD {
     }
 
     event OnUpgradeUIAction(targetPlayer entity<Player>, action int) {
+        if !IsGlobalUpgradeContext() {
+            return
+        }
         var player = targetPlayer
         if player == nil || player != GetLocalPlayer() {
             return
         }
         if action == 0 {
-            OpenUpgradePopup(player)
+            start OpenUpgradePopup(player)
         } else if action == 1 {
             CloseUpgradePopup(player)
         }
     }
 
     event OnUpgradeUIRefresh(targetPlayer entity<Player>, speedLevel int, capacityLevel int, available bool, message string) {
+        if !IsGlobalUpgradeContext() {
+            return
+        }
         var player = targetPlayer
         if player == nil || player != GetLocalPlayer() {
             return

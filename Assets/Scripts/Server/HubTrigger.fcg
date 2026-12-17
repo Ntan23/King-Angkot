@@ -10,6 +10,7 @@ import "./VehicleUpgrades.fcg" as Upgrades
 [platform_server]
 graph HubTrigger {
     playersInside Map<entity<Player>, int> = Map<entity<Player>, int>{}
+    visibilityByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
     vehiclesInside Map<entity<Entity>, bool> = Map<entity<Entity>, bool>{}
     vehicleDrivers Map<entity<Entity>, entity<Player>> = Map<entity<Entity>, entity<Player>>{}
 
@@ -17,6 +18,10 @@ graph HubTrigger {
         if player == nil {
             return
         }
+        if MapLib.ContainKey(visibilityByPlayer, player) && visibilityByPlayer[player] == isInside {
+            return
+        }
+        visibilityByPlayer[player] = isInside
         var params = List<object>{}
         ListLib.Append(params, player)
         ListLib.Append(params, isInside)
@@ -32,6 +37,12 @@ graph HubTrigger {
     event OnPlayerQuit(player entity<Player>) {
         if player != nil {
             Upgrades.LeaveHub(player)
+            if MapLib.ContainKey(playersInside, player) {
+                MapLib.Remove(playersInside, player)
+            }
+            if MapLib.ContainKey(visibilityByPlayer, player) {
+                MapLib.Remove(visibilityByPlayer, player)
+            }
         }
     }
 

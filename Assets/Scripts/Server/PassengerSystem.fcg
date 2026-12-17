@@ -35,12 +35,16 @@ graph PassengerSystem_Server {
     arrivalVehicles Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
     arrivalDrivers Map<int, entity<Player>> = Map<int, entity<Player>>{}
     nextArrival int = 0
-    terminalDetectionRadius float = 5.5
-    terminalDetectionHeight float = 3.5
+    // Terminal trigger collider is 1m per side under a 4x terminal root.
+    // BoxOverlap takes world-space half extents, so the authored 4m box is 2m per axis.
+    terminalDetectionHalfWidth float = 2.0
+    terminalDetectionHalfLength float = 2.0
+    terminalDetectionHalfHeight float = 2.0
     // Current passenger cap for this terminal
     maxWaitingPassengers int = 0
     // Set after the initial NPC wave and slot state are fully populated.
     isQueueInitialized bool = false
+    isQueueInitializing bool = false
 
     func GetVehicleDriver(vehicle entity<Entity>) entity<Player> {
         if vehicle == nil {
@@ -149,10 +153,19 @@ graph PassengerSystem_Server {
         if vehicle == nil || !HasComponent(vehicle, typeof(Transform)) || !HasComponent(thisEntity, typeof(Transform)) {
             return false
         }
-        var offset = vehicle<Transform>.Position - thisEntity<Transform>.Position
-        return MathLib.Abs(offset.X) <= terminalDetectionRadius + tolerance &&
-            MathLib.Abs(offset.Z) <= terminalDetectionRadius + tolerance &&
-            MathLib.Abs(offset.Y) <= terminalDetectionHeight + tolerance
+        PhysicsLib.BoxOverlap(
+            Vector3{terminalDetectionHalfWidth + tolerance, terminalDetectionHalfHeight + tolerance, terminalDetectionHalfLength + tolerance},
+            thisEntity<Transform>.Position,
+            thisEntity<Transform>.Rotation,
+            List<int>{},
+            true,
+            out var overlappingEntities)
+        for overlapIndex, overlapEntity in overlappingEntities {
+            if ResolveVehicleEntity(overlapEntity) == vehicle {
+                return true
+            }
+        }
+        return false
     }
 
     func IsValidActiveRouteVehicle(vehicle entity<Entity>, driver entity<Player>) bool {
@@ -165,8 +178,11 @@ graph PassengerSystem_Server {
         return true
     }
 
-    func TrackVehicleAtThisTerminal(vehicle entity<Entity>, driver entity<Player>) {
-        if !isQueueInitialized || !IsValidActiveRouteVehicle(vehicle, driver) || !IsVehicleInsideTerminal(vehicle, 0.0) {
+    func TrackVehicleAtThisTerminal(vehicle entity<Entity>, driver entity<Player>, overlapConfirmed bool) {
+        if !isQueueInitialized || !IsValidActiveRouteVehicle(vehicle, driver) {
+            return
+        }
+        if !overlapConfirmed && !IsVehicleInsideTerminal(vehicle, 0.0) {
             return
         }
         StartVehicleAtTerminal(vehicle, driver, ResolveRouteId(), ResolveTerminalId())
@@ -179,7 +195,7 @@ graph PassengerSystem_Server {
         if !IsValidActiveRouteVehicle(vehicle, driver) {
             return
         }
-        TrackVehicleAtThisTerminal(vehicle, driver)
+        TrackVehicleAtThisTerminal(vehicle, driver, false)
     }
 
     event OnAngkotLeft(driver entity<Player>, vehicle entity<Entity>) {
@@ -197,6 +213,14 @@ graph PassengerSystem_Server {
     }
 
     event OnFixedUpdate() {
+        // Keep startup initialization independent of trigger entry and recover
+        // if OnGameStart ran before this terminal's route/points were ready.
+        if !isQueueInitialized {
+            if !isQueueInitializing {
+                start InitializeTerminalQueue()
+            }
+            return
+        }
         if !thisEntity<Entity>.ActiveInHierarchy || terminalId < 0 {
             return
         }
@@ -210,7 +234,13 @@ graph PassengerSystem_Server {
         // callbacks are not dependable. Poll a box around this stop and resolve child
         // colliders back to their vehicle root so custom and native vehicles share flow.
         var stopPosition = thisEntity<Transform>.Position
-        PhysicsLib.BoxOverlap(Vector3{terminalDetectionRadius, terminalDetectionHeight, terminalDetectionRadius}, stopPosition, Vector3{0.0, 0.0, 0.0}, List<int>{}, true, out var nearbyEntities)
+        PhysicsLib.BoxOverlap(
+            Vector3{terminalDetectionHalfWidth, terminalDetectionHalfHeight, terminalDetectionHalfLength},
+            stopPosition,
+            thisEntity<Transform>.Rotation,
+            List<int>{},
+            true,
+            out var nearbyEntities)
 
         for overlapIndex, overlapEntity in nearbyEntities {
             var vehicle = ResolveVehicleEntity(overlapEntity)
@@ -219,7 +249,7 @@ graph PassengerSystem_Server {
             }
             var driver = GetVehicleDriver(vehicle)
             if IsValidActiveRouteVehicle(vehicle, driver) {
-                TrackVehicleAtThisTerminal(vehicle, driver)
+                TrackVehicleAtThisTerminal(vehicle, driver, true)
             }
         }
 
@@ -233,7 +263,7 @@ graph PassengerSystem_Server {
             for overlapIndex, overlapEntity in nearbyEntities {
                 var vehicle = ResolveVehicleEntity(overlapEntity)
                 if vehicle != nil && HasComponent(vehicle, typeof(AngkotRide)) && GetVehicleDriver(vehicle) == activePlayer {
-                    TrackVehicleAtThisTerminal(vehicle, activePlayer)
+                    TrackVehicleAtThisTerminal(vehicle, activePlayer, true)
                 }
             }
         }
@@ -252,16 +282,29 @@ graph PassengerSystem_Server {
     }
 
     async func SendTerminalUpdatedEventToPlayerEvent(player entity<Entity>) {
-        if terminalId < 0 || player == nil {
+        if player == nil {
+            return
+        }
+        var requestingPlayer = player as entity<Player>
+        if requestingPlayer == nil {
+            return
+        }
+        // The client handshake can arrive before this terminal resolves its
+        // route/terminal IDs. Wait rather than dropping its only startup reply.
+        if !isQueueInitialized && !isQueueInitializing {
+            start InitializeTerminalQueue()
+        }
+        while !isQueueInitialized && thisEntity<Entity>.ActiveInHierarchy {
+            wait WaitForMillisecond(250)
+        }
+        if !isQueueInitialized || !thisEntity<Entity>.ActiveInHierarchy || GetPlayerActiveRouteId(requestingPlayer) != routeId {
             return
         }
         wait WaitForMillisecond(terminalId * 50)
-        var waitCount = 0
-        while !isQueueInitialized && thisEntity<Entity>.ActiveInHierarchy && waitCount < 120 {
-            wait WaitForMillisecond(100)
-            waitCount += 1
+        if !thisEntity<Entity>.ActiveInHierarchy {
+            return
         }
-        if !isQueueInitialized || !thisEntity<Entity>.ActiveInHierarchy {
+        if GetPlayerActiveRouteId(requestingPlayer) != routeId {
             return
         }
         var params = List<object>{}
@@ -290,7 +333,8 @@ graph PassengerSystem_Server {
         ListLib.Append(params, driver)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.currentPassengers)
         ListLib.Append(params, vehicle<AngkotVehicleStateLib.AngkotVehicleState>.maxPassengers)
-        ListLib.Append(params, SerializeDestinationCounts(vehicle, playerTerminalCount))
+        var destCsv = SerializeDestinationCounts(vehicle, playerTerminalCount)
+        ListLib.Append(params, destCsv)
         BroadcastCustomEvent(OnVehiclePassengerUpdated, PlatformType.Client, params)
     }
 
@@ -319,6 +363,9 @@ graph PassengerSystem_Server {
 
     // Respond to the client's ready handshake with this terminal's current count.
     event OnClientHUDReady(player entity<Entity>) {
+        if !isQueueInitialized {
+            start InitializeTerminalQueue()
+        }
         start SendTerminalUpdatedEventToPlayerEvent(player)
     }
 
@@ -436,6 +483,56 @@ graph PassengerSystem_Server {
         }
     }
 
+    async func InitializeTerminalQueue() {
+        if isQueueInitialized || isQueueInitializing {
+            return
+        }
+        isQueueInitializing = true
+        // Scene activation, route configuration, and waiting-point activation can
+        // complete after OnGameStart. Keep retrying at a capped cadence instead
+        // of abandoning this terminal after a fixed startup window.
+        var retryDelayMilliseconds = 250
+        while !isQueueInitialized {
+            if thisEntity<Entity>.ActiveInHierarchy {
+                routeId = ResolveRouteId()
+                if routeId >= 0 {
+                    terminalCount = GetRouteTerminalCount(routeId)
+                    terminalId = ResolveTerminalId()
+                    if terminalId >= 0 && terminalId < terminalCount {
+                        SetupWaitingPoints()
+                        if ListLib.Length(waitingPoints) > 0 {
+                            maxWaitingPassengers = GetRandomWaitingPassengerCount()
+                            if maxWaitingPassengers > 0 {
+                                ResetWaitingSlots(maxWaitingPassengers)
+                                isQueueInitialized = true
+                                BroadcastTerminalUpdatedEvent()
+                                start MaintainWaitingPassengers()
+                            }
+                        }
+                    }
+                }
+            }
+            if !isQueueInitialized {
+                wait WaitForMillisecond(retryDelayMilliseconds)
+                if retryDelayMilliseconds < 1000 {
+                    retryDelayMilliseconds += 250
+                }
+            }
+        }
+        isQueueInitializing = false
+    }
+
+    func GetRandomWaitingPassengerCount() int {
+        var availableCapacity = ListLib.Length(waitingPoints)
+        if availableCapacity > 4 {
+            availableCapacity = 4
+        }
+        if availableCapacity < 1 {
+            return 0
+        }
+        return MathLib.RandomInt(1, availableCapacity + 1)
+    }
+
     func ReadDestinationCountFromCsv(destCsv string, destinationId int) int {
         if destinationId < 0 {
             return 0
@@ -474,6 +571,9 @@ graph PassengerSystem_Server {
         var count = requiredCount
         if count < 0 {
             count = 0
+        }
+        if count > queueRouteStride {
+            count = queueRouteStride
         }
         var normalized = ""
         var i = 0
@@ -624,7 +724,7 @@ graph PassengerSystem_Server {
         return driver != nil && driver == arrivalDrivers[generation] && GetPlayerActiveRouteId(driver) == routeId &&
             vehicle<AngkotVehicleStateLib.AngkotVehicleState>.passengerRouteId == routeId &&
             vehicle<AngkotVehicleStateLib.AngkotVehicleState>.activeTerminalId == currentTerminalId &&
-            IsVehicleInsideTerminal(vehicle, 0.5)
+            IsVehicleInsideTerminal(vehicle, 0.1)
     }
 
     func ReleaseReservations(token int) {
@@ -641,11 +741,10 @@ graph PassengerSystem_Server {
         }
     }
 
-    // After the terminal is empty, roll and spawn the next passenger wave.
+    // Refill an empty terminal after a short cooldown; never replace a live queue.
     async func MaintainWaitingPassengers() {
         while true {
-            var intervalMilliseconds = MathLib.RandomInt(15000, 20001)
-            wait WaitForMillisecond(intervalMilliseconds)
+            wait WaitForMillisecond(3000)
             if !thisEntity<Entity>.ActiveInHierarchy {
                 continue
             }
@@ -659,7 +758,10 @@ graph PassengerSystem_Server {
                 continue
             }
 
-            maxWaitingPassengers = MathLib.RandomInt(0, ListLib.Length(waitingPoints) + 1)
+            maxWaitingPassengers = GetRandomWaitingPassengerCount()
+            if maxWaitingPassengers < 1 {
+                continue
+            }
             ResetWaitingSlots(maxWaitingPassengers)
             LogInfo("Angkot waiting passenger wave queued at terminal " + ConvertLib.ToString(terminalId + 1))
             BroadcastTerminalUpdatedEvent()
@@ -680,7 +782,7 @@ graph PassengerSystem_Server {
             ListLib.Append(stopParams, driver)
             ListLib.Append(stopParams, currentTerminalId)
             // RouteSystem owns route progression and route completion rewards.
-            BroadcastCustomEvent(OnTerminalStopProcessed, PlatformType.Server, stopParams)
+        BroadcastCustomEvent(OnTerminalStopProcessed, PlatformType.Server, stopParams)
         }
 
         var hasDropOffVisuals bool = false
@@ -767,29 +869,7 @@ graph PassengerSystem_Server {
     }
 
     event OnGameStart() {
-        if !thisEntity<Entity>.ActiveInHierarchy {
-            return
-        }
-        routeId = ResolveRouteId()
-        if routeId < 0 {
-            return
-        }
-        terminalCount = GetRouteTerminalCount(routeId)
-        terminalId = ResolveTerminalId()
-        if terminalId < 0 || terminalId >= terminalCount {
-            return
-        }
-        SetupWaitingPoints()
-        if ListLib.Length(waitingPoints) == 0 {
-            return
-        }
-        maxWaitingPassengers = MathLib.RandomInt(0, ListLib.Length(waitingPoints) + 1)
-        ResetWaitingSlots(maxWaitingPassengers)
-        LogInfo("Angkot initial waiting passenger queue initialized at terminal " + ConvertLib.ToString(terminalId))
-        // Publish only after the initial server queue count is populated.
-        isQueueInitialized = true
-        BroadcastTerminalUpdatedEvent()
-        start MaintainWaitingPassengers()
+        start InitializeTerminalQueue()
     }
 
     // Starts the unload/board loop when a vehicle with an active driver enters the trigger
@@ -810,12 +890,12 @@ graph PassengerSystem_Server {
         if driver == nil || !IsValidActiveRouteVehicle(vehicle, driver) {
             return
         }
-        TrackVehicleAtThisTerminal(vehicle, driver)
+        TrackVehicleAtThisTerminal(vehicle, driver, false)
     }
 
     event OnTriggerLeave(target entity<Entity>) {
         var vehicle = ResolveVehicleEntity(target)
-        if vehicle != nil && !IsVehicleInsideTerminal(vehicle, 0.5) {
+        if vehicle != nil && !IsVehicleInsideTerminal(vehicle, 0.1) {
             EndArrival(FindArrival(vehicle))
         }
     }

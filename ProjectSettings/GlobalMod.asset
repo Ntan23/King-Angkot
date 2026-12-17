@@ -65,14 +65,6 @@
       "fileType": "ugcscript"
     },
     {
-      "fileId": "nkho30dbvb-mx77tntn-lk7isp5akr",
-      "filePath": "Assets\\Scripts\\Client\\PassengersHUD.fcg",
-      "_tag": {
-        "type": "GFileRefer"
-      },
-      "fileType": "ugcscript"
-    },
-    {
       "fileId": "vxd5yw1qhnb-mxcogrti-yf8myfrq0ho",
       "filePath": "Assets\\Scripts\\Client\\PlayerStatsHUD.fcg",
       "_tag": {
@@ -83,6 +75,14 @@
     {
       "fileId": "xifye8kvr2f-mxio34sh-aujp7gsxy46",
       "filePath": "Assets\\Scripts\\Client\\ChooseRouteHUD.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    },
+    {
+      "fileId": "nkho30dbvb-mx77tntn-lk7isp5akr",
+      "filePath": "Assets\\Scripts\\Client\\PassengersHUD.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
@@ -124,4 +124,4 @@
   "_entityName": "Global模组",
   "showSwitch": false
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

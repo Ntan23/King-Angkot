@@ -32,7 +32,7 @@
           "position": {
             "x": -0.07328128814697266,
             "y": -1.2404727935791016,
-            "z": 0.5111621618270874
+            "z": 0.35
           },
           "scale": {
             "x": 1,
@@ -76,8 +76,8 @@
               "isTrigger": false,
               "position": {
                 "x": 0,
-                "y": 0,
-                "z": 0
+                "y": -4.76837158203125e-7,
+                "z": 4.172325134277344e-7
               },
               "rotation": {
                 "x": 0,
@@ -636,7 +636,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 95,
+          "tempIndex": 60,
           "itemID": 224,
           "seParent": null,
           "ecaScripts": [
@@ -749,7 +749,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 96,
+          "tempIndex": 61,
           "itemID": 222,
           "seParent": null,
           "ecaScripts": [
@@ -854,7 +854,7 @@
           "children": [],
           "prefabVariant": null,
           "activeValue": {
-            "selfValue": true,
+            "selfValue": false,
             "valueTag": "activeValue"
           },
           "unlockedValue": {
@@ -1137,4 +1137,4 @@
   "HintCraftlandCombineMesh": false,
   "discriminator": "ISceneLike"
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

@@ -15,9 +15,8 @@ graph PassengersHUD {
     hudUI entity<CustomUI> = nil
     isInitializingHUD bool = false
     isHUDReady bool = false
-    hudAwakeDiagnosticLogged bool = false
-    hudCreateDiagnosticLogged bool = false
     hasSentHUDReady bool = false
+    lastTerminalCountsRouteId int = -2
 
     pendingTerminalCounts List<int> = List<int>{}
     hasPendingVehicleUpdate bool = false
@@ -36,7 +35,7 @@ graph PassengersHUD {
     terminalWaitingTexts List<entity<UIWidgetLabel>> = List<entity<UIWidgetLabel>>{}
     terminalDropTexts List<entity<UIWidgetLabel>> = List<entity<UIWidgetLabel>>{}
     terminalNameTexts List<entity<UIWidgetLabel>> = List<entity<UIWidgetLabel>>{}
-    terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"}
+    terminalLetters List<string> = List<string>{"A", "B", "C", "D", "E", "F", "G", "H"}
 
     activeRouteId int = -1
     activeTerminalCount int = 0
@@ -263,6 +262,11 @@ graph PassengersHUD {
         if localPlayer == nil {
             return
         }
+        var requestedRouteId = GetLocalActiveRouteId()
+        if requestedRouteId == lastTerminalCountsRouteId {
+            return
+        }
+        lastTerminalCountsRouteId = requestedRouteId
         var params = List<object>{}
         ListLib.Append(params, localPlayer)
         BroadcastCustomEvent(OnClientHUDReady, PlatformType.Server, params)
@@ -319,19 +323,13 @@ graph PassengersHUD {
             isInitializingHUD = false
             return
         }
+        // Defer the 42-widget HUD tree so it does not compete with scene startup spawns.
+        wait WaitForNextFrame()
         attempts = 0
         while hudUI == nil && attempts < 30 {
             CreateCustomUIClient(out var createdHUD, EResUI.PassengerHUD)
             hudUI = createdHUD
             attempts += 1
-            if !hudCreateDiagnosticLogged {
-                if hudUI != nil {
-                    LogInfo("[HUDInitDiag] PassengersHUD.CreateCustomUIClient succeeded")
-                } else {
-                    LogInfo("[HUDInitDiag] PassengersHUD.CreateCustomUIClient returned nil")
-                }
-                hudCreateDiagnosticLogged = true
-            }
             if hudUI == nil {
                 wait WaitForMillisecond(100)
             }
@@ -389,26 +387,6 @@ graph PassengersHUD {
             GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalHNameText) as entity<UIWidgetLabel>,
             GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalHWaitingAmount) as entity<UIWidgetLabel>,
             GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalHDropAmount) as entity<UIWidgetLabel>)
-        AddTerminalRow(
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalIInfoText) as entity<UIWidget>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalINameText) as entity<UIWidgetLabel>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalIWaitingAmount) as entity<UIWidgetLabel>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalIDropAmount) as entity<UIWidgetLabel>)
-        AddTerminalRow(
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalJInfoText) as entity<UIWidget>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalJNameText) as entity<UIWidgetLabel>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalJWaitingAmount) as entity<UIWidgetLabel>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalJDropAmount) as entity<UIWidgetLabel>)
-        AddTerminalRow(
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalKInfoText) as entity<UIWidget>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalKNameText) as entity<UIWidgetLabel>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalKWaitingAmount) as entity<UIWidgetLabel>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalKDropAmount) as entity<UIWidgetLabel>)
-        AddTerminalRow(
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalLInfoText) as entity<UIWidget>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalLNameText) as entity<UIWidgetLabel>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalLWaitingAmount) as entity<UIWidgetLabel>,
-            GetCustomUIWidget(hudUI, EResUIPassengerHUD.TerminalLDropAmount) as entity<UIWidgetLabel>)
 
         SetLabel(passengerAmountText, "0/" + ConvertLib.ToString(pendingMaxPassengers), ColorGet(255, 255, 255))
         isHUDReady = true
@@ -431,14 +409,6 @@ graph PassengersHUD {
     }
 
     async func RefreshAfterRouteReplication(expectedRouteId int) {
-        if !isHUDReady {
-            start InitHUD()
-            var initWaitCount = 0
-            while !isHUDReady && initWaitCount < 100 {
-                wait WaitForMillisecond(100)
-                initWaitCount += 1
-            }
-        }
         var waitCount = 0
         while waitCount < 30 && GetLocalActiveRouteId() != expectedRouteId {
             wait WaitForMillisecond(100)
@@ -446,32 +416,65 @@ graph PassengersHUD {
         }
         var currentRouteId = GetLocalActiveRouteId()
         if currentRouteId >= 0 {
-            UpdateRouteTerminalNames(currentRouteId, GetRouteTerminalCount(currentRouteId))
             RequestTerminalCounts()
+            if isHUDReady {
+                UpdateRouteTerminalNames(currentRouteId, GetRouteTerminalCount(currentRouteId))
+            }
         }
+    }
+
+    async func HandleRouteUpdated(targetPlayer entity<Player>, routeId int) {
+        var waitCount = 0
+        while localPlayer == nil && waitCount < 50 {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+                waitCount += 1
+            }
+        }
+        if localPlayer == nil || targetPlayer != localPlayer {
+            return
+        }
+        start RefreshAfterRouteReplication(routeId)
+    }
+
+    async func RefreshAfterVehicleEntry(targetPlayer entity<Player>) {
+        var waitCount = 0
+        while localPlayer == nil && waitCount < 50 {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+                waitCount += 1
+            }
+        }
+        if localPlayer == nil || targetPlayer != localPlayer {
+            return
+        }
+        waitCount = 0
+        while localPlayer != nil && !HasComponent(localPlayer, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) && waitCount < 50 {
+            wait WaitForMillisecond(100)
+            waitCount += 1
+        }
+        var routeId = GetLocalActiveRouteId()
+        if routeId < 0 {
+            return
+        }
+        lastTerminalCountsRouteId = -2
+        start RefreshAfterRouteReplication(routeId)
     }
 
     event OnAwake() {
-        if !hudAwakeDiagnosticLogged {
-            LogInfo("[HUDInitDiag] PassengersHUD.OnAwake executed")
-            hudAwakeDiagnosticLogged = true
-        }
-        start InitHUD()
+        SendHUDReady()
     }
 
     event OnGameStart() {
-        start InitHUD()
+        SendHUDReady()
     }
 
     event OnTerminalUpdated(queueTerminalId int, waitingCount int) {
         SetPendingTerminalCount(queueTerminalId, waitingCount)
         var currentRouteId = GetLocalActiveRouteId()
-        if currentRouteId >= 0 {
-        }
         if !isHUDReady {
-            if !isInitializingHUD {
-                start InitHUD()
-            }
             return
         }
         var localRouteId = GetLocalActiveRouteId()
@@ -505,10 +508,25 @@ graph PassengersHUD {
     }
 
     event OnPassengerHUDVisibilityChanged(targetPlayer entity<Player>, isVisible bool) {
-        if targetPlayer != GetLocalPlayer() {
+        start HandlePassengerHUDVisibilityChanged(targetPlayer, isVisible)
+    }
+
+    async func HandlePassengerHUDVisibilityChanged(targetPlayer entity<Player>, isVisible bool) {
+        var waitCount = 0
+        while localPlayer == nil && waitCount < 50 {
+            localPlayer = GetLocalPlayer()
+            if localPlayer == nil {
+                wait WaitForMillisecond(100)
+                waitCount += 1
+            }
+        }
+        if localPlayer == nil || targetPlayer != localPlayer {
             return
         }
         start ApplyHUDVisibility(isVisible)
+        if isVisible {
+            start RefreshAfterVehicleEntry(targetPlayer)
+        }
     }
 
     event OnUpdate() {
@@ -528,9 +546,6 @@ graph PassengersHUD {
     }
 
     event OnRouteUpdated(targetPlayer entity<Player>, routeId int) {
-        if targetPlayer != GetLocalPlayer() {
-            return
-        }
-        start RefreshAfterRouteReplication(routeId)
+        start HandleRouteUpdated(targetPlayer, routeId)
     }
 }
