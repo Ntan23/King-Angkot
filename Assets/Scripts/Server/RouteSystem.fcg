@@ -7,7 +7,7 @@ import "Convert.fcc" as ConvertLib
 import "EditorGenLib.fcc" as EditorLib
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
 import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
-import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
+import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as PlayerRuntimeDataLib
 
 [platform_server]
 graph RouteSystem {
@@ -72,12 +72,12 @@ graph RouteSystem {
             }
             player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
         }
-        if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
-            AddComponent(player, typeof(PlayerFameLib.PlayerFame), out var fameAdded)
+        if !HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) {
+            AddComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData), out var fameAdded)
             if !fameAdded {
                 return
             }
-            player<PlayerFameLib.PlayerFame>.Fame = 0
+            player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame = 0
         }
     }
 
@@ -102,12 +102,12 @@ graph RouteSystem {
     }
 
     func BroadcastPlayerFame(player entity<Player>) {
-        if player == nil || !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+        if player == nil || !HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) {
             return
         }
         var params = List<object>{}
         ListLib.Append(params, player)
-        ListLib.Append(params, player<PlayerFameLib.PlayerFame>.Fame)
+        ListLib.Append(params, player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame)
         BroadcastCustomEvent(OnFameUpdated, PlatformType.Client, params)
     }
 
@@ -234,7 +234,7 @@ graph RouteSystem {
         if fame > 0 {
             pendingFame += fame
         }
-        if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) || !player<PlayerFameLib.PlayerFame>.balancesReady {
+        if !HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) || !player<PlayerRuntimeDataLib.PlayerRuntimeData>.balancesReady {
             return
         }
         if pendingMoney == 0 && pendingFame == 0 {
@@ -246,7 +246,7 @@ graph RouteSystem {
             return
         }
         var balance = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
-        var currentFame = player<PlayerFameLib.PlayerFame>.Fame
+        var currentFame = player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame
         if pendingMoney > 1000000000.0 - balance || pendingFame > 1000000000 - currentFame {
             LogWarning("Angkot reward exceeds supported balance, held for recovery")
             return
@@ -254,10 +254,10 @@ graph RouteSystem {
         if pendingMoney > 0 {
             EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, pendingMoney)
         }
-        player<PlayerFameLib.PlayerFame>.Fame = currentFame + pendingFame
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame = currentFame + pendingFame
         pendingMoney = 0
         pendingFame = 0
-        player<PlayerFameLib.PlayerFame>.rewardRevision += 1
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.rewardRevision += 1
         BroadcastMoneyBalance(player, wallet)
         BroadcastPlayerFame(player)
     }
@@ -322,11 +322,11 @@ graph RouteSystem {
         if selectedRoute == nil || !HasComponent(selectedRoute, typeof(RouteConfigLib.RouteConfig)) {
             return
         }
-        if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+        if !HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) {
             return
         }
         var requiredFame = selectedRoute<RouteConfigLib.RouteConfig>.UnlockFame as int
-        if player<PlayerFameLib.PlayerFame>.Fame < requiredFame {
+        if player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame < requiredFame {
             return
         }
         var previousRouteId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int

@@ -8,7 +8,7 @@ import "Map.fcc" as MapLib
 import "EditorGenLib.fcc" as EditorLib
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
 import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
-import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
+import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as PlayerRuntimeDataLib
 
 [platform_client]
 graph ChooseRouteHUD {
@@ -99,10 +99,10 @@ graph ChooseRouteHUD {
     }
 
     func GetPlayerFame(player entity<Player>) int {
-        if player == nil || !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+        if player == nil || !HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) {
             return 0
         }
-        return player<PlayerFameLib.PlayerFame>.Fame as int
+        return player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame as int
     }
 
     func RefreshRouteSelectionState(player entity<Player>) {

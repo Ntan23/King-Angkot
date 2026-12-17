@@ -6,7 +6,7 @@ import "Strings.fcc" as StringsLib
 import "Convert.fcc" as ConvertLib
 import "List.fcc" as ListLib
 import "EditorGenLib.fcc" as EditorLib
-import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
+import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as PlayerRuntimeDataLib
 
 [platform_server]
 graph PlayerSaveLoadSystem {
@@ -185,8 +185,8 @@ graph PlayerSaveLoadSystem {
             LogWarning("Angkot invalid PlayerData or unsupported version, writes blocked")
             return false
         }
-        if !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
-            AddComponent(player, typeof(PlayerFameLib.PlayerFame), out var added)
+        if !HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) {
+            AddComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData), out var added)
             if !added {
                 return false
             }
@@ -215,11 +215,11 @@ graph PlayerSaveLoadSystem {
                 return false
             }
         }
-        player<PlayerFameLib.PlayerFame>.Fame = loadedFame
-        player<PlayerFameLib.PlayerFame>.speedLevel = loadedSpeed
-        player<PlayerFameLib.PlayerFame>.capacityLevel = loadedCapacity
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame = loadedFame
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel = loadedSpeed
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel = loadedCapacity
         isDataLoaded = true
-        player<PlayerFameLib.PlayerFame>.balancesReady = true
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.balancesReady = true
         SendFameHUDUpdateEvent(player, loadedFame)
         SendMoneyHUDUpdateEvent(player, balance)
         BroadcastCustomEvent(OnAngkotBalancesLoaded, PlatformType.Server, List<object>{player})
@@ -265,10 +265,10 @@ graph PlayerSaveLoadSystem {
 
     async func SavePlayerData() {
         var player = thisEntity as entity<Player>
-        if !isDataLoaded || player == nil || !HasComponent(player, typeof(PlayerFameLib.PlayerFame)) {
+        if !isDataLoaded || player == nil || !HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) {
             return
         }
-        if savedRevision != player<PlayerFameLib.PlayerFame>.rewardRevision {
+        if savedRevision != player<PlayerRuntimeDataLib.PlayerRuntimeData>.rewardRevision {
             dirty = true
         }
         if !dirty || isSavingData {
@@ -277,11 +277,11 @@ graph PlayerSaveLoadSystem {
         isSavingData = true
         var failures = 0
         while dirty && failures < 3 && player != nil {
-            var revision = player<PlayerFameLib.PlayerFame>.rewardRevision
-            var fame = player<PlayerFameLib.PlayerFame>.Fame
+            var revision = player<PlayerRuntimeDataLib.PlayerRuntimeData>.rewardRevision
+            var fame = player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame
             var jsonData = "{\"Version\":2,\"Fame\":" + ConvertLib.ToString(fame)
-            jsonData = jsonData + ",\"SpeedLevel\":" + ConvertLib.ToString(player<PlayerFameLib.PlayerFame>.speedLevel)
-            jsonData = jsonData + ",\"CapacityLevel\":" + ConvertLib.ToString(player<PlayerFameLib.PlayerFame>.capacityLevel)
+            jsonData = jsonData + ",\"SpeedLevel\":" + ConvertLib.ToString(player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel)
+            jsonData = jsonData + ",\"CapacityLevel\":" + ConvertLib.ToString(player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel)
             if saveMoneyManually {
                 EconomyLib.GetWallet(player as entity, out var walletExists, out var wallet)
                 if !walletExists || wallet == nil {
@@ -299,7 +299,7 @@ graph PlayerSaveLoadSystem {
             wait DatabaseLib.WriteToDataStoreV2("PlayerData", player<Player>.UserUID, "Data", jsonData, "", out var writeStatus)
             if writeStatus == StdLib.StatusCode.NoError {
                 savedRevision = revision
-                dirty = player != nil && savedRevision != player<PlayerFameLib.PlayerFame>.rewardRevision
+                dirty = player != nil && savedRevision != player<PlayerRuntimeDataLib.PlayerRuntimeData>.rewardRevision
                 failures = 0
             } else {
                 failures += 1

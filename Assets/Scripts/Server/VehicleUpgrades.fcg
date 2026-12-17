@@ -3,7 +3,7 @@ import "EditorGenLib.fcc" as EditorLib
 import "Player.fcc" as PlayerLib
 import "Economy.fcc" as EconomyLib
 import "Map.fcc" as MapLib
-import "../../../Assets/Scripts/PlayerFame.fcc" as PlayerFameLib
+import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as PlayerRuntimeDataLib
 import "../../../Assets/Scripts/AngkotVehicleState.fcc" as VehicleState
 import "../../../Assets/Scripts/UpgradeUIEvents.fcc" as UpgradeEvents
 
@@ -12,14 +12,14 @@ static graph VehicleUpgrades {
     hubInsideByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
 
     func Ready(player entity<Player>) bool {
-        return player != nil && HasComponent(player, typeof(PlayerFameLib.PlayerFame)) && player<PlayerFameLib.PlayerFame>.balancesReady
+        return player != nil && HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) && player<PlayerRuntimeDataLib.PlayerRuntimeData>.balancesReady
     }
 
     func SpeedLevel(player entity<Player>) int {
         if !Ready(player) {
             return 0
         }
-        return player<PlayerFameLib.PlayerFame>.speedLevel as int
+        return player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel as int
     }
 
     func Seats(level int) int {
@@ -30,7 +30,7 @@ static graph VehicleUpgrades {
         if !Ready(player) {
             return Seats(0)
         }
-        return Seats(player<PlayerFameLib.PlayerFame>.capacityLevel)
+        return Seats(player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel)
     }
 
     func ApplyCapacity(player entity<Player>, vehicle entity<Entity>) {
@@ -76,7 +76,7 @@ static graph VehicleUpgrades {
         var speedLevel = SpeedLevel(player)
         var capacityLevel = 0
         if Ready(player) {
-            capacityLevel = player<PlayerFameLib.PlayerFame>.capacityLevel as int
+            capacityLevel = player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel as int
         }
         BroadcastCustomEvent(OnUpgradeUIRefresh, PlatformType.Client, List<object>{player, speedLevel, capacityLevel, available, message})
     }
@@ -104,7 +104,7 @@ static graph VehicleUpgrades {
             RefreshClient(player, "Player data is still loading")
             return
         }
-        var level = player<PlayerFameLib.PlayerFame>.capacityLevel as int
+        var level = player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel as int
         if upgradeType == 0 {
             level = SpeedLevel(player)
         }
@@ -135,12 +135,12 @@ static graph VehicleUpgrades {
         }
         var message = "Max passengers increased"
         if upgradeType == 0 {
-            player<PlayerFameLib.PlayerFame>.speedLevel = level + 1
+            player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel = level + 1
             message = "Speed and acceleration increased"
         } else {
-            player<PlayerFameLib.PlayerFame>.capacityLevel = level + 1
+            player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel = level + 1
         }
-        player<PlayerFameLib.PlayerFame>.rewardRevision += 1
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.rewardRevision += 1
         BroadcastCustomEvent(OnMoneyBalanceUpdated, PlatformType.Client, List<object>{player, remaining})
         BroadcastCustomEvent(OnAngkotUpgradePurchased, PlatformType.Server, List<object>{player})
         RefreshClient(player, message)
