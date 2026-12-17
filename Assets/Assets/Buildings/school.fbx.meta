@@ -1,0 +1,62 @@
+{
+  "fileId": "cju4br4c1zj-mxrazidn-sdirfgz3nci",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_8f51da03_6d34_4312_b227_44c719acdf22.~@FFFUB",
+        "MeshName": "tripo_8f51da03_6d34_4312_b227_44c719acdf22",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "school",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Material_tripo_8f51da03_6d34_4312_b227_44c719acdf22"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_8f51da03_6d34_4312_b227_44c719acdf22",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "cju4br4c1zj-mxrazidn-sdirfgz3nci-tripo_8f51da03_6d34_4312_b227_44c719acdf22.~@FFFUB": 0
+  }
+}

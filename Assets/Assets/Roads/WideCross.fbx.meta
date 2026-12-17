@@ -1,0 +1,82 @@
+{
+  "fileId": "7plqo7ezsl7-mxr997pn-26gzoqm3947",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Plane.001.~@FFFUB",
+        "MeshName": "Plane.001",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "WideCross",
+      "ImportSucceeded": true,
+      "MaterialCount": 5,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Asphalt.001"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Gras.001"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "ConcreteWall.001"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Sidewalk.001"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "LinesWhite.001"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Plane.001",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Transform": {
+            "Position": [
+              88.0555,
+              -3.63798e-14,
+              -151.645
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "7plqo7ezsl7-mxr997pn-26gzoqm3947-Plane.001.~@FFFUB": 3
+  }
+}

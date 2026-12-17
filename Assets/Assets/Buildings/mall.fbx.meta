@@ -1,0 +1,62 @@
+{
+  "fileId": "px3kom47ql-mxrdgom2-rcpc4wrp01i",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_a6bdb5d7-4d14-42c2-bdc7-d254ea651034.~@FFFUB",
+        "MeshName": "tripo_node_a6bdb5d7-4d14-42c2-bdc7-d254ea651034",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "mall",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Material_tripo_node_a6bdb5d7-4d14-42c2-bdc7-d254ea651034"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_a6bdb5d7-4d14-42c2-bdc7-d254ea651034",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "px3kom47ql-mxrdgom2-rcpc4wrp01i-tripo_node_a6bdb5d7-4d14-42c2-bdc7-d254ea651034.~@FFFUB": 0
+  }
+}

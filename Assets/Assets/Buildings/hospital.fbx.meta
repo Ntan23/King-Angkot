@@ -1,0 +1,62 @@
+{
+  "fileId": "li8qbpole3d-mxrbrjfx-5oycijpwxip",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_b8425710-f14b-4a77-a0e7-4be1584d8aba.~@FFFUB",
+        "MeshName": "tripo_node_b8425710-f14b-4a77-a0e7-4be1584d8aba",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "hospital",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Material_tripo_node_b8425710-f14b-4a77-a0e7-4be1584d8aba"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_b8425710-f14b-4a77-a0e7-4be1584d8aba",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "li8qbpole3d-mxrbrjfx-5oycijpwxip-tripo_node_b8425710-f14b-4a77-a0e7-4be1584d8aba.~@FFFUB": 0
+  }
+}

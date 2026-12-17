@@ -6,7 +6,7 @@
     "Common": ""
   },
   "subDynamicResources": {},
-  "version": "1.6.4",
+  "version": "1.6.5",
   "manifest": {
     "Meshes": [
       {
@@ -41,7 +41,164 @@
       }
     ],
     "BoneInfos": [],
-    "Anims": []
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Futuristic_Car_1",
+      "ImportSucceeded": true,
+      "MaterialCount": 6,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color_Glossy"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Car_Color"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Car_Taillights"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "Car_Headlights"
+        },
+        {
+          "Index": 5,
+          "MaterialName": "Emissive"
+        }
+      ],
+      "MeshCount": 5,
+      "MeshDetail": [
+        {
+          "MeshName": "Futuristic_Car_1",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Futuristic_Car_1_Wheel_Front_Right",
+          "MaterialIndex": [
+            2,
+            5
+          ],
+          "Transform": {
+            "Position": [
+              1.03149,
+              -1.41045,
+              0.4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Futuristic_Car_1_Wheel_Rear_Right",
+          "MaterialIndex": [
+            2,
+            5
+          ],
+          "Transform": {
+            "Position": [
+              1.03149,
+              1.41043,
+              0.4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Futuristic_Car_1_Wheel_Rear_Left",
+          "MaterialIndex": [
+            2,
+            5
+          ],
+          "Transform": {
+            "Position": [
+              -1.03174,
+              1.41043,
+              0.4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Futuristic_Car_1_Wheel_Front_Left",
+          "MaterialIndex": [
+            2,
+            5
+          ],
+          "Transform": {
+            "Position": [
+              -1.03174,
+              -1.41045,
+              0.4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
   },
   "subColliderLOD": {
     "yhxel6485k-mxjt8zc3-ox8hfd6d6d-Futuristic_Car_1.~@FFFUB": 0,

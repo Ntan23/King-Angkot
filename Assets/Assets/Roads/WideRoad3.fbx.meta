@@ -1,0 +1,87 @@
+{
+  "fileId": "andavmuhkla-mxr8nq9r-mq5i4bwopjg",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Circle.694.~@FFFUB",
+        "MeshName": "Circle.694",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "WideRoad3",
+      "ImportSucceeded": true,
+      "MaterialCount": 6,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Sidewalk"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Asphalt"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Gras"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "ConcreteWall"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "LinesWhite"
+        },
+        {
+          "Index": 5,
+          "MaterialName": "Soil"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Circle.694",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "Transform": {
+            "Position": [
+              20.1547,
+              0.15,
+              -195.666
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "andavmuhkla-mxr8nq9r-mq5i4bwopjg-Circle.694.~@FFFUB": 3
+  }
+}

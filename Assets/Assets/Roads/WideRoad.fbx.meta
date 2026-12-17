@@ -1,0 +1,77 @@
+{
+  "fileId": "buy1gt0cmav-mxr83s7w-oev3lc0hc5",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Plane.578.~@FFFUB",
+        "MeshName": "Plane.578",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "WideRoad",
+      "ImportSucceeded": true,
+      "MaterialCount": 4,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Sidewalk"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Asphalt"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "LinesWhite"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "ConcreteWall"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Plane.578",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              41.5602,
+              0.17,
+              -90.6848
+            ],
+            "Rotation": [
+              -90,
+              180,
+              -1.15148e-12
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "buy1gt0cmav-mxr83s7w-oev3lc0hc5-Plane.578.~@FFFUB": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "fileId": "fyb92ton1fl-mxr83rt8-5schy2wymef",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Plane.558.~@FFFUB",
+        "MeshName": "Plane.558",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Turn",
+      "ImportSucceeded": true,
+      "MaterialCount": 4,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Asphalt"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Sidewalk"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "ConcreteWall"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "LinesWhite"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Plane.558",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              12.3831,
+              0.03,
+              -84.3642
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "fyb92ton1fl-mxr83rt8-5schy2wymef-Plane.558.~@FFFUB": 0
+  }
+}
