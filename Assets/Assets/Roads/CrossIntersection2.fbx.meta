@@ -1,0 +1,77 @@
+{
+  "fileId": "ntw0miq1c2j-mxsuls6r-50rxfs1mn6a",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Plane.002.~@FFFUB",
+        "MeshName": "Plane.002",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "CrossIntersection2",
+      "ImportSucceeded": true,
+      "MaterialCount": 4,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "ConcreteWall.001"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Sidewalk.001"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Asphalt.001"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "LinesWhite.001"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Plane.002",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              -54.4908,
+              0.04,
+              -109.052
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "ntw0miq1c2j-mxsuls6r-50rxfs1mn6a-Plane.002.~@FFFUB": 3
+  }
+}

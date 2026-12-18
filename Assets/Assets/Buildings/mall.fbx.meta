@@ -1,5 +1,5 @@
 {
-  "fileId": "px3kom47ql-mxrdgom2-rcpc4wrp01i",
+  "fileId": "b85n0lwi68u-mxsideyb-nl6l5ms6epj",
   "globalscale": 1,
   "enabletangent": false,
   "properties": {
@@ -42,7 +42,7 @@
               0
             ],
             "Rotation": [
-              0,
+              -0.00000432571,
               0,
               0
             ],
@@ -57,6 +57,6 @@
     }
   },
   "subColliderLOD": {
-    "px3kom47ql-mxrdgom2-rcpc4wrp01i-tripo_node_a6bdb5d7-4d14-42c2-bdc7-d254ea651034.~@FFFUB": 0
+    "b85n0lwi68u-mxsideyb-nl6l5ms6epj-tripo_node_a6bdb5d7-4d14-42c2-bdc7-d254ea651034.~@FFFUB": 0
   }
 }

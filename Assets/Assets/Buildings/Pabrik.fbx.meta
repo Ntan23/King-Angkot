@@ -1,5 +1,5 @@
 {
-  "fileId": "r6wcsz6ma6r-mxr8no7o-0li34xu4s0if",
+  "fileId": "1697i6pnaqp-mxsjsba8-dfhqbp7h3fl",
   "globalscale": 1,
   "enabletangent": false,
   "properties": {
@@ -10,8 +10,8 @@
   "manifest": {
     "Meshes": [
       {
-        "Name": "Plane.631.~@FFFUB",
-        "MeshName": "Plane.631",
+        "Name": "tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246.~@FFFUB",
+        "MeshName": "tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       }
@@ -19,52 +19,37 @@
     "BoneInfos": [],
     "Anims": [],
     "ManifestJSON": {
-      "FBXName": "CrossIntersection",
+      "FBXName": "Pabrik",
       "ImportSucceeded": true,
-      "MaterialCount": 4,
+      "MaterialCount": 1,
       "MaterialDetail": [
         {
           "Index": 0,
-          "MaterialName": "Sidewalk"
-        },
-        {
-          "Index": 1,
-          "MaterialName": "Asphalt"
-        },
-        {
-          "Index": 2,
-          "MaterialName": "ConcreteWall"
-        },
-        {
-          "Index": 3,
-          "MaterialName": "LinesWhite"
+          "MaterialName": "Material_tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246"
         }
       ],
       "MeshCount": 1,
       "MeshDetail": [
         {
-          "MeshName": "Plane.631",
+          "MeshName": "tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246",
           "MaterialIndex": [
-            0,
-            1,
-            2,
-            3
+            0
           ],
           "Transform": {
             "Position": [
-              -32.5346,
-              0.16,
-              -109.052
+              0,
+              0,
+              0
             ],
             "Rotation": [
-              -90,
+              0,
               0,
               0
             ],
             "Scale": [
-              100,
-              100,
-              100
+              1,
+              1,
+              1
             ]
           }
         }
@@ -72,6 +57,6 @@
     }
   },
   "subColliderLOD": {
-    "r6wcsz6ma6r-mxr8no7o-0li34xu4s0if-Plane.631.~@FFFUB": 3
+    "1697i6pnaqp-mxsjsba8-dfhqbp7h3fl-tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246.~@FFFUB": 0
   }
 }

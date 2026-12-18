@@ -1,5 +1,5 @@
 {
-  "fileId": "4sgaijd7wzi-mxr6fwck-gurqepuhubq",
+  "fileId": "nyvhei8yh0d-mxsux2ol-530cd8zyk1u",
   "globalscale": 1,
   "enabletangent": false,
   "properties": {
@@ -10,8 +10,8 @@
   "manifest": {
     "Meshes": [
       {
-        "Name": "Plane.581.~@FFFUB",
-        "MeshName": "Plane.581",
+        "Name": "Plane.004.~@FFFUB",
+        "MeshName": "Plane.004",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       }
@@ -19,31 +19,31 @@
     "BoneInfos": [],
     "Anims": [],
     "ManifestJSON": {
-      "FBXName": "tJunction",
+      "FBXName": "TJunction",
       "ImportSucceeded": true,
       "MaterialCount": 4,
       "MaterialDetail": [
         {
           "Index": 0,
-          "MaterialName": "ConcreteWall"
+          "MaterialName": "Sidewalk.002"
         },
         {
           "Index": 1,
-          "MaterialName": "Asphalt"
+          "MaterialName": "LinesWhite.002"
         },
         {
           "Index": 2,
-          "MaterialName": "Sidewalk"
+          "MaterialName": "ConcreteWall.002"
         },
         {
           "Index": 3,
-          "MaterialName": "LinesWhite"
+          "MaterialName": "Asphalt.002"
         }
       ],
       "MeshCount": 1,
       "MeshDetail": [
         {
-          "MeshName": "Plane.581",
+          "MeshName": "Plane.004",
           "MaterialIndex": [
             0,
             1,
@@ -53,13 +53,13 @@
           "Transform": {
             "Position": [
               42.3714,
-              0.0100002,
-              -58.6631
+              0.13,
+              -41.0124
             ],
             "Rotation": [
               -90,
-              -6.1342e-22,
-              0.00000500896
+              0,
+              0
             ],
             "Scale": [
               100,
@@ -72,6 +72,6 @@
     }
   },
   "subColliderLOD": {
-    "4sgaijd7wzi-mxr6fwck-gurqepuhubq-Plane.581.~@FFFUB": 3
+    "nyvhei8yh0d-mxsux2ol-530cd8zyk1u-Plane.004.~@FFFUB": 3
   }
 }

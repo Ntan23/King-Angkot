@@ -1,0 +1,62 @@
+{
+  "fileId": "z6d6mb840l8-mxsrhxwy-2boyggdx3pt",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_cc75cbb7-5ad1-4bc8-bc3b-ab1ed3468c27.~@FFFUB",
+        "MeshName": "tripo_node_cc75cbb7-5ad1-4bc8-bc3b-ab1ed3468c27",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "miniCoaster",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Material_tripo_node_cc75cbb7-5ad1-4bc8-bc3b-ab1ed3468c27"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_cc75cbb7-5ad1-4bc8-bc3b-ab1ed3468c27",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "z6d6mb840l8-mxsrhxwy-2boyggdx3pt-tripo_node_cc75cbb7-5ad1-4bc8-bc3b-ab1ed3468c27.~@FFFUB": 0
+  }
+}
