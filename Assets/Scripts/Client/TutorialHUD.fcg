@@ -1,0 +1,102 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "Hud.fcc" as HudLib
+import "Convert.fcc" as ConvertLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/TutorialEvents.fcc" as TutorialEvents
+
+[platform_client]
+graph TutorialHUD {
+    hud entity<CustomUI>
+    initializing bool = false
+    received bool = false
+    dismissed bool = false
+    displayed int = -1
+    rows List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUITutorialHUD.Choose, EResUITutorialHUD.Spawn, EResUITutorialHUD.Enter, EResUITutorialHUD.Finish}
+    titles List<string> = List<string>{"Choose route", "Spawn angkot", "Enter angkot", "Finish the route"}
+
+    async func Initialize() {
+        if initializing || hud != nil || dismissed {
+            return
+        }
+        initializing = true
+        while GetLocalPlayer() == nil {
+            wait WaitForMillisecond(250)
+        }
+        while hud == nil {
+            CreateCustomUIClient(out var created, EResUI.TutorialHUD)
+            hud = created
+            if hud == nil {
+                wait WaitForMillisecond(1000)
+            }
+        }
+        hud<CustomUI>.IsVisible = false
+        initializing = false
+        // Retry only while startup or save recovery has yet to deliver a snapshot.
+        while !received && GetLocalPlayer() != nil {
+            BroadcastCustomEvent(OnTutorialHUDReady, PlatformType.Server, List<object>{GetLocalPlayer()})
+            wait WaitForMillisecond(3000)
+        }
+    }
+
+    event OnAwake() {
+        start Initialize()
+    }
+
+    event OnGameStart() {
+        start Initialize()
+    }
+
+    async func HideAfterCompletion() {
+        wait WaitForMillisecond(3000)
+        if hud != nil {
+            hud<CustomUI>.IsVisible = false
+        }
+        dismissed = true
+    }
+
+    event OnTutorialProgressUpdated(player entity<Player>, steps int) {
+        if player == nil || player != GetLocalPlayer() || hud == nil || dismissed {
+            return
+        }
+        received = true
+        if steps < 0 {
+            hud<CustomUI>.IsVisible = false
+            dismissed = true
+            return
+        }
+        if steps <= displayed || steps > 4 {
+            return
+        }
+        displayed = steps
+        var progress = GetCustomUIWidget(hud, EResUITutorialHUD.Progress) as entity<UIWidgetLabel>
+        if progress != nil {
+            progress<UIWidgetLabel>.Content = ConvertLib.ToString(steps) + "/4"
+        }
+        for i, id in rows {
+            var label = GetCustomUIWidget(hud, id) as entity<UIWidgetLabel>
+            if label == nil {
+                continue
+            }
+            if i < steps {
+                label<UIWidgetLabel>.Content = "✓  " + titles[i]
+                label<UIWidgetLabel>.Color = ColorGet(108, 232, 158)
+            } else if i == steps {
+                label<UIWidgetLabel>.Content = "▶  " + titles[i]
+                label<UIWidgetLabel>.Color = ColorGet(255, 212, 89)
+            } else {
+                label<UIWidgetLabel>.Content = "○  " + titles[i]
+                label<UIWidgetLabel>.Color = ColorGet(180, 190, 202)
+            }
+        }
+        hud<CustomUI>.IsVisible = true
+        if steps == 4 {
+            var heading = GetCustomUIWidget(hud, EResUITutorialHUD.Heading) as entity<UIWidgetLabel>
+            if heading != nil {
+                heading<UIWidgetLabel>.Content = "Tutorial completed!"
+                heading<UIWidgetLabel>.Color = ColorGet(108, 232, 158)
+            }
+            start HideAfterCompletion()
+        }
+    }
+}

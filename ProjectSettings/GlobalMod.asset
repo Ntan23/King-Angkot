@@ -119,6 +119,14 @@
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
+    },
+    {
+      "fileId": "cqe44w0jwxd-mxt4bysx-frhquk28ulr",
+      "filePath": "Assets\\Scripts\\Client\\TutorialHUD.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
     }
   ],
   "_entityName": "Global模组",

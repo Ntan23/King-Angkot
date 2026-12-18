@@ -1,0 +1,20 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+
+[platform_server]
+[platform_client]
+event OnTutorialRouteConfirmed(player entity<Player>)
+
+[platform_server]
+event OnTutorialAngkotSpawned(player entity<Player>, vehicle entity<Entity>)
+
+[platform_server]
+event OnAngkotRouteCompleted(player entity<Player>)
+
+[platform_server]
+event OnTutorialHUDReady(player entity<Player>)
+
+// 0..4 is live progress. A negative snapshot means already completed on disk.
+[platform_server]
+[platform_client]
+event OnTutorialProgressUpdated(player entity<Player>, steps int)

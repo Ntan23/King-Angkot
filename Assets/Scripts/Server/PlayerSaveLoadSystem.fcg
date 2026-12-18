@@ -6,6 +6,7 @@ import "Strings.fcc" as StringsLib
 import "Convert.fcc" as ConvertLib
 import "List.fcc" as ListLib
 import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/TutorialEvents.fcc" as TutorialEvents
 import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as PlayerRuntimeDataLib
 
 [platform_server]
@@ -42,6 +43,8 @@ graph PlayerSaveLoadSystem {
     loadedFame int = 0
     loadedSpeed int = 0
     loadedCapacity int = 0
+    loadedTutorial bool = false
+    legacyTutorial bool = false
 
     func ValidNumber(token string, decimalAllowed bool) bool {
         var size = StringsLib.Length(token)
@@ -92,7 +95,9 @@ graph PlayerSaveLoadSystem {
             return false
         }
         var hasVersion = false
-        var versionTwo = false
+        var hasTiers = false
+        var versionThree = false
+        var hasTutorial = false
         var hasSpeed = false
         var hasCapacity = false
         var hasFame = false
@@ -105,9 +110,13 @@ graph PlayerSaveLoadSystem {
             }
             var key = StringsLib.Strip(StringsLib.Sub(field, 0, colon))
             var token = StringsLib.Strip(StringsLib.Sub(field, colon + 1, StringsLib.Length(field) - colon - 1))
-            if key == "\"Version\"" && !hasVersion && (token == "1" || token == "2") {
+            if key == "\"Version\"" && !hasVersion && (token == "1" || token == "2" || token == "3") {
                 hasVersion = true
-                versionTwo = token == "2"
+                versionThree = token == "3"
+                hasTiers = token == "2" || versionThree
+            } else if key == "\"TutorialCompleted\"" && !hasTutorial && (token == "0" || token == "1") {
+                loadedTutorial = token == "1"
+                hasTutorial = true
             } else if key == "\"SpeedLevel\"" && !hasSpeed {
                 ConvertLib.StringToInt(token, out var speedTier, out var validSpeed)
                 if !validSpeed || speedTier < 0 || speedTier > 3 || ConvertLib.ToString(speedTier) != token {
@@ -141,7 +150,14 @@ graph PlayerSaveLoadSystem {
             }
         }
         // Both tiers are mandatory in v2. Never silently downgrade a partial record.
-        return hasFame && (hasMoney || !saveMoneyManually) && hasSpeed == versionTwo && hasCapacity == versionTwo
+        if !hasFame || (!hasMoney && saveMoneyManually) || hasSpeed != hasTiers || hasCapacity != hasTiers || hasTutorial != versionThree {
+            return false
+        }
+        legacyTutorial = !versionThree
+        if legacyTutorial {
+            loadedTutorial = loadedFame > 0
+        }
+        return true
     }
 
     // -------------------------------------------------------------------------
@@ -177,6 +193,8 @@ graph PlayerSaveLoadSystem {
         loadedFame = 0
         loadedSpeed = 0
         loadedCapacity = 0
+        loadedTutorial = false
+        legacyTutorial = false
         if storedData != nil && StdLib.GetType(storedData) != typeof(string) {
             LogWarning("Angkot PlayerData has unexpected type, writes blocked")
             return false
@@ -200,6 +218,7 @@ graph PlayerSaveLoadSystem {
             loadedFame = 0
             loadedSpeed = 0
             loadedCapacity = 0
+            loadedTutorial = false
             dirty = true
         }
         var balance = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
@@ -218,11 +237,16 @@ graph PlayerSaveLoadSystem {
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame = loadedFame
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel = loadedSpeed
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel = loadedCapacity
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.TutorialCompleted = loadedTutorial
+        dirty = dirty || legacyTutorial
         isDataLoaded = true
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.balancesReady = true
         SendFameHUDUpdateEvent(player, loadedFame)
         SendMoneyHUDUpdateEvent(player, balance)
         BroadcastCustomEvent(OnAngkotBalancesLoaded, PlatformType.Server, List<object>{player})
+        if dirty {
+            start SavePlayerData()
+        }
         start SaveAfterTerminalStop(player as entity<Entity>)
         return true
     }
@@ -279,7 +303,12 @@ graph PlayerSaveLoadSystem {
         while dirty && failures < 3 && player != nil {
             var revision = player<PlayerRuntimeDataLib.PlayerRuntimeData>.rewardRevision
             var fame = player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame
-            var jsonData = "{\"Version\":2,\"Fame\":" + ConvertLib.ToString(fame)
+            var jsonData = "{\"Version\":3,\"Fame\":" + ConvertLib.ToString(fame)
+            var tutorialFlag = 0
+            if player<PlayerRuntimeDataLib.PlayerRuntimeData>.TutorialCompleted {
+                tutorialFlag = 1
+            }
+            jsonData = jsonData + ",\"TutorialCompleted\":" + ConvertLib.ToString(tutorialFlag)
             jsonData = jsonData + ",\"SpeedLevel\":" + ConvertLib.ToString(player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel)
             jsonData = jsonData + ",\"CapacityLevel\":" + ConvertLib.ToString(player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel)
             if saveMoneyManually {
@@ -323,6 +352,12 @@ graph PlayerSaveLoadSystem {
 
     event OnAwake() {
         start RecoverData()
+    }
+
+    event OnTutorialProgressUpdated(player entity<Player>, steps int) {
+        if steps == 4 && isDataLoaded && player != nil && player == (thisEntity as entity<Player>) && player<PlayerRuntimeDataLib.PlayerRuntimeData>.TutorialCompleted {
+            start SavePlayerData()
+        }
     }
 
     event OnAngkotUpgradePurchased(player entity<Player>) {

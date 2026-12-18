@@ -93,7 +93,8 @@
           "y": -204,
           "z": -9
         },
-        "skyMaterial": null
+        "skyMaterial": null,
+        "enableSkyboxFogBlend": false
       }
     },
     {
@@ -1790,4 +1791,4 @@
     ]
   }
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

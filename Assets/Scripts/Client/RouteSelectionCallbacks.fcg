@@ -11,6 +11,7 @@ graph RouteSelectionCallbacks {
     // Add a route by appending its ID and registered select-button widget ID.
     routeIds List<int> = List<int>{0, 1}
     routeSelectButtonIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteASelectButton, EResUIChooseRoutePopup.RouteBSelectButton}
+    routeConfirmButtonIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAConfirmButton, EResUIChooseRoutePopup.RouteBConfirmButton}
     routeRequestInFlightByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
 
     async func ClearRouteRequestInFlight(player entity<Player>) {
@@ -48,7 +49,8 @@ graph RouteSelectionCallbacks {
         }
         for i, routeId in routeIds {
             var routeButton = GetCustomUIWidget(popupHUD, routeSelectButtonIds[i]) as entity<UIWidgetButton>
-            if routeButton == button {
+            var confirmButton = GetCustomUIWidget(popupHUD, routeConfirmButtonIds[i]) as entity<UIWidgetButton>
+            if button != nil && (routeButton == button || confirmButton == button) {
                 if MapLib.ContainKey(routeRequestInFlightByPlayer, player) && routeRequestInFlightByPlayer[player] {
                     return
                 }

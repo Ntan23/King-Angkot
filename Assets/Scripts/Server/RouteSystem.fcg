@@ -5,6 +5,7 @@ import "Economy.fcc" as EconomyLib
 import "List.fcc" as ListLib
 import "Convert.fcc" as ConvertLib
 import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/TutorialEvents.fcc" as TutorialEvents
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
 import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
 import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as PlayerRuntimeDataLib
@@ -226,6 +227,7 @@ graph RouteSystem {
     // Capture the fare at award time, even if loading spans a route change.
     pendingMoney float = 0
     pendingFame int = 0
+    pendingCircuit bool = false
 
     func GrantRewards(player entity<Player>, money int, fame int) {
         if money > 0 {
@@ -260,6 +262,11 @@ graph RouteSystem {
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.rewardRevision += 1
         BroadcastMoneyBalance(player, wallet)
         BroadcastPlayerFame(player)
+        // A circuit queued during recovery counts only once its rewards are applied.
+        if pendingCircuit {
+            pendingCircuit = false
+            BroadcastCustomEvent(OnAngkotRouteCompleted, PlatformType.Server, List<object>{player})
+        }
     }
 
     event OnAngkotBalancesLoaded(player entity<Player>) {
@@ -303,6 +310,7 @@ graph RouteSystem {
         if terminalIndex == 0 && routeStep == 0 {
             routeStep = 1
         } else if terminalIndex == 0 && routeStep >= terminalCount {
+            pendingCircuit = true
             GrantRewards(player, route<RouteConfigLib.RouteConfig>.RouteBonusCoins, route<RouteConfigLib.RouteConfig>.FamePerRoute)
             routeStep = 1
         } else if terminalIndex == routeStep && routeStep < terminalCount {
@@ -330,6 +338,9 @@ graph RouteSystem {
             return
         }
         var previousRouteId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+        // A deliberate confirmation is distinct from startup sync and a route switch.
+        BroadcastCustomEvent(OnTutorialRouteConfirmed, PlatformType.Server, List<object>{player})
+        BroadcastCustomEvent(OnTutorialRouteConfirmed, PlatformType.Client, List<object>{player})
         if previousRouteId == routeId {
             return
         }
