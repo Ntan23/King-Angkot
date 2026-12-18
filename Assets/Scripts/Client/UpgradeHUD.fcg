@@ -4,6 +4,7 @@ import "Player.fcc" as PlayerLib
 import "Convert.fcc" as ConvertLib
 import "Math.fcc" as MathLib
 import "List.fcc" as ListLib
+import "Strings.fcc" as StringsLib
 import "Map.fcc" as MapLib
 import "EditorGenLib.fcc" as EditorLib
 import "../../../Assets/Scripts/UpgradeUIEvents.fcc" as UpgradeEvents
@@ -26,6 +27,47 @@ graph UpgradeHUD {
 
     func IsGlobalUpgradeContext() bool {
         return (thisEntity as entity<Global>) != nil
+    }
+
+    func LocalizeUpgradeText(english string, indonesian string, params List<object>) string {
+        if GetLocalLanguage() == LanguageType.Indonesian {
+            return StringsLib.FormatStr(indonesian, params)
+        }
+        return StringsLib.FormatStr(english, params)
+    }
+
+    func LocalizeUpgradeMessage(code string) string {
+        var english = code
+        var indonesian = code
+        switch code {
+            case "PLAYER_DATA_LOADING":
+                english = "Player data is still loading"
+                indonesian = "Data pemain masih dimuat"
+            case "MAX_LEVEL":
+                english = "Already at maximum level"
+                indonesian = "Sudah mencapai level maksimum"
+            case "WALLET_UNAVAILABLE":
+                english = "Wallet unavailable"
+                indonesian = "Dompet tidak tersedia"
+            case "NOT_ENOUGH_MONEY":
+                english = "Not enough Money"
+                indonesian = "Uang tidak cukup"
+            case "PAYMENT_FAILED":
+                english = "Payment failed"
+                indonesian = "Pembayaran gagal"
+            case "SPEED_INCREASED":
+                english = "Speed and acceleration increased"
+                indonesian = "Kecepatan dan akselerasi meningkat"
+            case "CAPACITY_INCREASED":
+                english = "Max passengers increased"
+                indonesian = "Kapasitas penumpang meningkat"
+            case "CHOOSE_UPGRADE":
+                english = "Choose an upgrade"
+                indonesian = "Pilih peningkatan"
+            default:
+                return code
+        }
+        return LocalizeUpgradeText(english, indonesian, List<object>{})
     }
 
     func FormatScaledNumber(scaledValue int) string {
@@ -74,7 +116,7 @@ graph UpgradeHUD {
         return formatted + suffix
     }
 
-    func UpgradeSpeedValue(level int) string {
+    func UpgradeSpeedNumber(level int) string {
         // 15 + 2*level m/s, displayed as tenths of km/h using integer math.
         var tenths = (15 + 2 * level) * 36
         var whole = tenths / 10
@@ -83,11 +125,25 @@ graph UpgradeHUD {
         if digit > 0 {
             value = value + "." + ConvertLib.ToString(digit)
         }
-        return value + " km/h"
+        return value
     }
 
-    func UpgradeCapacityValue(level int) string {
-        return ConvertLib.ToString(7 + 2 * level) + " seats"
+    func UpgradeSpeedLabel(level int, next bool) string {
+        var number = UpgradeSpeedNumber(level)
+        var params = List<object>{number}
+        if next {
+            return LocalizeUpgradeText("Next: %v km/h", "Berikutnya: %v km/jam", params)
+        }
+        return LocalizeUpgradeText("%v km/h", "%v km/jam", params)
+    }
+
+    func UpgradeCapacityLabel(level int, next bool) string {
+        var seats = 7 + 2 * level
+        var params = List<object>{seats}
+        if next {
+            return LocalizeUpgradeText("Next: %d seats", "Berikutnya: %d kursi", params)
+        }
+        return LocalizeUpgradeText("%d seats", "%d kursi", params)
     }
 
     func UpgradePrice(level int) int {
@@ -119,12 +175,12 @@ graph UpgradeHUD {
 
     func DrawUpgradeCard(player entity<Player>, popup entity<CustomUI>, level int, speed bool, available bool) {
         var rank = "LEVEL " + ConvertLib.ToString(level) + " / 3"
-        var value = UpgradeCapacityValue(level)
+        var value = UpgradeCapacityLabel(level, false)
         if speed {
-            value = UpgradeSpeedValue(level)
+            value = UpgradeSpeedLabel(level, false)
         }
-        var nextText = "Maximum level"
-        var costText = "MAX"
+        var nextText = LocalizeUpgradeText("Maximum level", "Level maksimum", List<object>{})
+        var costText = LocalizeUpgradeText("MAX", "MAKS", List<object>{})
         var showIcon = false
         if !available {
             rank = "LOADING"
@@ -132,11 +188,10 @@ graph UpgradeHUD {
             nextText = "Waiting for player data"
             costText = "..."
         } else if level < 3 {
-            var nextValue = UpgradeCapacityValue(level + 1)
+            nextText = UpgradeCapacityLabel(level + 1, true)
             if speed {
-                nextValue = UpgradeSpeedValue(level + 1)
+                nextText = UpgradeSpeedLabel(level + 1, true)
             }
-            nextText = "Next   " + nextValue
             costText = FormatNumber(UpgradePrice(level) as float)
             showIcon = true
         }
@@ -182,7 +237,7 @@ graph UpgradeHUD {
         }
         DrawUpgradeCard(player, popup, speedLevel, true, available)
         DrawUpgradeCard(player, popup, capacityLevel, false, available)
-        SetUpgradeText(player, popup, EResUIUpgradePopup.Feedback, message)
+        SetUpgradeText(player, popup, EResUIUpgradePopup.Feedback, LocalizeUpgradeMessage(message))
     }
 
     func SendUpgradeServerRefresh(player entity<Player>) {

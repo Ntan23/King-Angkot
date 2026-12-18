@@ -101,7 +101,7 @@ static graph VehicleUpgrades {
             return
         }
         if !Ready(player) {
-            RefreshClient(player, "Player data is still loading")
+            RefreshClient(player, "PLAYER_DATA_LOADING")
             return
         }
         var level = player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel as int
@@ -110,17 +110,17 @@ static graph VehicleUpgrades {
         }
         var cost = Price(level)
         if cost <= 0 {
-            RefreshClient(player, "Already at maximum level")
+            RefreshClient(player, "MAX_LEVEL")
             return
         }
         EconomyLib.GetWallet(player as entity, out var exists, out var wallet)
         if !exists || wallet == nil {
-            RefreshClient(player, "Wallet unavailable")
+            RefreshClient(player, "WALLET_UNAVAILABLE")
             return
         }
         var balance = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
         if balance < cost as float {
-            RefreshClient(player, "Not enough Money")
+            RefreshClient(player, "NOT_ENOUGH_MONEY")
             return
         }
         EconomyLib.CostMoney(wallet, EconomyLib.MoneyType.Money, cost as float)
@@ -130,13 +130,13 @@ static graph VehicleUpgrades {
                 EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, balance - remaining)
             }
             LogWarning("Angkot upgrade debit did not match the server price")
-            RefreshClient(player, "Payment failed")
+            RefreshClient(player, "PAYMENT_FAILED")
             return
         }
-        var message = "Max passengers increased"
+        var message = "CAPACITY_INCREASED"
         if upgradeType == 0 {
             player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel = level + 1
-            message = "Speed and acceleration increased"
+            message = "SPEED_INCREASED"
         } else {
             player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel = level + 1
         }
@@ -153,7 +153,7 @@ static graph VehicleUpgrades {
         } else if action == 3 {
             Purchase(player, 1)
         } else if action == 4 {
-            RefreshClient(player, "Choose an upgrade")
+            RefreshClient(player, "CHOOSE_UPGRADE")
         }
     }
 }

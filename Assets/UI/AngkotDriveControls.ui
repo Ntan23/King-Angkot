@@ -972,7 +972,7 @@
             "priority": 0,
             "text": {
               "value": "BRAKE",
-              "key": "",
+              "key": "DriveControl_BrakeText",
               "font": "Default",
               "fontSize": 25,
               "fontStyle": {
@@ -1205,7 +1205,7 @@
             "priority": 0,
             "text": {
               "value": "REV",
-              "key": "",
+              "key": "DriveControl_ReverseText",
               "font": "Default",
               "fontSize": 24,
               "fontStyle": {
@@ -1538,7 +1538,7 @@
         "priority": 0,
         "text": {
           "value": "KM/H",
-          "key": "",
+          "key": "DriveControl_SpeedUnitText",
           "font": "Default",
           "fontSize": 19,
           "fontStyle": {
@@ -1661,4 +1661,4 @@
   "discriminator": "ISceneLike",
   "version": 3
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

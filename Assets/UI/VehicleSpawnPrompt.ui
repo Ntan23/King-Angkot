@@ -62,7 +62,7 @@
             "priority": 0,
             "text": {
               "value": "Spawn Angkot",
-              "key": "",
+              "key": "SpawnAngkotButton_SpawnText",
               "font": "Default",
               "fontSize": 26,
               "fontStyle": {
@@ -112,7 +112,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -283,7 +287,10 @@
       "fileType": "eca"
     }
   ],
-  "ecaProps": {},
+  "ecaProps": {
+    "CustomHud": {},
+    "Entity": {}
+  },
   "componentList": [],
   "entityTagData": {
     "tagPointers": []
@@ -293,4 +300,4 @@
   "discriminator": "ISceneLike",
   "version": 3
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

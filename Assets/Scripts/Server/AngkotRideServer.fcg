@@ -17,7 +17,8 @@ graph AngkotRideServer {
     driver entity<Player>
     door entity<CustomUI>
     controls entity<CustomUI>
-    doorLabel entity<UIWidgetLabel>
+    doorEnterLabel entity<UIWidget>
+    doorExitLabel entity<UIWidget>
     speedLabel entity<UIWidgetLabel>
     autoGasButton entity<UIWidgetButton>
     autoGasLabel entity<UIWidgetLabel>
@@ -98,7 +99,14 @@ graph AngkotRideServer {
                 CreateCustomUI(out var prompt, driver, EResUI.AngkotDoor)
                 door = prompt
                 if door != nil {
-                    doorLabel = GetCustomUIWidget(door, EResUIAngkotDoor.DoorLabel) as entity<UIWidgetLabel>
+                    doorEnterLabel = GetCustomUIWidget(door, EResUIAngkotDoor.EnterText) as entity<UIWidget>
+                    doorExitLabel = GetCustomUIWidget(door, EResUIAngkotDoor.ExitText) as entity<UIWidget>
+                    if doorEnterLabel != nil {
+                        doorEnterLabel<UIWidget>.IsVisible = true
+                    }
+                    if doorExitLabel != nil {
+                        doorExitLabel<UIWidget>.IsVisible = false
+                    }
                 } else {
                     doorCreateRetryTicks = 15
                 }
@@ -114,7 +122,8 @@ graph AngkotRideServer {
         if door != nil {
             DestroyCustomUI(door)
             door = nil
-            doorLabel = nil
+            doorEnterLabel = nil
+            doorExitLabel = nil
         }
     }
 
@@ -160,8 +169,11 @@ graph AngkotRideServer {
         steerTicks = 0
         lastSample = Vector3{0.0, 0.0, 0.0}
         SyncSeat(true)
-        if doorLabel != nil {
-            doorLabel<UIWidgetLabel>.Content = "EXIT ANGKOT"
+        if doorEnterLabel != nil {
+            doorEnterLabel<UIWidget>.IsVisible = false
+        }
+        if doorExitLabel != nil {
+            doorExitLabel<UIWidget>.IsVisible = true
         }
 
         var params = List<object>{}
@@ -536,8 +548,11 @@ graph AngkotRideServer {
         }
         autoGasButton = nil
         autoGasLabel = nil
-        if doorLabel != nil {
-            doorLabel<UIWidgetLabel>.Content = "ENTER ANGKOT"
+        if doorEnterLabel != nil {
+            doorEnterLabel<UIWidget>.IsVisible = true
+        }
+        if doorExitLabel != nil {
+            doorExitLabel<UIWidget>.IsVisible = false
         }
 
         var params = List<object>{}

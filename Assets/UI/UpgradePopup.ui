@@ -173,7 +173,7 @@
             "priority": 0,
             "text": {
               "value": "Upgrade Your Angkot",
-              "key": "",
+              "key": "UpgradePopup_UpgradeYourAngkotText",
               "font": "Default",
               "fontSize": 64,
               "fontStyle": {
@@ -499,7 +499,7 @@
                 "priority": 0,
                 "text": {
                   "value": "Speed",
-                  "key": "",
+                  "key": "UpgradePopup_SpeedText",
                   "font": "Default",
                   "fontSize": 40,
                   "fontStyle": {
@@ -931,7 +931,7 @@
                         "y": 0
                       },
                       "sizeDelta": {
-                        "x": 100,
+                        "x": 150,
                         "y": 50
                       }
                     },
@@ -939,7 +939,7 @@
                     "priority": 0,
                     "text": {
                       "value": "UPGRADE",
-                      "key": "",
+                      "key": "UpgradePopup_UpgradeText",
                       "font": "Default",
                       "fontSize": 29,
                       "fontStyle": {
@@ -1652,7 +1652,7 @@
                 "priority": 0,
                 "text": {
                   "value": "Max Passengers",
-                  "key": "",
+                  "key": "UpgradePopup_MaxPassengersText",
                   "font": "Default",
                   "fontSize": 40,
                   "fontStyle": {
@@ -2082,7 +2082,7 @@
                         "y": 0
                       },
                       "sizeDelta": {
-                        "x": 100,
+                        "x": 150,
                         "y": 50
                       }
                     },
@@ -2090,7 +2090,7 @@
                     "priority": 0,
                     "text": {
                       "value": "UPGRADE",
-                      "key": "",
+                      "key": "UpgradePopup_UpgradeText",
                       "font": "Default",
                       "fontSize": 29,
                       "fontStyle": {
@@ -2695,7 +2695,7 @@
                 "priority": 0,
                 "text": {
                   "value": "Close",
-                  "key": "",
+                  "key": "UpgradePopup_CloseText",
                   "font": "Default",
                   "fontSize": 28,
                   "fontStyle": {

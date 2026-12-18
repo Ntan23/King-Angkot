@@ -62,7 +62,7 @@
             "priority": 0,
             "text": {
               "value": "Upgrade",
-              "key": "",
+              "key": "UpgradePopup_UpgradeText",
               "font": "Default",
               "fontSize": 24,
               "fontStyle": {
@@ -112,7 +112,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
