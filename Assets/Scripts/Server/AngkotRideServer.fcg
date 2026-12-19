@@ -12,6 +12,7 @@ import "List.fcc" as ListLib
 import "Time.fcc" as TimeLib
 import "./VehicleUpgrades.fcg" as Upgrades
 import "../../../Assets/Scripts/TutorialEvents.fcc" as TutorialEvents
+import "../../../Assets/Scripts/AngkotAudioEvents.fcc" as AudioEvents
 
 [platform_server]
 graph AngkotRideServer {
@@ -47,6 +48,40 @@ graph AngkotRideServer {
     chassisLift float
     crestClearance float
     shownSpeed int
+
+    audioSequence int
+    audioTicks int
+    audioSpeed float
+    audioThrottle bool
+    audioReverse bool
+    audioBrake bool
+    audioAuto bool
+
+    // Send control edges and stops immediately, changing speed at 10 Hz,
+    // and a heartbeat at steady speed to recover a missed snapshot.
+    func SendEngineState(throttle bool, reverse bool, braking bool, force bool) {
+        if driver == nil {
+            return
+        }
+        audioTicks += 1
+        if !force && throttle == audioThrottle && reverse == audioReverse && braking == audioBrake && autoGasEnabled == audioAuto {
+            if speed == audioSpeed && (speed == 0.0 || audioTicks < 15) {
+                return
+            }
+            if speed != 0.0 && audioSpeed != 0.0 && audioTicks < 3 {
+                return
+            }
+        }
+        audioTicks = 0
+        audioSpeed = speed
+        audioThrottle = throttle
+        audioReverse = reverse
+        audioBrake = braking
+        audioAuto = autoGasEnabled
+        audioSequence += 1
+        var topSpeed = Upgrades.TopSpeed(Upgrades.SpeedLevel(driver))
+        DispatchEventToPlayer(OnAngkotEngineState, thisEntity<Entity>, List<object>{driver, audioSequence, driving, speed, topSpeed, throttle, reverse, braking, autoGasEnabled}, driver)
+    }
 
     // Entry is owner-only. The prefab can awake before the spawner assigns the owner.
     event OnFixedUpdate() {
@@ -185,6 +220,7 @@ graph AngkotRideServer {
         BroadcastCustomEvent(OnAngkotNavigationRide, PlatformType.Client, List<object>{driver, thisEntity<Entity>, true})
 
         driving = true
+        SendEngineState(false, false, false, true)
     }
 
     func SyncSeat(initial bool) {
@@ -326,12 +362,15 @@ graph AngkotRideServer {
             target = -4.5
             rate = 5.8
         }
+        // Capture reversal braking for audio before the movement code clears target.
+        var audioBraking = brake || speed * target < 0.0
         if brake || speed * target < 0.0 {
             target = 0.0
             rate = 14.0
         }
         speed = speed + MathLib.Clamp(target - speed, -rate * dt, rate * dt)
         if speed == 0.0 {
+            SendEngineState(gas, reverse, audioBraking, false)
             return
         }
         var turnRate = MathLib.Clamp(83.0 - MathLib.Abs(speed) * 2.6, 44.0, 74.0)
@@ -339,6 +378,7 @@ graph AngkotRideServer {
         if !TryMove(yaw + turn, speed * dt) {
             speed = 0.0
         }
+        SendEngineState(gas, reverse, audioBraking, false)
     }
 
     // Active drivers are hidden inside non-colliding vans. Keep walls and terrain solid.
@@ -536,6 +576,7 @@ graph AngkotRideServer {
         steer = 0.0
         if driver != nil {
             SetAutoGasEnabled(false)
+            SendEngineState(false, false, false, true)
             ClearButtons()
             RemoveTag(driver, "KA_Drive_Active")
             driver<Visibility>.IsVisible = wasVisible

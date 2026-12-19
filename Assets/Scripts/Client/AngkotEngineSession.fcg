@@ -1,0 +1,46 @@
+import "StdLibrary.fcc" as StdLib
+import "Playable.fcc" as Playback
+import "Convert.fcc" as ConvertLib
+
+// Shared by all prefab instances on this client. Only the current ride can
+// release its handle, even if the old van is destroyed after a replacement.
+[platform_client]
+static graph AngkotEngineSession {
+    ride entity<Entity>
+    sound entity<SoundEffect>
+
+    func Owns(vehicle entity<Entity>) bool {
+        return vehicle != nil && ride == vehicle
+    }
+
+    func Release(vehicle entity<Entity>, reason string) {
+        if ride != vehicle {
+            return
+        }
+        if sound != nil {
+            if sound<SoundEffect>.Volume != 0 {
+                sound<SoundEffect>.Volume = 0
+            }
+            Playback.Pause(sound)
+            Destroy(sound)
+        }
+        LogInfo("[AngkotAudio] dispose=" + reason + " ride=" + ConvertLib.ToString(ride))
+        sound = nil
+        ride = nil
+    }
+
+    func Claim(vehicle entity<Entity>) {
+        if ride != vehicle {
+            if ride != nil || sound != nil {
+                Release(ride, "vehicle replaced")
+            }
+            ride = vehicle
+        }
+    }
+
+    func Bind(vehicle entity<Entity>, created entity<SoundEffect>) {
+        if ride == vehicle {
+            sound = created
+        }
+    }
+}

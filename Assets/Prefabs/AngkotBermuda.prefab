@@ -497,6 +497,14 @@
             "type": "GFileRefer"
           },
           "fileType": "ugcscript"
+        },
+        {
+          "fileId": "ka6wrssgz6-mxujsmza-7eomlcc5cfl",
+          "filePath": "Assets\\Scripts\\Client\\AngkotEngineAudio.fcg",
+          "_tag": {
+            "type": "GFileRefer"
+          },
+          "fileType": "ugcscript"
         }
       ],
       "ecaProps": {
@@ -535,4 +543,4 @@
   "HintCraftlandCombineMesh": false,
   "discriminator": "ISceneLike"
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

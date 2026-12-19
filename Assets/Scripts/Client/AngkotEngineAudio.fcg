@@ -1,0 +1,267 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "Playable.fcc" as Playback
+import "Animation.fcc" as AnimationLib
+import "Time.fcc" as TimeLib
+import "Math.fcc" as MathLib
+import "Convert.fcc" as ConvertLib
+import "./AngkotEngineSession.fcg" as Session
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/AngkotAudioEvents.fcc" as AudioEvents
+
+[platform_client]
+graph AngkotEngineAudio {
+    engine entity<SoundEffect>
+    lastSequence int
+    staleTicks int
+    gain float
+    rate float = 1.0
+    targetGain float
+    targetRate float
+    brakingNow bool
+    dynamicSpeed bool = true
+    active bool
+    moving bool
+    reportedMotion bool
+    appliedVolume int = -1
+    appliedRate float = -1.0
+    retryTicks int
+    probeTicks int
+    lastElapsed int = -1
+    stalledSamples int
+    restartAttempted bool
+    rejectTicks int
+    lastPauseReason string = ""
+    probeLogTicks int
+
+    func ApplyMix() {
+        var volume = MathLib.Round(gain)
+        if volume != appliedVolume {
+            engine<SoundEffect>.Volume = volume
+            appliedVolume = volume
+        }
+        var playbackRate = rate
+        if !dynamicSpeed {
+            playbackRate = 1.0
+        }
+        if MathLib.Abs(playbackRate - appliedRate) >= 0.005 || (!dynamicSpeed && appliedRate != 1.0) {
+            engine<SoundEffect>.Speed = playbackRate
+            appliedRate = playbackRate
+        }
+    }
+
+    func Idle(reason string) {
+        if !moving {
+            return
+        }
+        moving = false
+        gain = 0.0
+        if engine != nil {
+            if appliedVolume != 0 {
+                engine<SoundEffect>.Volume = 0
+                appliedVolume = 0
+            }
+            Playback.Pause(engine)
+        }
+        if reason != lastPauseReason {
+            LogInfo("[AngkotAudio] pause=" + reason + " seq=" + ConvertLib.ToString(lastSequence))
+            lastPauseReason = reason
+        }
+    }
+
+    func Dispose(reason string) {
+        if !active {
+            return
+        }
+        Session.Release(thisEntity<Entity>, reason)
+        engine = nil
+        active = false
+        moving = false
+        reportedMotion = false
+        lastPauseReason = ""
+        probeLogTicks = 0
+        retryTicks = 0
+        gain = 0.0
+        rate = 1.0
+        staleTicks = 0
+        // Keep lastSequence across re-entry to reject delayed packets.
+    }
+
+    func StartOrResume() {
+        var fresh = engine == nil
+        if fresh {
+            if retryTicks > 0 {
+                return
+            }
+            var resource AudioID = EResSound.AngkotEngineLoop
+            var soundType = resource as SoundEffectType
+            LogInfo("[AngkotAudio] EResSound.AngkotEngineLoop=" + ConvertLib.ToString(resource) + " SoundEffectType=" + ConvertLib.ToString(soundType))
+            Playback.CreateSoundClient(out var created, soundType, LoopType.Loop, false)
+            if created == nil {
+                LogWarning("[AngkotAudio] CreateSoundClient=nil; retry limited to once per 2s")
+                retryTicks = 60
+                return
+            }
+            engine = created
+            Session.Bind(thisEntity<Entity>, engine)
+            LogInfo("[AngkotAudio] CreateSoundClient=" + ConvertLib.ToString(engine) + " Resource=" + ConvertLib.ToString(engine<SoundEffect>.Resource))
+            if engine<SoundEffect>.Resource != resource {
+                LogWarning("[AngkotAudio] Resource mismatch; assigning registered AudioID before play")
+                engine<SoundEffect>.Resource = resource
+            }
+            engine<SoundEffect>.Is3D = false
+            appliedVolume = -1
+            appliedRate = -1.0
+        }
+        moving = true
+        gain = 5.0
+        rate = targetRate
+        ApplyMix()
+        Playback.Play(engine, fresh)
+        probeTicks = 10
+        lastElapsed = -1
+        stalledSamples = 0
+        restartAttempted = false
+    }
+
+    // Verify actual transport progress separately from handle creation.
+    func ProbePlayback() {
+        var playing = engine<Playable>.IsPlaying
+        var elapsed = engine<SoundEffect>.ElapsedTime
+        var progressed = lastElapsed >= 0 && elapsed != lastElapsed
+        if progressed {
+            stalledSamples = 0
+        } else if lastElapsed >= 0 {
+            stalledSamples += 1
+        }
+        if probeLogTicks == 0 || stalledSamples == 2 {
+            LogInfo("[AngkotAudio] seq=" + ConvertLib.ToString(lastSequence) + " IsPlaying=" + ConvertLib.ToString(playing) + " ElapsedTime=" + ConvertLib.ToString(elapsed) + " Volume=" + ConvertLib.ToString(engine<SoundEffect>.Volume) + " Speed=" + ConvertLib.ToString(engine<SoundEffect>.Speed))
+            probeLogTicks = 150
+        }
+        lastElapsed = elapsed
+        // Slightly offset from whole seconds to avoid sampling the same loop phase.
+        probeTicks = 31
+        if stalledSamples == 2 {
+            LogWarning("[AngkotAudio] elapsed time unchanged across playback probes")
+            if !playing && !restartAttempted {
+                restartAttempted = true
+                LogWarning("[AngkotAudio] playback stopped; retrying Play once on same handle")
+                Playback.Play(engine, true)
+            }
+        }
+    }
+
+    event OnAngkotEngineState(owner entity<Player>, sequence int, driving bool, speed float, topSpeed float, throttle bool, reverse bool, braking bool, autoGas bool) {
+        var local = GetLocalPlayer()
+        if owner == nil || owner != local || sequence <= lastSequence {
+            if rejectTicks == 0 {
+                LogWarning("[AngkotAudio] rejected owner=" + ConvertLib.ToString(owner) + " local=" + ConvertLib.ToString(local) + " seq=" + ConvertLib.ToString(sequence) + " last=" + ConvertLib.ToString(lastSequence))
+                rejectTicks = 90
+            }
+            return
+        }
+        lastSequence = sequence
+        if !driving {
+            Dispose("ride released")
+            return
+        }
+        var vehicle = thisEntity<Entity>
+        var owned = owner<Player>.__Owned6Angkot__
+        if owned != nil && owned != vehicle {
+            Dispose("superseded vehicle")
+            return
+        }
+        if !Session.Owns(vehicle) {
+            // A replacement may have released our handle before our next tick.
+            engine = nil
+            moving = false
+            Session.Claim(vehicle)
+        }
+        active = true
+        staleTicks = 0
+        if speed == 0.0 {
+            Idle("stationary")
+            return
+        }
+        if topSpeed <= 0.0 {
+            Idle("invalid top speed")
+            return
+        }
+        if !reportedMotion {
+            reportedMotion = true
+            LogInfo("[AngkotAudio] first motion owner=" + ConvertLib.ToString(owner) + " local=" + ConvertLib.ToString(local) + " seq=" + ConvertLib.ToString(sequence) + " speed=" + ConvertLib.ToString(speed) + " autoGas=" + ConvertLib.ToString(autoGas))
+        }
+        brakingNow = braking
+        // Signed speed keeps the tone in the current gear during a direction change.
+        var fraction = MathLib.Clamp(MathLib.Abs(speed) / topSpeed, 0.0, 1.0)
+        targetRate = 0.88 + 0.24 * fraction
+        targetGain = 50.0 * fraction
+        if speed < 0.0 {
+            var reverseFraction = MathLib.Clamp(-speed / 4.5, 0.0, 1.0)
+            targetRate = 0.80 + 0.09 * reverseFraction
+            targetGain = 26.0 * reverseFraction
+        }
+        if braking || (!throttle && !autoGas && !reverse) {
+            targetGain = targetGain * 0.82
+        }
+        if targetGain < 5.0 {
+            targetGain = 5.0
+        }
+        if !moving || engine == nil {
+            StartOrResume()
+        }
+    }
+
+    event OnFixedUpdate() {
+        if rejectTicks > 0 { rejectTicks -= 1 }
+        if probeLogTicks > 0 { probeLogTicks -= 1 }
+        if retryTicks > 0 { retryTicks -= 1 }
+        if !active {
+            return
+        }
+        if !Session.Owns(thisEntity<Entity>) || GetLocalPlayer() == nil {
+            Dispose("lost ownership or local player")
+            return
+        }
+        // 30 Hz. Pause at 1.5s; allow a further 3.5s before disposal.
+        staleTicks += 1
+        if staleTicks >= 150 {
+            Dispose("prolonged telemetry timeout")
+            return
+        }
+        if staleTicks >= 45 {
+            Idle("stale telemetry")
+            return
+        }
+        if !moving || engine == nil {
+            return
+        }
+        var blend = 0.28
+        if brakingNow && targetGain < gain {
+            blend = 0.55
+        }
+        gain = gain + (targetGain - gain) * blend
+        rate = rate + (targetRate - rate) * blend
+        ApplyMix()
+        probeTicks -= 1
+        if probeTicks <= 0 {
+            ProbePlayback()
+        }
+    }
+
+    // Navigation is only a cleanup hint. Newer driver snapshots can always resume.
+    event OnAngkotNavigationRide(player entity<Player>, vehicle entity<Entity>, isDriving bool) {
+        if player == nil || player != GetLocalPlayer() {
+            return
+        }
+        if isDriving && vehicle != thisEntity<Entity> {
+            Dispose("another ride entered")
+        } else if !isDriving && vehicle == thisEntity<Entity> {
+            Dispose("navigation exit")
+        }
+    }
+
+    event OnDestroy() {
+        Dispose("vehicle destroyed")
+    }
+}
