@@ -225,6 +225,17 @@ graph PassengersHUD {
     func UpdateRouteTerminalNames(routeId int, terminalCount int) {
         routeId = GetLocalActiveRouteId()
         if routeId < 0 {
+            activeRouteId = -1
+            activeTerminalCount = 0
+            for i, row in terminalRows {
+                SetRowVisible(row, false)
+            }
+            for i, waitingLabel in terminalWaitingTexts {
+                SetCountLabel(waitingLabel, 0)
+            }
+            for i, dropLabel in terminalDropTexts {
+                SetCountLabel(dropLabel, 0)
+            }
             return
         }
         var resolvedCount = GetRouteTerminalCount(routeId)
@@ -263,6 +274,10 @@ graph PassengersHUD {
             return
         }
         var requestedRouteId = GetLocalActiveRouteId()
+        if requestedRouteId < 0 {
+            lastTerminalCountsRouteId = requestedRouteId
+            return
+        }
         if requestedRouteId == lastTerminalCountsRouteId {
             return
         }
@@ -281,6 +296,12 @@ graph PassengersHUD {
     }
 
     async func ApplyHUDVisibility(isVisible bool) {
+        if isVisible && GetLocalActiveRouteId() < 0 {
+            return
+        }
+        if hudUI == nil && !isVisible {
+            return
+        }
         if !isHUDReady {
             start InitHUD()
             var waitCount = 0
@@ -305,7 +326,7 @@ graph PassengersHUD {
     }
 
     async func InitHUD() {
-        if isInitializingHUD || isHUDReady {
+        if GetLocalActiveRouteId() < 0 || isInitializingHUD || isHUDReady {
             return
         }
         isInitializingHUD = true
@@ -420,6 +441,14 @@ graph PassengersHUD {
             if isHUDReady {
                 UpdateRouteTerminalNames(currentRouteId, GetRouteTerminalCount(currentRouteId))
             }
+            if localPlayer != nil && HasTag(localPlayer, "KA_Drive_Active") {
+                start ApplyHUDVisibility(true)
+            }
+        } else if isHUDReady {
+            UpdateRouteTerminalNames(-1, 0)
+            if hudUI != nil {
+                hudUI<CustomUI>.IsVisible = false
+            }
         }
     }
 
@@ -491,6 +520,9 @@ graph PassengersHUD {
         if targetPlayer != GetLocalPlayer() {
             return
         }
+        if GetLocalActiveRouteId() < 0 {
+            return
+        }
         if currentPassengers < 0 {
             return
         }
@@ -523,6 +555,12 @@ graph PassengersHUD {
         if localPlayer == nil || targetPlayer != localPlayer {
             return
         }
+        if !isVisible || GetLocalActiveRouteId() < 0 {
+            if hudUI != nil {
+                hudUI<CustomUI>.IsVisible = false
+            }
+            return
+        }
         start ApplyHUDVisibility(isVisible)
         if isVisible {
             start RefreshAfterVehicleEntry(targetPlayer)
@@ -539,7 +577,7 @@ graph PassengersHUD {
         if localPlayer == nil {
             return
         }
-        var shouldBeVisible = HasTag(localPlayer, "KA_Drive_Active")
+        var shouldBeVisible = HasTag(localPlayer, "KA_Drive_Active") && GetLocalActiveRouteId() >= 0
         if hudUI<CustomUI>.IsVisible != shouldBeVisible {
             hudUI<CustomUI>.IsVisible = shouldBeVisible
         }

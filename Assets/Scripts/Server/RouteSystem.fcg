@@ -26,7 +26,7 @@ graph RouteSystem {
             InitializePlayerRoute(player)
             if HasComponent(player, typeof(PlayerRouteProgressLib.PlayerRouteProgress)) {
                 var routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
-                if GetRouteEntity(routeId) != nil {
+                if routeId < 0 || GetRouteEntity(routeId) != nil {
                     start RefreshPlayerRouteCamera(player)
                     BroadcastActiveRoute(player)
                     break
@@ -70,7 +70,14 @@ graph RouteSystem {
             if !added {
                 return
             }
+            player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = -1
             player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
+        } else {
+            var activeRouteId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+            if activeRouteId < 0 || GetRouteEntity(activeRouteId) == nil {
+                player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = -1
+                player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
+            }
         }
         if !HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) {
             AddComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData), out var fameAdded)
@@ -168,14 +175,16 @@ graph RouteSystem {
             return
         }
         var routeId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute
-        if GetRouteEntity(routeId) == nil {
+        if routeId >= 0 && GetRouteEntity(routeId) == nil {
             return
         }
         var params = List<object>{}
         ListLib.Append(params, player)
         ListLib.Append(params, routeId)
         BroadcastCustomEvent(OnRouteUpdated, PlatformType.Client, params)
-        SyncNavigation(player)
+        if routeId >= 0 {
+            SyncNavigation(player)
+        }
         hasSentInitialRouteSync = true
     }
 

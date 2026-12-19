@@ -655,7 +655,7 @@
                             "priority": 0,
                             "text": {
                               "value": "Route A",
-                              "key": "",
+                              "key": "ChooseRouteHUD_RouteA",
                               "font": "Default",
                               "fontSize": 75,
                               "fontStyle": {
@@ -939,7 +939,7 @@
                             "priority": 0,
                             "text": {
                               "value": "Route A",
-                              "key": "",
+                              "key": "ChooseRouteHUD_RouteA",
                               "font": "Default",
                               "fontSize": 75,
                               "fontStyle": {
@@ -1325,7 +1325,7 @@
                             "priority": 0,
                             "text": {
                               "value": "Route A",
-                              "key": "",
+                              "key": "ChooseRouteHUD_RouteA",
                               "font": "Default",
                               "fontSize": 75,
                               "fontStyle": {
@@ -2154,7 +2154,7 @@
                             "priority": 0,
                             "text": {
                               "value": "Route B",
-                              "key": "",
+                              "key": "ChooseRouteHUD_RouteB",
                               "font": "Default",
                               "fontSize": 75,
                               "fontStyle": {
@@ -2440,7 +2440,7 @@
                             "priority": 0,
                             "text": {
                               "value": "Route A",
-                              "key": "",
+                              "key": "ChooseRouteHUD_RouteB",
                               "font": "Default",
                               "fontSize": 75,
                               "fontStyle": {
@@ -2826,7 +2826,7 @@
                             "priority": 0,
                             "text": {
                               "value": "Route A",
-                              "key": "",
+                              "key": "ChooseRouteHUD_RouteB",
                               "font": "Default",
                               "fontSize": 75,
                               "fontStyle": {

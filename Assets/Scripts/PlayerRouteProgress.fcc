@@ -1,5 +1,5 @@
 component PlayerRouteProgress {
     // Current Active Selected Route ID
-    ActiveRoute int = 0
+    ActiveRoute int = -1
     RouteStep int = 0
 }

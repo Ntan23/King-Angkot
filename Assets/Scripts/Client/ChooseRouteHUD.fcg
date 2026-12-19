@@ -15,6 +15,7 @@ graph ChooseRouteHUD {
     registeredRouteIds List<int> = List<int>{0, 1}
     // Add routes by appending aligned entries to these registration lists.
     routeRegistrationNames List<string> = List<string>{"Route A", "Route B"}
+    routeRegistrationNamesID List<string> = List<string>{"Rute A", "Rute B"}
     routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
     routeGroupWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAGroup, EResUIChooseRoutePopup.RouteBGroup}
     routeUnlockedWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAUnlockedVersion, EResUIChooseRoutePopup.RouteBUnlockedVersion}
@@ -105,6 +106,14 @@ graph ChooseRouteHUD {
         return player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame as int
     }
 
+    func GetRouteDisplayName(index int) string {
+        var isIndonesian = GetLocalLanguage() == LanguageType.Indonesian
+        if isIndonesian {
+            return routeRegistrationNamesID[index]
+        }
+        return routeRegistrationNames[index]
+    }
+
     func RefreshRouteSelectionState(player entity<Player>) {
         if player == nil || !MapLib.ContainKey(routeReadyByPlayer, player) || !routeReadyByPlayer[player] {
             return
@@ -121,14 +130,14 @@ graph ChooseRouteHUD {
         var activeRouteId = GetLocalActiveRouteId(player)
         if popupHUD == nil {
             if activeRouteId >= 0 && activeRouteId < ListLib.Length(routeRegistrationNames) && buttonLabel != nil {
-                buttonLabel<UIWidgetLabel>.Content = routeRegistrationNames[activeRouteId]
+                buttonLabel<UIWidgetLabel>.Content = GetRouteDisplayName(activeRouteId)
             }
             return
         }
         var playerFame = GetPlayerFame(player)
 
         for i, routeId in registeredRouteIds {
-            var routeName = routeRegistrationNames[i]
+            var routeName = GetRouteDisplayName(i)
             var routeEntity = routeRegistrationEntities[i]
             var requiredFame = 0
             if routeEntity != nil && HasComponent(routeEntity, typeof(RouteConfigLib.RouteConfig)) {
@@ -140,22 +149,22 @@ graph ChooseRouteHUD {
 
             SetRouteWidgetVisible(GetCustomUIWidget(popupHUD, routeGroupWidgetIds[i]) as entity<UIWidget>, true)
             var unlocked = GetCustomUIWidget(popupHUD, routeUnlockedWidgetIds[i]) as entity<UIWidget>
-            var unlockedLabel = GetCustomUIWidget(popupHUD, routeUnlockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            //var unlockedLabel = GetCustomUIWidget(popupHUD, routeUnlockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
             var selected = GetCustomUIWidget(popupHUD, routeSelectedWidgetIds[i]) as entity<UIWidget>
-            var selectedLabel = GetCustomUIWidget(popupHUD, routeSelectedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            //var selectedLabel = GetCustomUIWidget(popupHUD, routeSelectedLabelWidgetIds[i]) as entity<UIWidgetLabel>
             var locked = GetCustomUIWidget(popupHUD, routeLockedWidgetIds[i]) as entity<UIWidget>
-            var lockedLabel = GetCustomUIWidget(popupHUD, routeLockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
+            //var lockedLabel = GetCustomUIWidget(popupHUD, routeLockedLabelWidgetIds[i]) as entity<UIWidgetLabel>
             var fameLabel = GetCustomUIWidget(popupHUD, routeFameLabelWidgetIds[i]) as entity<UIWidgetLabel>
 
-            if unlockedLabel != nil {
-                unlockedLabel<UIWidgetLabel>.Content = routeName
-            }
-            if selectedLabel != nil {
-                selectedLabel<UIWidgetLabel>.Content = routeName
-            }
-            if lockedLabel != nil {
-                lockedLabel<UIWidgetLabel>.Content = routeName
-            }
+            // if unlockedLabel != nil {
+            //     unlockedLabel<UIWidgetLabel>.Content = routeName
+            // }
+            // if selectedLabel != nil {
+            //     selectedLabel<UIWidgetLabel>.Content = routeName
+            // }
+            // if lockedLabel != nil {
+            //     lockedLabel<UIWidgetLabel>.Content = routeName
+            // }
             if fameLabel != nil {
                 fameLabel<UIWidgetLabel>.Content = FormatNumber(requiredFame as float)
             }

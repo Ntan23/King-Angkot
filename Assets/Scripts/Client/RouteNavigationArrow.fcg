@@ -76,6 +76,9 @@ graph RouteNavigationArrow {
     }
 
     func GetTargetTerminalName() string {
+        if activeRouteId < 0 {
+            return ""
+        }
         var letter = GetTerminalLetter(targetTerminalId)
         if letter == "" {
             return ""

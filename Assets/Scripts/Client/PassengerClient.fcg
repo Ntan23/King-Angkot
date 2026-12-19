@@ -210,32 +210,34 @@ graph PassengerClient {
             passengerVisualRefreshRequested = false
             var activeRouteId = GetLocalActiveRouteId()
             if activeRouteId < 0 {
-                activeRouteId = routeId
-            }
-            EnsurePendingTerminalList()
-            var otherRouteId = 0
-            while otherRouteId < 2 {
-                if otherRouteId != activeRouteId {
-                    ClearLocalRoutePassengerVisuals(otherRouteId)
-                }
-                otherRouteId += 1
-            }
-            var terminalCount = GetRouteTerminalCount(activeRouteId)
-            if terminalCount > maxSlots {
-                terminalCount = maxSlots
-            }
-            var terminalId = 0
-            while terminalId < terminalCount {
-                var queueTerminalId = activeRouteId * maxSlots + terminalId
-                var waitingCount = pendingTerminalCounts[queueTerminalId]
-                if waitingCount >= 0 {
-                    spawnAttempts += ReconcileTerminalPassengerVisuals(activeRouteId, terminalId, waitingCount)
-                    if spawnAttempts >= 4 {
-                        spawnAttempts = 0
-                        wait WaitForNextFrame()
+                ClearLocalRoutePassengerVisuals(0)
+                ClearLocalRoutePassengerVisuals(1)
+            } else {
+                EnsurePendingTerminalList()
+                var otherRouteId = 0
+                while otherRouteId < 2 {
+                    if otherRouteId != activeRouteId {
+                        ClearLocalRoutePassengerVisuals(otherRouteId)
                     }
+                    otherRouteId += 1
                 }
-                terminalId += 1
+                var terminalCount = GetRouteTerminalCount(activeRouteId)
+                if terminalCount > maxSlots {
+                    terminalCount = maxSlots
+                }
+                var terminalId = 0
+                while terminalId < terminalCount {
+                    var queueTerminalId = activeRouteId * maxSlots + terminalId
+                    var waitingCount = pendingTerminalCounts[queueTerminalId]
+                    if waitingCount >= 0 {
+                        spawnAttempts += ReconcileTerminalPassengerVisuals(activeRouteId, terminalId, waitingCount)
+                        if spawnAttempts >= 4 {
+                            spawnAttempts = 0
+                            wait WaitForNextFrame()
+                        }
+                    }
+                    terminalId += 1
+                }
             }
         }
         passengerVisualRefreshRunning = false
@@ -294,6 +296,9 @@ graph PassengerClient {
         var routeId = GetLocalActiveRouteId()
         if routeId >= 0 {
             start RefreshLocalPassengerVisuals(routeId)
+        } else {
+            ClearLocalRoutePassengerVisuals(0)
+            ClearLocalRoutePassengerVisuals(1)
         }
     }
 
