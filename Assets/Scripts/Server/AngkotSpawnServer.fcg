@@ -1,0 +1,73 @@
+// Server-side Angkot spawn callback for the VehicleSpawnPrompt button.
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as HudLib
+import "Physics.fcc" as PhysicsLib
+import "Math.fcc" as MathLib
+import "List.fcc" as ListLib
+import "Player.fcc" as PlayerLib
+
+[platform_server]
+graph AngkotSpawnServer {
+    // Codes are resolved to localized text by AngkotSpawnTipsClient.
+    func SendSpawnTip(player entity<Player>, messageCode int) {
+        if player == nil {
+            return
+        }
+        BroadcastCustomEvent(OnAngkotSpawnTip, PlatformType.Client, List<object>{player, messageCode})
+    }
+
+    func OnSpawnClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        if player == nil {
+            return
+        }
+
+        if HasTag(player, "KA_Drive_Active") {
+            SendSpawnTip(player, 2)
+            return
+        }
+
+        if player<Player>.__Owned6Angkot__ != nil {
+            SendSpawnTip(player, 3)
+            return
+        }
+
+        var forward = player<Player>.Forward
+        var heading = Vector3{forward.X, 0.0, forward.Z}
+        if MathLib.Magnitude(heading) < 0.01 {
+            heading = Vector3{0.0, 0.0, 1.0}
+        }
+        heading = MathLib.Normalize(heading)
+
+        var playerPosition = player<Player>.Position
+        var probe = playerPosition + heading * 3.8
+        var rayStart = Vector3{probe.X, playerPosition.Y + 2.0, probe.Z}
+        PhysicsLib.SingleRaycast(rayStart, Vector3{0.0, -1.0, 0.0}, 5.0, List<int>{}, false, out var groundEntity, out var groundPosition, out var groundDistance, out var groundNormal)
+
+        if groundEntity == nil || groundNormal.Y < 0.7 || MathLib.Abs(groundPosition.Y - playerPosition.Y) > 1.5 {
+            SendSpawnTip(player, 5)
+            return
+        }
+
+        var rawRotation = MathLib.DirectionToEulerAngle(heading)
+        var spawnRotation = Vector3{0.0, rawRotation.Y, 0.0}
+        var clearanceCenter = Vector3{groundPosition.X, groundPosition.Y + 0.96, groundPosition.Z}
+        PhysicsLib.BoxOverlap(Vector3{0.93, 0.65, 1.82}, clearanceCenter, spawnRotation, List<int>{}, false, out var overlaps)
+        if ListLib.Length(overlaps) > 0 {
+            SendSpawnTip(player, 5)
+            return
+        }
+
+        InstantiatePrefab(out var vehicle, EResPrefab.AngkotBermuda, false)
+        if vehicle == nil {
+            SendSpawnTip(player, 4)
+            return
+        }
+
+        vehicle<Transform>.Position = Vector3{groundPosition.X, groundPosition.Y - 0.045, groundPosition.Z}
+        vehicle<Transform>.Rotation = spawnRotation
+        vehicle<AngkotRide>.Driver = player as entity<Entity>
+        player<Player>.__Owned6Angkot__ = vehicle
+        SendSpawnTip(player, 1)
+    }
+}

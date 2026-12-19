@@ -178,10 +178,10 @@
           "enableBorderImage": true,
           "clickHandlers": [
             {
-              "type": "eca",
-              "fileID": "l3gmf44gpca-mxl8x10e-q5snbdd7byr",
-              "funcKey": "Y=VY!z/u%[FiH`TA:E*@",
-              "eventName": "OnClick"
+              "eventName": "OnClick",
+              "funcKey": "OnSpawnClicked",
+              "type": "ugcscript",
+              "fileID": "3kmhy1ts6po-mxsowixf-4uzjsrufnjj"
             }
           ],
           "disableCollider": false,
@@ -223,7 +223,11 @@
         }
       },
       "ecaScripts": [],
-      "ecaProps": {},
+      "ecaProps": {
+        "HudButtonWidget": {},
+        "HudWidget": {},
+        "Entity": {}
+      },
       "componentList": [],
       "entityTagData": {
         "tagPointers": []
@@ -271,20 +275,20 @@
   },
   "ecaScripts": [
     {
-      "fileId": "dpg50w0rfyg-mxhng65d-k8zeaarlvsb",
-      "filePath": "Assets\\Scripts\\VehicleSpawnPrompt.fcg",
+      "fileId": "3kmhy1ts6po-mxsowixf-4uzjsrufnjj",
+      "filePath": "Assets\\Scripts\\Server\\AngkotSpawnServer.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
       "fileType": "ugcscript"
     },
     {
-      "fileId": "l3gmf44gpca-mxl8x10e-q5snbdd7byr",
-      "filePath": "Assets\\Scripts\\Server\\AngkotSpawn.eca",
+      "fileId": "gf5w6ks8b5c-mxsowizz-d7wj1ql6q7a",
+      "filePath": "Assets\\Scripts\\Client\\AngkotSpawnTipsClient.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
-      "fileType": "eca"
+      "fileType": "ugcscript"
     }
   ],
   "ecaProps": {

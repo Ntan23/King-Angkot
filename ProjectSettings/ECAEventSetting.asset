@@ -467,6 +467,26 @@
       ],
       "apiTargetV2": "server",
       "key": "signal_85891501"
+    },
+    "signal_25225988": {
+      "name": "OnAngkotSpawnTip",
+      "enitityType": "Component",
+      "typeID": 100035,
+      "propCount": 2,
+      "props": [
+        {
+          "name": "player",
+          "value": "Player",
+          "key": 0
+        },
+        {
+          "name": "messageCode",
+          "value": "Int",
+          "key": 1
+        }
+      ],
+      "apiTargetV2": "both",
+      "key": "signal_25225988"
     }
   },
   "customName": {
@@ -492,8 +512,9 @@
     "OnAngkotNavigationRide": "signal_83629905",
     "OnAngkotBalancesLoaded": "signal_93894804",
     "OnAngkotNavigationTarget": "signal_86156044",
-    "OnAngkotUpgradePurchased": "signal_85891501"
+    "OnAngkotUpgradePurchased": "signal_85891501",
+    "OnAngkotSpawnTip": "signal_25225988"
   },
   "children": []
 }
-//"{FE:{"v":"1.19.4689915","c":{"FF":5001},"s":100}
+//"{FE:{"v":"1.20.4813431","c":{"FF":5001},"s":100}

@@ -405,8 +405,7 @@
             },
             {
               "id": "dAwCPiHg",
-              "scriptName": "ExitText",
-              "_isNewInSession": true
+              "scriptName": "ExitText"
             }
           ]
         },
@@ -994,6 +993,18 @@
             "fileType": "prefab"
           },
           "scriptName": "SportsCar",
+          "children": []
+        },
+        {
+          "refer": {
+            "fileId": "zdsxhg6b4p-mxl8w1f7-ruvvg16hj2k",
+            "filePath": "Assets\\Prefabs\\AngkotBermuda.prefab",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "prefab"
+          },
+          "scriptName": "AngkotBermuda",
           "children": []
         }
       ]

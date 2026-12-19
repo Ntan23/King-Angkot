@@ -537,7 +537,7 @@ graph AngkotRideServer {
             ClearButtons()
             RemoveTag(driver, "KA_Drive_Active")
             driver<Visibility>.IsVisible = wasVisible
-            SetDefaultUIStatus(driver, DefaultUIType.MovingJoystick, (-1) as ThreeStatusSwitch)
+            SetDefaultUIStatus(driver, DefaultUIType.MovingJoystick, ThreeStatusSwitch.Show)
             RestoreCamera()
             returnTicks = 4
         }

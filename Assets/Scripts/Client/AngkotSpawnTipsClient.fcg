@@ -1,0 +1,48 @@
+// Localizes and displays player-facing Angkot spawn tips.
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Player.fcc" as PlayerLib
+
+[platform_client]
+graph AngkotSpawnTipsClient {
+    event OnAngkotSpawnTip(player entity<Player>, messageCode int) {
+        var localPlayer = GetLocalPlayer()
+        if localPlayer == nil || player != localPlayer {
+            return
+        }
+
+        var isIndonesian = GetLocalLanguage() == LanguageType.Indonesian
+        var message = ""
+        switch messageCode {
+            case 1:
+                message = "Angkot spawned. Walk to your angkot."
+                if isIndonesian {
+                    message = "Angkot sudah dipanggil. Jalan ke angkotmu."
+                }
+            case 2:
+                message = "Exit the Angkot first."
+                if isIndonesian {
+                    message = "Keluar dari angkot terlebih dahulu."
+                }
+            case 3:
+                message = "Your Angkot is already spawned."
+                if isIndonesian {
+                    message = "Angkotmu sudah dipanggil."
+                }
+            case 4:
+                message = "Angkot could not be created."
+                if isIndonesian {
+                    message = "Angkot gagal dibuat."
+                }
+            case 5:
+                message = "No clear ground. Turn and try again."
+                if isIndonesian {
+                    message = "Area depan terhalang. Putar lalu coba lagi."
+                }
+            default:
+                return
+        }
+
+        NotifyShowTips(localPlayer, message, ColorGet(255, 217, 126), 2600)
+    }
+}
