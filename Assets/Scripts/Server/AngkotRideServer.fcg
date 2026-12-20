@@ -11,6 +11,7 @@ import "Convert.fcc" as ConvertLib
 import "List.fcc" as ListLib
 import "Time.fcc" as TimeLib
 import "./VehicleUpgrades.fcg" as Upgrades
+import "../../../Assets/Scripts/TutorialEvents.fcc" as TutorialEvents
 
 [platform_server]
 graph AngkotRideServer {
@@ -60,6 +61,7 @@ graph AngkotRideServer {
             }
             RemoveTag(driver, "KA_Drive_Door")
             Upgrades.ApplyCapacity(driver, thisEntity<Entity>)
+            BroadcastCustomEvent(OnTutorialAngkotSpawned, PlatformType.Server, List<object>{driver, thisEntity<Entity>})
         }
         if returnTicks > 0 {
             returnTicks = returnTicks - 1

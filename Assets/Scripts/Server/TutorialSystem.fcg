@@ -1,0 +1,110 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as Runtime
+import "../../../Assets/Scripts/TutorialEvents.fcc" as TutorialEvents
+
+[platform_server]
+graph TutorialSystem {
+    chose bool = false
+    spawned bool = false
+    entered bool = false
+    finished bool = false
+    hudReady bool = false
+    lastSent int = -2
+    completedHere bool = false
+
+    func ClearSession() {
+        chose = false
+        spawned = false
+        entered = false
+        finished = false
+        hudReady = false
+        lastSent = -2
+        completedHere = false
+    }
+
+    event OnAwake() {
+        ClearSession()
+    }
+
+    event OnPlayerQuit(player entity<Player>) {
+        if player == (thisEntity as entity<Player>) {
+            ClearSession()
+        }
+    }
+
+    // Retain every milestone, but reveal only the contiguous prefix.
+    func Progress() int {
+        if !chose { return 0 }
+        if !spawned { return 1 }
+        if !entered { return 2 }
+        if !finished { return 3 }
+        return 4
+    }
+
+    func Sync(player entity<Player>, force bool) {
+        if player == nil || player != (thisEntity as entity<Player>) || !HasComponent(player, typeof(Runtime.PlayerRuntimeData)) || !player<Runtime.PlayerRuntimeData>.balancesReady {
+            return
+        }
+        var steps = Progress()
+        if player<Runtime.PlayerRuntimeData>.TutorialCompleted {
+            if !completedHere {
+                steps = -1
+            }
+        } else if steps == 4 {
+            completedHere = true
+            player<Runtime.PlayerRuntimeData>.TutorialCompleted = true
+            player<Runtime.PlayerRuntimeData>.rewardRevision += 1
+            BroadcastCustomEvent(OnTutorialProgressUpdated, PlatformType.Server, List<object>{player, steps})
+        }
+        if hudReady && (force || steps != lastSent) {
+            lastSent = steps
+            BroadcastCustomEvent(OnTutorialProgressUpdated, PlatformType.Client, List<object>{player, steps})
+        }
+    }
+
+    event OnTutorialHUDReady(player entity<Player>) {
+        if player != nil && player == (thisEntity as entity<Player>) {
+            hudReady = true
+            Sync(player, true)
+        }
+    }
+
+    event OnAngkotBalancesLoaded(player entity<Player>) {
+        Sync(player, false)
+    }
+
+    event OnTutorialRouteConfirmed(player entity<Player>) {
+        if player != nil && player == (thisEntity as entity<Player>) {
+            chose = true
+            Sync(player, false)
+        }
+    }
+
+    func IsOwnedRide(player entity<Player>, vehicle entity<Entity>) bool {
+        return player != nil && player == (thisEntity as entity<Player>) && vehicle != nil &&
+            HasComponent(vehicle, typeof(AngkotRide)) && vehicle<AngkotRide>.Driver == (player as entity<Entity>)
+    }
+
+    event OnTutorialAngkotSpawned(player entity<Player>, vehicle entity<Entity>) {
+        if IsOwnedRide(player, vehicle) {
+            spawned = true
+            Sync(player, false)
+        }
+    }
+
+    event OnAngkotEntered(player entity<Player>, vehicle entity<Entity>) {
+        if IsOwnedRide(player, vehicle) && HasTag(player, "KA_Drive_Active") {
+            entered = true
+            Sync(player, false)
+        }
+    }
+
+    event OnAngkotRouteCompleted(player entity<Player>) {
+        if player != nil && player == (thisEntity as entity<Player>) {
+            finished = true
+            Sync(player, false)
+        }
+    }
+}

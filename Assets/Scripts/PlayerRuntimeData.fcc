@@ -4,4 +4,5 @@ component PlayerRuntimeData {
     rewardRevision int = 0
     speedLevel int = 0
     capacityLevel int = 0
+    TutorialCompleted bool = false
 }

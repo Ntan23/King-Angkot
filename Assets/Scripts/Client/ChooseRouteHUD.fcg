@@ -6,6 +6,7 @@ import "Math.fcc" as MathLib
 import "List.fcc" as ListLib
 import "Map.fcc" as MapLib
 import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/TutorialEvents.fcc" as TutorialEvents
 import "../../../Assets/Scripts/RouteConfig.fcc" as RouteConfigLib
 import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressLib
 import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as PlayerRuntimeDataLib
@@ -359,6 +360,12 @@ graph ChooseRouteHUD {
         }
         if !MapLib.ContainKey(popupOpenByPlayer, player) || !popupOpenByPlayer[player] {
             routeButtonByPlayer[player]<CustomUI>.IsVisible = true
+        }
+    }
+
+    event OnTutorialRouteConfirmed(player entity<Player>) {
+        if player != nil && player == GetLocalPlayer() {
+            CloseRouteSelectionPopup(player)
         }
     }
 

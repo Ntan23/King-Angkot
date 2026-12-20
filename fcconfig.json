@@ -5,6 +5,6 @@
       "path": "Assets"
     }
   ],
-  "CorePath": "C:\\Users\\Elshad\\AppData\\Local\\Programs\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release",
-  "CompilerExecutable": "C:\\Users\\Elshad\\AppData\\Local\\Programs\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release\\fccompile_external.exe"
+  "CorePath": "C:\\Program Files\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release",
+  "CompilerExecutable": "C:\\Program Files\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release\\fccompile.exe"
 }

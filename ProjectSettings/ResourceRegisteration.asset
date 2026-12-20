@@ -348,6 +348,14 @@
             {
               "id": "Tf9QQAnW",
               "scriptName": "RouteBFameCount"
+            },
+            {
+              "id": "boVLdeWO",
+              "scriptName": "RouteAConfirmButton"
+            },
+            {
+              "id": "VMvlKpx3",
+              "scriptName": "RouteBConfirmButton"
             }
           ]
         },
@@ -585,6 +593,43 @@
             {
               "id": "M6i5greK",
               "scriptName": "CapacityAction"
+            }
+          ]
+        },
+        {
+          "refer": {
+            "fileId": "yadevvx2048-mxt46u21-7tdtrbzzfal",
+            "filePath": "Assets\\UI\\TutorialHUD.ui",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "ui"
+          },
+          "scriptName": "TutorialHUD",
+          "children": [
+            {
+              "id": "XZWTFlL3",
+              "scriptName": "Heading"
+            },
+            {
+              "id": "dADqYxxR",
+              "scriptName": "Progress"
+            },
+            {
+              "id": "CZqrhZfJ",
+              "scriptName": "Choose"
+            },
+            {
+              "id": "Llvczg5k",
+              "scriptName": "Spawn"
+            },
+            {
+              "id": "pJAl6BcD",
+              "scriptName": "Enter"
+            },
+            {
+              "id": "jqrXBuXj",
+              "scriptName": "Finish"
             }
           ]
         }

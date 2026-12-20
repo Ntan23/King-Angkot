@@ -1211,6 +1211,117 @@
                         "tagPointers": []
                       },
                       "m_ApplyingPreviewAnimation": false
+                    },
+                    {
+                      "_entityName": "RouteAConfirmButton",
+                      "_tag": {
+                        "type": "UIButtonEntity",
+                        "resourceId": ""
+                      },
+                      "_entityId": "boVLdeWO",
+                      "children": [],
+                      "prefabVariant": null,
+                      "activeValue": {
+                        "selfValue": true,
+                        "valueTag": "activeValue"
+                      },
+                      "unlockedValue": null,
+                      "editorLockValue": false,
+                      "editorVisibleValue": true,
+                      "propsData": {
+                        "activeSelf": true,
+                        "transform": {
+                          "rotate": 0,
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "sizeDelta": {
+                            "x": 200,
+                            "y": 200
+                          }
+                        },
+                        "alpha": 1,
+                        "priority": 0,
+                        "button": {
+                          "spriteName": {
+                            "fileId": "4fea53c19488f972a3e911c826b1bea7",
+                            "filePath": "lib://fftextures/WorkshopIconLibrary/UGC_Btn_02_Big_Normal.png",
+                            "_tag": {
+                              "type": "GFileRefer"
+                            },
+                            "fileType": "texture"
+                          },
+                          "normal": "#FFFFFF",
+                          "highlight": "#e2a222",
+                          "pressed": "#C5C5C5",
+                          "disabled": "#494949",
+                          "onClicks": [],
+                          "enableBorderImage": true,
+                          "clickHandlers": [
+                            {
+                              "type": "ugcscript",
+                              "fileID": "2onimmeabtk-mxien6c6-jcn7oq567zk",
+                              "funcKey": "OnRouteCardClicked",
+                              "eventName": "OnClick"
+                            }
+                          ],
+                          "disableCollider": false,
+                          "fillType": 1,
+                          "slicedBorder": {
+                            "left": 0,
+                            "right": 0,
+                            "top": 0,
+                            "bottom": 0
+                          },
+                          "tiledBorder": {
+                            "left": 0,
+                            "right": 0,
+                            "top": 0,
+                            "bottom": 0
+                          },
+                          "centerInvisible": false,
+                          "fillDir": 0,
+                          "fillAmount": 0,
+                          "invertFill": false,
+                          "reverse": {
+                            "x": false,
+                            "y": false
+                          },
+                          "flip": 0,
+                          "gradient": 1,
+                          "gradientTop": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1
+                          },
+                          "gradientBottom": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1
+                          }
+                        }
+                      },
+                      "ecaScripts": [],
+                      "ecaProps": {},
+                      "componentList": [],
+                      "entityTagData": {
+                        "tagPointers": []
+                      }
                     }
                   ],
                   "prefabVariant": null,
@@ -2712,6 +2823,117 @@
                       "m_ApplyingPreviewAnimation": false,
                       "editorLockValue": false,
                       "editorVisibleValue": true
+                    },
+                    {
+                      "_entityName": "RouteBConfirmButton",
+                      "_tag": {
+                        "type": "UIButtonEntity",
+                        "resourceId": ""
+                      },
+                      "_entityId": "VMvlKpx3",
+                      "children": [],
+                      "prefabVariant": null,
+                      "activeValue": {
+                        "selfValue": true,
+                        "valueTag": "activeValue"
+                      },
+                      "unlockedValue": null,
+                      "editorLockValue": false,
+                      "editorVisibleValue": true,
+                      "propsData": {
+                        "activeSelf": true,
+                        "transform": {
+                          "rotate": 0,
+                          "anchorMin": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchorMax": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "sizeDelta": {
+                            "x": 200,
+                            "y": 200
+                          }
+                        },
+                        "alpha": 1,
+                        "priority": 0,
+                        "button": {
+                          "spriteName": {
+                            "fileId": "4fea53c19488f972a3e911c826b1bea7",
+                            "filePath": "lib://fftextures/WorkshopIconLibrary/UGC_Btn_02_Big_Normal.png",
+                            "_tag": {
+                              "type": "GFileRefer"
+                            },
+                            "fileType": "texture"
+                          },
+                          "normal": "#FFFFFF",
+                          "highlight": "#e2a222",
+                          "pressed": "#C5C5C5",
+                          "disabled": "#494949",
+                          "onClicks": [],
+                          "enableBorderImage": true,
+                          "clickHandlers": [
+                            {
+                              "type": "ugcscript",
+                              "fileID": "2onimmeabtk-mxien6c6-jcn7oq567zk",
+                              "funcKey": "OnRouteCardClicked",
+                              "eventName": "OnClick"
+                            }
+                          ],
+                          "disableCollider": false,
+                          "fillType": 1,
+                          "slicedBorder": {
+                            "left": 0,
+                            "right": 0,
+                            "top": 0,
+                            "bottom": 0
+                          },
+                          "tiledBorder": {
+                            "left": 0,
+                            "right": 0,
+                            "top": 0,
+                            "bottom": 0
+                          },
+                          "centerInvisible": false,
+                          "fillDir": 0,
+                          "fillAmount": 0,
+                          "invertFill": false,
+                          "reverse": {
+                            "x": false,
+                            "y": false
+                          },
+                          "flip": 0,
+                          "gradient": 1,
+                          "gradientTop": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1
+                          },
+                          "gradientBottom": {
+                            "r": 255,
+                            "g": 255,
+                            "b": 255,
+                            "a": 1
+                          }
+                        }
+                      },
+                      "ecaScripts": [],
+                      "ecaProps": {},
+                      "componentList": [],
+                      "entityTagData": {
+                        "tagPointers": []
+                      }
                     }
                   ],
                   "prefabVariant": null,

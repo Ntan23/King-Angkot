@@ -73,7 +73,15 @@
     },
     {
       "fileId": "im8uvuw05ac-mxe4yaow-ullm1ssk9o",
-      "filePath": "Assets\\Scripts\\Server\\PlayerSaveLoadData.fcg",
+      "filePath": "Assets\\Scripts\\Server\\PlayerSaveLoadSystem.fcg",
+      "_tag": {
+        "type": "GFileRefer"
+      },
+      "fileType": "ugcscript"
+    },
+    {
+      "fileId": "mlge7hsgekc-mxt4byq5-k2ltq5qe5u",
+      "filePath": "Assets\\Scripts\\Server\\TutorialSystem.fcg",
       "_tag": {
         "type": "GFileRefer"
       },
