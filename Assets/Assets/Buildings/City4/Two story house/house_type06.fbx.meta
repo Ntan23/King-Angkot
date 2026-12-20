@@ -1,0 +1,82 @@
+{
+  "fileId": "et2xi1wgzl-mxjtyzh8-fpjrlf0hn1k",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "house_type06.~@FFFUB",
+        "MeshName": "house_type06",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "house_type06",
+      "ImportSucceeded": true,
+      "MaterialCount": 5,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "border"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "window"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "roof"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "door"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "_defaultMat"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "house_type06",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "et2xi1wgzl-mxjtyzh8-fpjrlf0hn1k-house_type06.~@FFFUB": 0
+  }
+}

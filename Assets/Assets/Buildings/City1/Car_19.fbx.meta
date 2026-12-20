@@ -1,0 +1,228 @@
+{
+  "fileId": "wjcu2dt7r2q-mxjt8xxx-oyprdbdo6pm",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Car_19.~@FFFUB",
+        "MeshName": "Car_19",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Car_19_Wheel_Front_Left.~@FFFUB",
+        "MeshName": "Car_19_Wheel_Front_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Car_19_Wheel_Front_Right.~@FFFUB",
+        "MeshName": "Car_19_Wheel_Front_Right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Car_19_Wheel_Rear_Left.~@FFFUB",
+        "MeshName": "Car_19_Wheel_Rear_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Car_19_Wheel_Rear_Right.~@FFFUB",
+        "MeshName": "Car_19_Wheel_Rear_Right",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Car_19",
+      "ImportSucceeded": true,
+      "MaterialCount": 7,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Car_Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Color_Glossy"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Metal"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "Car_Taillights"
+        },
+        {
+          "Index": 5,
+          "MaterialName": "Car_Headlights"
+        },
+        {
+          "Index": 6,
+          "MaterialName": "Glass"
+        }
+      ],
+      "MeshCount": 5,
+      "MeshDetail": [
+        {
+          "MeshName": "Car_19",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Car_19_Wheel_Front_Right",
+          "MaterialIndex": [
+            1,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              738525,
+              -1,
+              10632,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Car_19_Wheel_Rear_Right",
+          "MaterialIndex": [
+            1,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              738525,
+              1,
+              10632,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Car_19_Wheel_Rear_Left",
+          "MaterialIndex": [
+            1,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              739502,
+              1,
+              10632,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Car_19_Wheel_Front_Left",
+          "MaterialIndex": [
+            1,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              739502,
+              -1,
+              10632,
+              0,
+              4
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "wjcu2dt7r2q-mxjt8xxx-oyprdbdo6pm-Car_19.~@FFFUB": 0,
+    "wjcu2dt7r2q-mxjt8xxx-oyprdbdo6pm-Car_19_Wheel_Front_Left.~@FFFUB": 0,
+    "wjcu2dt7r2q-mxjt8xxx-oyprdbdo6pm-Car_19_Wheel_Front_Right.~@FFFUB": 0,
+    "wjcu2dt7r2q-mxjt8xxx-oyprdbdo6pm-Car_19_Wheel_Rear_Left.~@FFFUB": 0,
+    "wjcu2dt7r2q-mxjt8xxx-oyprdbdo6pm-Car_19_Wheel_Rear_Right.~@FFFUB": 0
+  }
+}

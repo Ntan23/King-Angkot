@@ -1,0 +1,72 @@
+{
+  "fileId": "4loehsi0lwc-mxjt97t0-zeuhiyc0zhl",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "traffic_light_002.~@FFFUB",
+        "MeshName": "traffic_light_002",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "traffic_light_002",
+      "ImportSucceeded": true,
+      "MaterialCount": 3,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Road_Signs"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Emissive"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "traffic_light_002",
+          "MaterialIndex": [
+            0,
+            1,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "4loehsi0lwc-mxjt97t0-zeuhiyc0zhl-traffic_light_002.~@FFFUB": 0
+  }
+}

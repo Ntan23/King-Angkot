@@ -1,0 +1,72 @@
+{
+  "fileId": "y0h67346dx-mxjt94xe-dcm6rhzhrk",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Signboard_01.~@FFFUB",
+        "MeshName": "Signboard_01",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Signboard_01",
+      "ImportSucceeded": true,
+      "MaterialCount": 3,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Glass"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Emissive"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Signboard_01",
+          "MaterialIndex": [
+            0,
+            1,
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "y0h67346dx-mxjt94xe-dcm6rhzhrk-Signboard_01.~@FFFUB": 0
+  }
+}

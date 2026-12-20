@@ -1,0 +1,77 @@
+{
+  "fileId": "76sykyxuan9-mxr8nmqr-d2euxpbkg6g",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Plane.541.~@FFFUB",
+        "MeshName": "Plane.541",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "SplitRoad",
+      "ImportSucceeded": true,
+      "MaterialCount": 4,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Sidewalk"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Asphalt"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "LinesWhite"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "ConcreteWall"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Plane.541",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              52.0288,
+              0.15,
+              -108.62
+            ],
+            "Rotation": [
+              -90,
+              90,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "76sykyxuan9-mxr8nmqr-d2euxpbkg6g-Plane.541.~@FFFUB": 0
+  }
+}

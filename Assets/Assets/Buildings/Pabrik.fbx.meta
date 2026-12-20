@@ -1,0 +1,62 @@
+{
+  "fileId": "1697i6pnaqp-mxsjsba8-dfhqbp7h3fl",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246.~@FFFUB",
+        "MeshName": "tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Pabrik",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Material_tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "1697i6pnaqp-mxsjsba8-dfhqbp7h3fl-tripo_node_5583e1d1-3a96-4ec4-9561-598618beb246.~@FFFUB": 0
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "fileId": "7eszyt501qx-mxjt8ut0-nz7ci2ucdgs",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Billboard_4x1_03.~@FFFUB",
+        "MeshName": "Billboard_4x1_03",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Billboard_4x1_03_Line.~@FFFUB",
+        "MeshName": "Billboard_4x1_03_Line",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "Billboard_4x1_03",
+      "ImportSucceeded": true,
+      "MaterialCount": 3,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Color"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Billboard"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "scrolling text"
+        }
+      ],
+      "MeshCount": 2,
+      "MeshDetail": [
+        {
+          "MeshName": "Billboard_4x1_03",
+          "MaterialIndex": [
+            0,
+            1
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "MeshName": "Billboard_4x1_03_Line",
+          "MaterialIndex": [
+            2
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "7eszyt501qx-mxjt8ut0-nz7ci2ucdgs-Billboard_4x1_03.~@FFFUB": 0,
+    "7eszyt501qx-mxjt8ut0-nz7ci2ucdgs-Billboard_4x1_03_Line.~@FFFUB": 0
+  }
+}

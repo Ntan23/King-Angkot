@@ -1,0 +1,77 @@
+{
+  "fileId": "at0rhhp5kjb-mxtsxafx-bvpg8jvv1bq",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Plane.715.~@FFFUB",
+        "MeshName": "Plane.715",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "turn",
+      "ImportSucceeded": true,
+      "MaterialCount": 4,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "LinesWhite.001"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "ConcreteWall.001"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "Sidewalk.001"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Asphalt.001"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Plane.715",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "Transform": {
+            "Position": [
+              12.3831,
+              0.03,
+              -47.7173
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "at0rhhp5kjb-mxtsxafx-bvpg8jvv1bq-Plane.715.~@FFFUB": 0
+  }
+}

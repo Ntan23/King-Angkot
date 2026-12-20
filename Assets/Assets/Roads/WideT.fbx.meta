@@ -1,0 +1,87 @@
+{
+  "fileId": "mgygt2rt2nr-mxr9acwi-jl6v2o1abxo",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "Circle.001.~@FFFUB",
+        "MeshName": "Circle.001",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "WideT",
+      "ImportSucceeded": true,
+      "MaterialCount": 5,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Asphalt.002"
+        },
+        {
+          "Index": 1,
+          "MaterialName": "Gras.002"
+        },
+        {
+          "Index": 2,
+          "MaterialName": "ConcreteWall.002"
+        },
+        {
+          "Index": 3,
+          "MaterialName": "Sidewalk.002"
+        },
+        {
+          "Index": 4,
+          "MaterialName": "LinesWhite.002"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "Circle.001",
+          "MaterialIndex": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "Transform": {
+            "Position": [
+              -48,
+              7018,
+              0,
+              15,
+              -151,
+              645
+            ],
+            "Rotation": [
+              -90,
+              -6,
+              0.46594,
+              3,
+              9.9186e-8
+            ],
+            "Scale": [
+              100,
+              100,
+              100
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "mgygt2rt2nr-mxr9acwi-jl6v2o1abxo-Circle.001.~@FFFUB": 3
+  }
+}

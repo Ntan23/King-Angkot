@@ -1,0 +1,62 @@
+{
+  "fileId": "jteqw8q5ez9-mxsri3q0-nmtm5vjiky",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_9828a520-a1a9-440f-9c54-ec10fa502c11.~@FFFUB",
+        "MeshName": "tripo_node_9828a520-a1a9-440f-9c54-ec10fa502c11",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "pirateShip",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Material_tripo_node_9828a520-a1a9-440f-9c54-ec10fa502c11"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_9828a520-a1a9-440f-9c54-ec10fa502c11",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              0,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "jteqw8q5ez9-mxsri3q0-nmtm5vjiky-tripo_node_9828a520-a1a9-440f-9c54-ec10fa502c11.~@FFFUB": 0
+  }
+}

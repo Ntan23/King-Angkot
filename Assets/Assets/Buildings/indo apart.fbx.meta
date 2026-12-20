@@ -1,0 +1,64 @@
+{
+  "fileId": "p0phgq9qv4-mxolf5j8-nq81fvw5tvd",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_4ba0b0ff.~@FFFUB",
+        "MeshName": "tripo_node_4ba0b0ff",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "indo apart",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "tripo_mat_4ba0b0ff"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_4ba0b0ff",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -1,
+              0.00049012,
+              0,
+              -2,
+              0.00098023
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "p0phgq9qv4-mxolf5j8-nq81fvw5tvd-tripo_node_4ba0b0ff.~@FFFUB": 0
+  }
+}

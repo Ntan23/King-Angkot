@@ -1,0 +1,65 @@
+{
+  "fileId": "s7qjdyfp08-mxshjcuh-tj4gcp6wmo",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_3c9d1967.~@FFFUB",
+        "MeshName": "tripo_node_3c9d1967",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "hotel",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "tripo_mat_3c9d1967"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_3c9d1967",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              -1,
+              0.00049012,
+              -3,
+              3.0872e-20,
+              -1,
+              0.00049012
+            ],
+            "Rotation": [
+              -90,
+              0,
+              0
+            ],
+            "Scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "s7qjdyfp08-mxshjcuh-tj4gcp6wmo-tripo_node_3c9d1967.~@FFFUB": 0
+  }
+}
