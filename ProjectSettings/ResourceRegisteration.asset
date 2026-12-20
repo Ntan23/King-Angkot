@@ -1072,7 +1072,20 @@
     },
     "sound": {
       "id": "sound",
-      "children": []
+      "children": [
+        {
+          "refer": {
+            "fileId": "dx4hl14402t-mxujp9rp-2tqsw9nr872",
+            "filePath": "Assets\\SFX\\car_engine_loop.wav",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "sound"
+          },
+          "scriptName": "AngkotEngineLoop",
+          "children": []
+        }
+      ]
     },
     "fitem": {
       "id": "fitem",

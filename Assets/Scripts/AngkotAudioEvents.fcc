@@ -1,0 +1,7 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+
+// Sent only to the driver's client, addressed to this ride's root entity.
+[platform_server]
+[platform_client]
+event OnAngkotEngineState(owner entity<Player>, sequence int, driving bool, speed float, topSpeed float, throttle bool, reverse bool, braking bool, autoGas bool)
