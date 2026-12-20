@@ -1,0 +1,62 @@
+{
+  "fileId": "wl03jvsjkxh-mxtzf0g4-mw78p436dam",
+  "globalscale": 1,
+  "enabletangent": false,
+  "properties": {
+    "Common": ""
+  },
+  "subDynamicResources": {},
+  "version": "1.6.5",
+  "manifest": {
+    "Meshes": [
+      {
+        "Name": "tripo_node_66b8a95f-a119-4e40-9bf8-c87f03153015.~@FFFUB",
+        "MeshName": "tripo_node_66b8a95f-a119-4e40-9bf8-c87f03153015",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      }
+    ],
+    "BoneInfos": [],
+    "Anims": [],
+    "ManifestJSON": {
+      "FBXName": "museum",
+      "ImportSucceeded": true,
+      "MaterialCount": 1,
+      "MaterialDetail": [
+        {
+          "Index": 0,
+          "MaterialName": "Material_tripo_node_66b8a95f-a119-4e40-9bf8-c87f03153015"
+        }
+      ],
+      "MeshCount": 1,
+      "MeshDetail": [
+        {
+          "MeshName": "tripo_node_66b8a95f-a119-4e40-9bf8-c87f03153015",
+          "MaterialIndex": [
+            0
+          ],
+          "Transform": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Rotation": [
+              -0.00000432571,
+              0,
+              0
+            ],
+            "Scale": [
+              52.7494,
+              52.7494,
+              52.7494
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "subColliderLOD": {
+    "wl03jvsjkxh-mxtzf0g4-mw78p436dam-tripo_node_66b8a95f-a119-4e40-9bf8-c87f03153015.~@FFFUB": 0
+  }
+}
