@@ -47,6 +47,8 @@ graph AngkotRideServer {
     roadGrade float
     chassisLift float
     crestClearance float
+    // The alley sidewalk rises 0.2551 m. Keep the original tolerance on slopes.
+    curbHeight float = 0.26
     shownSpeed int
 
     audioSequence int
@@ -404,7 +406,8 @@ graph AngkotRideServer {
                 depthLimit = depths[index]
                 var normal = normals[index]
                 var point = points[index]
-                result = Vector3{3.0, referenceY, 0.0}
+                // Retain the lip height for bounded recovery; 3 still means steep.
+                result = Vector3{3.0, point.Y - 0.045, 0.0}
                 // Keep the nearest solid hit, even when it rejects this move.
                 if normal.Y >= 0.70 {
                     var forwardGrade = -(normal.X * s + normal.Z * c) / normal.Y
@@ -416,7 +419,11 @@ graph AngkotRideServer {
         return result
     }
 
-    // A flat obstacle top or a missing shoulder must not tilt the van onto a wall.
+    func LevelSupport(sample Vector3) bool {
+        return MathLib.Abs(sample.X) <= 0.10 && MathLib.Abs(sample.Z) <= 0.10
+    }
+
+    // Only extend wheel travel between nearly level surfaces.
     func WheelHeight(nx float, nz float, s float, c float, middle Vector3, forward float, side float) float {
         var x = nx + s * forward + c * side
         var z = nz + c * forward - s * side
@@ -426,7 +433,11 @@ graph AngkotRideServer {
             return predicted
         }
         var other = middle.Y + sample.X * forward + sample.Z * side
-        if sample.Y < MathLib.Min(predicted, other) - 0.14 || sample.Y > MathLib.Max(predicted, other) + 0.14 {
+        var tolerance = 0.14
+        if LevelSupport(middle) && LevelSupport(sample) && MathLib.Abs(sample.Y - middle.Y) <= curbHeight {
+            tolerance = curbHeight
+        }
+        if sample.Y < MathLib.Min(predicted, other) - tolerance || sample.Y > MathLib.Max(predicted, other) + tolerance {
             return predicted
         }
         return sample.Y
@@ -452,6 +463,21 @@ graph AngkotRideServer {
         var nz = pos.Z + c * run
         var previousRoad = pos.Y - chassisLift
         var middle = ProbeRoad(nx, nz, previousRoad, 0.9, s, c)
+        // At low speed the center can land on either beveled edge of the curb.
+        // Require level landings on both sides, with the hit between their heights.
+        var ahead = 0.40
+        if run < 0.0 {
+            ahead = -ahead
+        }
+        if middle.X > 2.5 && MathLib.Abs(middle.Y - previousRoad) <= curbHeight {
+            var entry = ProbeRoad(nx - s * ahead, nz - c * ahead, previousRoad, 0.9, s, c)
+            var landing = ProbeRoad(nx + s * ahead, nz + c * ahead, previousRoad, 0.9, s, c)
+            if LevelSupport(entry) && LevelSupport(landing) && MathLib.Abs(entry.Y - landing.Y) <= curbHeight &&
+                MathLib.Abs(entry.Y - previousRoad) <= curbHeight && MathLib.Abs(landing.Y - previousRoad) <= curbHeight &&
+                middle.Y >= MathLib.Min(entry.Y, landing.Y) - 0.02 && middle.Y <= MathLib.Max(entry.Y, landing.Y) + 0.02 {
+                middle = landing
+            }
+        }
         if middle.X > 2.5 {
             return false
         }
@@ -465,7 +491,16 @@ graph AngkotRideServer {
             middle = (near + far) * 0.5
         }
         var grade = MathLib.Max(MathLib.Abs(middle.X), MathLib.Abs(roadGrade))
-        if MathLib.Abs(middle.Y - previousRoad) > 0.14 + MathLib.Abs(run) * grade {
+        var step = MathLib.Abs(middle.Y - previousRoad)
+        var exceedsGrade = step > 0.14 + MathLib.Abs(run) * grade
+        if exceedsGrade && step <= curbHeight && LevelSupport(middle) && MathLib.Abs(roadGrade) <= 0.10 {
+            // Confirm that the new level continues beyond the lip in the direction of travel.
+            var support = ProbeRoad(nx + s * ahead, nz + c * ahead, middle.Y, 0.9, s, c)
+            if LevelSupport(support) && MathLib.Abs(support.Y - middle.Y) <= 0.03 {
+                exceedsGrade = false
+            }
+        }
+        if exceedsGrade {
             return false
         }
 
