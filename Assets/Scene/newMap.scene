@@ -834,6 +834,2252 @@
           },
           "editorLockValue": false,
           "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Stops",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": "Primitive/Empty"
+          },
+          "_entityId": "qSW8sxj9",
+          "children": [
+            {
+              "_entityName": "Route A",
+              "_tag": {
+                "type": "UGCSceneEntity",
+                "resourceId": "Primitive/Empty"
+              },
+              "_entityId": "IMGE7dZM",
+              "children": [
+                {
+                  "_entityName": "Terminal Utama (1)",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "d8pDXPX5",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": 61.11100769042969,
+                    "y": 0,
+                    "z": 53.06300735473633
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Pasar Rakyat (1)",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "jWpJbcDb",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": 81.84501647949219,
+                    "y": 0,
+                    "z": -98.72502136230469
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Kota Tengah (1)",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "XHHxqUin",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": -11.32200813293457,
+                    "y": 0,
+                    "z": -77.09800720214844
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Data Center (1)",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "LX6vriV8",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": -119.88099670410156,
+                    "y": 0,
+                    "z": -147.6110076904297
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Sekolah Maju",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "MozYXPjJ",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": -11.753435134887695,
+                    "y": 0,
+                    "z": 270.3695983886719
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                }
+              ],
+              "prefabVariant": null,
+              "activeValue": {
+                "selfValue": true,
+                "valueTag": "activeValue"
+              },
+              "unlockedValue": null,
+              "editorLockValue": false,
+              "editorVisibleValue": true,
+              "position": {
+                "x": 22.375000953674316,
+                "y": 0,
+                "z": -1.0061981201171875
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "BTPath": [
+                null
+              ],
+              "visible": true,
+              "VisibilityLayer": 0,
+              "modelOptimization": 0,
+              "streamingLayer": "",
+              "attributes": [
+                2,
+                4
+              ],
+              "isTrigger": false,
+              "collidable": true,
+              "physicalLayer": 0,
+              "aoiSetting": 0,
+              "initialTypes": {},
+              "componentList": [],
+              "entityTagData": {
+                "tagPointers": []
+              },
+              "mesh": null,
+              "materials": [],
+              "colliders": [],
+              "IsNPC": false,
+              "isCreateAsEmpty": true,
+              "Rigidbody": {
+                "Type": 1,
+                "Mass": 1,
+                "CenterOfMass": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "UseGravity": true,
+                "Drag": 0.05,
+                "AngularDrag": 0.05,
+                "FreezePosX": false,
+                "FreezeRotX": false,
+                "FreezePosY": false,
+                "FreezeRotY": false,
+                "FreezePosZ": false,
+                "FreezeRotZ": false
+              },
+              "ecaScripts": [],
+              "ecaProps": {
+                "CustomLevelObject": {},
+                "LevelObject": {},
+                "Transform": {},
+                "Entity": {},
+                "Visibility": {}
+              },
+              "propsData": {},
+              "entityVersion": 3
+            },
+            {
+              "_entityName": "Route B",
+              "_tag": {
+                "type": "UGCSceneEntity",
+                "resourceId": "Primitive/Empty"
+              },
+              "_entityId": "sUx6pfVe",
+              "children": [
+                {
+                  "_entityName": "Terminal Utama",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "aEDcxl4K",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": 75.39000701904297,
+                    "y": -0.00000762939453125,
+                    "z": 76.20188903808594
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Gang Sempit",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "maXdDKWc",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": 101.64974212646484,
+                    "y": 0,
+                    "z": 284.7087707519531
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Museum Tua",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "ZxSqpvQg",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": 23.584373474121094,
+                    "y": -0.000003814697265625,
+                    "z": -224.81251525878906
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Pulau Mimpi",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "gta7WFVG",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": -146.4241943359375,
+                    "y": 0,
+                    "z": -5.173297882080078
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Stadium Internasional",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "Q5wbMYlU",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": -199.19793701171875,
+                    "y": 0,
+                    "z": -90.56150817871094
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte RS Prima",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "N21fqLv0",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": 151.51687622070312,
+                    "y": 0,
+                    "z": 213.65013122558594
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Kota Tengah",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "u3xADw1m",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": 2.9569005966186523,
+                    "y": 0,
+                    "z": -53.95918655395508
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Data Center",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "gPIxoQ8C",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": -105.60248565673828,
+                    "y": 0,
+                    "z": -124.47187805175781
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                },
+                {
+                  "_entityName": "Halte Pasar Rakyat",
+                  "_tag": {
+                    "type": "UGCSceneEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "opwzBqnI",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
+                  "position": {
+                    "x": 96.12407684326172,
+                    "y": 0,
+                    "z": -75.58564758300781
+                  },
+                  "scale": {
+                    "x": 1,
+                    "y": 46.20000076293945,
+                    "z": 1
+                  },
+                  "rotation": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 0
+                  },
+                  "BTPath": [
+                    null
+                  ],
+                  "visible": true,
+                  "VisibilityLayer": 0,
+                  "modelOptimization": 0,
+                  "streamingLayer": "",
+                  "attributes": [
+                    2,
+                    4
+                  ],
+                  "isTrigger": false,
+                  "collidable": true,
+                  "physicalLayer": 0,
+                  "aoiSetting": 0,
+                  "initialTypes": {},
+                  "componentList": [
+                    "MeshRender",
+                    "ColliderShape",
+                    "Collider"
+                  ],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "mesh": {
+                    "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                    "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                    "_tag": {
+                      "type": "GFileRefer"
+                    },
+                    "fileType": "mesh"
+                  },
+                  "materials": [
+                    {
+                      "fileId": "8k5yi4al74s-mxh1e9tt-i77a9pn2ybm",
+                      "filePath": "Assets\\Materials\\beam.mat",
+                      "_tag": {
+                        "type": "GFileRefer"
+                      },
+                      "fileType": "material"
+                    }
+                  ],
+                  "colliders": [
+                    {
+                      "enable": true,
+                      "colliderType": "MeshCollider",
+                      "meshUUID": {
+                        "fileId": "wehss29x://bd350b6d-6306-4bc9-834b-1246ecda5e40-Cylinder001.~@FFFUB",
+                        "filePath": "wehss29x://Meshes/cylinder.fbx/Cylinder001",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "mesh"
+                      },
+                      "position": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "size": {
+                        "x": 1,
+                        "y": 1,
+                        "z": 1
+                      },
+                      "rotation": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                      },
+                      "radius": 0.5,
+                      "height": 1,
+                      "isConvexIfMesh": false
+                    }
+                  ],
+                  "IsNPC": false,
+                  "isCreateAsEmpty": false,
+                  "Rigidbody": {
+                    "Type": 1,
+                    "Mass": 1,
+                    "CenterOfMass": {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    },
+                    "UseGravity": true,
+                    "Drag": 0.05,
+                    "AngularDrag": 0.05,
+                    "FreezePosX": false,
+                    "FreezeRotX": false,
+                    "FreezePosY": false,
+                    "FreezeRotY": false,
+                    "FreezePosZ": false,
+                    "FreezeRotZ": false
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {
+                    "CustomLevelObject": {},
+                    "LevelObject": {},
+                    "Transform": {},
+                    "Entity": {},
+                    "Visibility": {},
+                    "MeshRender": {},
+                    "ColliderShape": {},
+                    "Collider": {}
+                  },
+                  "propsData": {},
+                  "entityVersion": 3,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true
+                }
+              ],
+              "prefabVariant": null,
+              "activeValue": {
+                "selfValue": true,
+                "valueTag": "activeValue"
+              },
+              "unlockedValue": null,
+              "editorLockValue": false,
+              "editorVisibleValue": true,
+              "position": {
+                "x": 8.095704396565756,
+                "y": -0.0000012715657552083333,
+                "z": -24.145362006293404
+              },
+              "scale": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "BTPath": [
+                null
+              ],
+              "visible": true,
+              "VisibilityLayer": 0,
+              "modelOptimization": 0,
+              "streamingLayer": "",
+              "attributes": [
+                2,
+                4
+              ],
+              "isTrigger": false,
+              "collidable": true,
+              "physicalLayer": 0,
+              "aoiSetting": 0,
+              "initialTypes": {},
+              "componentList": [],
+              "entityTagData": {
+                "tagPointers": []
+              },
+              "mesh": null,
+              "materials": [],
+              "colliders": [],
+              "IsNPC": false,
+              "isCreateAsEmpty": true,
+              "Rigidbody": {
+                "Type": 1,
+                "Mass": 1,
+                "CenterOfMass": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                },
+                "UseGravity": true,
+                "Drag": 0.05,
+                "AngularDrag": 0.05,
+                "FreezePosX": false,
+                "FreezeRotX": false,
+                "FreezePosY": false,
+                "FreezeRotY": false,
+                "FreezePosZ": false,
+                "FreezeRotZ": false
+              },
+              "ecaScripts": [],
+              "ecaProps": {
+                "CustomLevelObject": {},
+                "LevelObject": {},
+                "Transform": {},
+                "Entity": {},
+                "Visibility": {}
+              },
+              "propsData": {},
+              "entityVersion": 3
+            }
+          ],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": null,
+          "editorLockValue": false,
+          "editorVisibleValue": true,
+          "position": {
+            "x": 15.863654242621529,
+            "y": 22.878999286227756,
+            "z": 134.50782267252603
+          },
+          "scale": {
+            "x": 1,
+            "y": 1,
+            "z": 1
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": null,
+          "materials": [],
+          "colliders": [],
+          "IsNPC": false,
+          "isCreateAsEmpty": true,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {}
+          },
+          "propsData": {},
+          "entityVersion": 3
         }
       ],
       "prefabVariant": null,
@@ -1610,6 +3856,172 @@
             "x": 27.62567138671875,
             "y": 0.12399999797344208,
             "z": 139.3756103515625
+          },
+          "scale": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": 270,
+            "y": 0,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "buy1gt0cmav-mxr83s7w-oev3lc0hc5-Plane.578.~@FFFUB",
+            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad.fbx\\Plane.578.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
+              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "buy1gt0cmav-mxr83s7w-oev3lc0hc5-Plane.578.~@FFFUB",
+                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad.fbx\\Plane.578.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Plane.578 (4)",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "repkoLVE",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": -22.203887939453125,
+            "y": 0.12399999797344208,
+            "z": 209.5931396484375
           },
           "scale": {
             "x": 100,
@@ -4761,341 +7173,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -22.21331787109375,
+            "x": -22.2130126953125,
             "y": -0.017999999225139618,
-            "z": 185.20263671875
-          },
-          "scale": {
-            "x": 100,
-            "y": 100,
-            "z": 100
-          },
-          "rotation": {
-            "x": 270,
-            "y": 180,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "w0nux1fq20k-mxr83r5m-kp5ufl9syv-Plane.571.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\StraightRoad4.fbx\\Plane.571.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "w0nux1fq20k-mxr83r5m-kp5ufl9syv-Plane.571.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\StraightRoad4.fbx\\Plane.571.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": false,
-          "editorVisibleValue": true
-        },
-        {
-          "_entityName": "Plane.571 (19)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "w9MZhpMo",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": -22.21331787109375,
-            "y": -0.017999999225139618,
-            "z": 195.6556396484375
-          },
-          "scale": {
-            "x": 100,
-            "y": 100,
-            "z": 100
-          },
-          "rotation": {
-            "x": 270,
-            "y": 180,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "w0nux1fq20k-mxr83r5m-kp5ufl9syv-Plane.571.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\StraightRoad4.fbx\\Plane.571.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "w0nux1fq20k-mxr83r5m-kp5ufl9syv-Plane.571.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\StraightRoad4.fbx\\Plane.571.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": false,
-          "editorVisibleValue": true
-        },
-        {
-          "_entityName": "Plane.571 (18)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "JkzWsWru",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": -22.21331787109375,
-            "y": -0.017999999225139618,
-            "z": 206.05963134765625
+            "z": 185.2030029296875
           },
           "scale": {
             "x": 100,
@@ -5259,13 +7339,13 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -22.21331787109375,
+            "x": -22.2130126953125,
             "y": -0.017999999225139618,
-            "z": 211.68463134765625
+            "z": 212.71771240234375
           },
           "scale": {
             "x": 100,
-            "y": 100,
+            "y": 90,
             "z": 100
           },
           "rotation": {
@@ -6072,12 +8152,12 @@
           "editorVisibleValue": true
         },
         {
-          "_entityName": "Plane.471",
+          "_entityName": "Plane.471 (3)",
           "_tag": {
             "type": "UGCSceneEntity",
             "resourceId": ""
           },
-          "_entityId": "mtQ4vAvR",
+          "_entityId": "h0etLVBf",
           "children": [],
           "prefabVariant": null,
           "activeValue": {
@@ -6088,11 +8168,9 @@
             "selfValue": true,
             "valueTag": "unlockedValue"
           },
-          "editorLockValue": false,
-          "editorVisibleValue": true,
           "position": {
-            "x": -307.0760192871094,
-            "y": 0.1519765853881836,
+            "x": -266.7774353027344,
+            "y": 0.15199999511241913,
             "z": -76.739990234375
           },
           "scale": {
@@ -6243,7 +8321,183 @@
             "Collider": {}
           },
           "propsData": {},
-          "entityVersion": 3
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Plane.471 (4)",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "rzMfQcRM",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": -227.34799194335938,
+            "y": 0.15199999511241913,
+            "z": -216.53900146484375
+          },
+          "scale": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": 270,
+            "y": 270,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "2ioym33uwhw-mxr8nr3r-9pmzhlmvnrn-Plane.471.~@FFFUB",
+            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad2.fbx\\Plane.471.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
+              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "2ioym33uwhw-mxr8nr3r-9pmzhlmvnrn-Plane.471.~@FFFUB",
+                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad2.fbx\\Plane.471.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
         },
         {
           "_entityName": "Plane.471 (2)",
@@ -9552,12 +11806,12 @@
           "editorVisibleValue": true
         },
         {
-          "_entityName": "Circle.697 (9)",
+          "_entityName": "Circle.697 (8)",
           "_tag": {
             "type": "UGCSceneEntity",
             "resourceId": ""
           },
-          "_entityId": "ba3qxc8C",
+          "_entityId": "UT6gaRVW",
           "children": [],
           "prefabVariant": null,
           "activeValue": {
@@ -9569,14 +11823,14 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -261.3580017089844,
-            "y": -0.029998779296875,
+            "x": -278.3326721191406,
+            "y": -0.029999999329447746,
             "z": -76.78497314453125
           },
           "scale": {
             "x": 100,
-            "y": 100.00000762939453,
-            "z": 100.00000762939453
+            "y": 100,
+            "z": 100
           },
           "rotation": {
             "x": 270,
@@ -9726,12 +11980,12 @@
           "editorVisibleValue": true
         },
         {
-          "_entityName": "Circle.697 (8)",
+          "_entityName": "Circle.697 (9)",
           "_tag": {
             "type": "UGCSceneEntity",
             "resourceId": ""
           },
-          "_entityId": "UT6gaRVW",
+          "_entityId": "FWPZitmc",
           "children": [],
           "prefabVariant": null,
           "activeValue": {
@@ -9743,14 +11997,14 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -281.3290100097656,
-            "y": -0.029998779296875,
+            "x": -298.5848083496094,
+            "y": -0.029999999329447746,
             "z": -76.78497314453125
           },
           "scale": {
-            "x": 100,
-            "y": 100.00000762939453,
-            "z": 100.00000762939453
+            "x": 105,
+            "y": 100,
+            "z": 100
           },
           "rotation": {
             "x": 270,
@@ -12858,186 +15112,12 @@
           "editorVisibleValue": true
         },
         {
-          "_entityName": "Circle.697 (15)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "NBqeK1DP",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": -240.94900512695312,
-            "y": -0.029998779296875,
-            "z": -216.593994140625
-          },
-          "scale": {
-            "x": 100,
-            "y": 100.00000762939453,
-            "z": 100.00000762939453
-          },
-          "rotation": {
-            "x": 270,
-            "y": 0,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": false,
-          "editorVisibleValue": true
-        },
-        {
           "_entityName": "Circle.697 (19)",
           "_tag": {
             "type": "UGCSceneEntity",
             "resourceId": ""
           },
-          "_entityId": "VFsu627g",
+          "_entityId": "w81eTTdY",
           "children": [],
           "prefabVariant": null,
           "activeValue": {
@@ -13049,14 +15129,14 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -221.11898803710938,
-            "y": -0.029998779296875,
+            "x": -240.01431274414062,
+            "y": -0.029999999329447746,
             "z": -216.593994140625
           },
           "scale": {
-            "x": 100,
-            "y": 100.00000762939453,
-            "z": 100.00000762939453
+            "x": 110,
+            "y": 100,
+            "z": 100
           },
           "rotation": {
             "x": 270,
@@ -26028,9 +28108,9 @@
                 "valueTag": "unlockedValue"
               },
               "position": {
-                "x": -369.2900085449219,
+                "x": -372.18896484375,
                 "y": 0,
-                "z": 875.53369140625
+                "z": 875.5339965820312
               },
               "scale": {
                 "x": 2,
@@ -30526,7 +32606,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -30593,7 +32676,8 @@
         "LevelObject": {},
         "Transform": {},
         "Entity": {},
-        "Visibility": {}
+        "Visibility": {},
+        "MeshRender": {}
       },
       "propsData": {},
       "entityVersion": 3
@@ -31282,7 +33366,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -31349,7 +33436,8 @@
         "LevelObject": {},
         "Transform": {},
         "Entity": {},
-        "Visibility": {}
+        "Visibility": {},
+        "MeshRender": {}
       },
       "propsData": {},
       "entityVersion": 3
@@ -31382,9 +33470,9 @@
           "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
-            "x": 101.62091064453125,
-            "y": -0.5129847526550293,
-            "z": 269.08447265625
+            "x": 97.07080078125,
+            "y": -0.5130000114440918,
+            "z": 269.083984375
           },
           "scale": {
             "x": 15,
@@ -32410,7 +34498,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 1,
+          "tempIndex": 78,
           "itemID": 240,
           "seParent": null,
           "ecaScripts": [
@@ -32490,7 +34578,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 2,
+          "tempIndex": 79,
           "itemID": 240,
           "seParent": null,
           "ecaScripts": [
@@ -32574,7 +34662,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 3,
+          "tempIndex": 80,
           "itemID": 38,
           "seParent": null,
           "ecaScripts": [
@@ -32798,7 +34886,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 4,
+          "tempIndex": 81,
           "itemID": 104,
           "seParent": null,
           "ecaScripts": [
@@ -32878,7 +34966,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 5,
+          "tempIndex": 82,
           "itemID": 104,
           "seParent": null,
           "ecaScripts": [
@@ -32960,7 +35048,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 6,
+          "tempIndex": 83,
           "itemID": 104,
           "seParent": null,
           "ecaScripts": [
@@ -33042,7 +35130,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 7,
+          "tempIndex": 84,
           "itemID": 104,
           "seParent": null,
           "ecaScripts": [
@@ -33124,7 +35212,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 8,
+          "tempIndex": 85,
           "itemID": 104,
           "seParent": null,
           "ecaScripts": [
@@ -33206,7 +35294,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 9,
+          "tempIndex": 86,
           "itemID": 104,
           "seParent": null,
           "ecaScripts": [
@@ -33288,7 +35376,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 10,
+          "tempIndex": 87,
           "itemID": 104,
           "seParent": null,
           "ecaScripts": [
@@ -33370,7 +35458,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 11,
+          "tempIndex": 88,
           "itemID": 104,
           "seParent": null,
           "ecaScripts": [
@@ -33420,9 +35508,9 @@
           "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
-            "x": -125.59646606445312,
-            "y": -0.5510001182556152,
-            "z": -169.49227905273438
+            "x": -125.59597778320312,
+            "y": -0.5509999990463257,
+            "z": -174.2906494140625
           },
           "scale": {
             "x": 1,
@@ -33431,7 +35519,7 @@
           },
           "rotation": {
             "x": 0,
-            "y": 89.99992370605469,
+            "y": 90,
             "z": 0
           },
           "BTPath": [
@@ -33454,7 +35542,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 12,
+          "tempIndex": 89,
           "itemID": 41,
           "seParent": null,
           "ecaScripts": [
@@ -33536,7 +35624,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 13,
+          "tempIndex": 90,
           "itemID": 254,
           "seParent": null,
           "ecaScripts": [
@@ -33561,88 +35649,6 @@
             "ParticleCount": 0,
             "TextureMemory": 307424,
             "ModelMemory": 145700,
-            "AudioMemory": 0
-          }
-        },
-        {
-          "_entityName": "Guard Tower",
-          "_tag": {
-            "type": "SceneEditEntity",
-            "resourceId": "Primitive/Empty"
-          },
-          "_entityId": "NcEs7jIL",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "editorLockValue": false,
-          "editorVisibleValue": true,
-          "position": {
-            "x": -28.36566162109375,
-            "y": -0.7260003089904785,
-            "z": -143.91201782226562
-          },
-          "scale": {
-            "x": 1,
-            "y": 1,
-            "z": 1
-          },
-          "rotation": {
-            "x": 0,
-            "y": 179.99998474121094,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "tempIndex": 14,
-          "itemID": 11,
-          "seParent": null,
-          "ecaScripts": [
-            null
-          ],
-          "ecaProps": {
-            "DummyLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "Collider": {}
-          },
-          "_performanceConfigData": {
-            "ItemID": 11,
-            "MeshCount": 2693,
-            "ColliderMeshCount": 0,
-            "MaterialCount": 1,
-            "AnimationCount": 0,
-            "BoneCount": 0,
-            "ParticleEmitterCount": 0,
-            "ParticleCount": 0,
-            "TextureMemory": 87644,
-            "ModelMemory": 332362,
             "AudioMemory": 0
           }
         },
@@ -33700,7 +35706,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 15,
+          "tempIndex": 91,
           "itemID": 95,
           "seParent": null,
           "ecaScripts": [
@@ -33780,7 +35786,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 16,
+          "tempIndex": 92,
           "itemID": 95,
           "seParent": null,
           "ecaScripts": [
@@ -33864,7 +35870,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 17,
+          "tempIndex": 93,
           "itemID": 226,
           "seParent": null,
           "ecaScripts": [
@@ -33946,7 +35952,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 18,
+          "tempIndex": 94,
           "itemID": 256,
           "seParent": null,
           "ecaScripts": [
@@ -34026,7 +36032,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 19,
+          "tempIndex": 95,
           "itemID": 256,
           "seParent": null,
           "ecaScripts": [
@@ -34110,7 +36116,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 20,
+          "tempIndex": 96,
           "itemID": 248,
           "seParent": null,
           "ecaScripts": [
@@ -37174,7 +39180,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 21,
+          "tempIndex": 97,
           "itemID": 143,
           "seParent": null,
           "ecaScripts": [
@@ -37270,7 +39276,7 @@
           "entityTagData": {
             "tagPointers": []
           },
-          "tempIndex": 22,
+          "tempIndex": 98,
           "itemID": 132,
           "seParent": null,
           "ecaScripts": [
@@ -37911,7 +39917,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
@@ -37978,7 +39987,8 @@
         "LevelObject": {},
         "Transform": {},
         "Entity": {},
-        "Visibility": {}
+        "Visibility": {},
+        "MeshRender": {}
       },
       "propsData": {},
       "entityVersion": 3
