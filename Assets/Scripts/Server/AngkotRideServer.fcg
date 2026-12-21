@@ -559,11 +559,22 @@ graph AngkotRideServer {
         var origin = Vector3{pos.X + MathLib.Cos(yaw) * side, pos.Y + 1.8, pos.Z - MathLib.Sin(yaw) * side}
         SingleRaycast(origin, Vector3{0.0, -1.0, 0.0}, 3.0, List<int>{}, false, out var floorEntity, out var point, out var depth, out var normal)
         if normal.Y <= 0.8 || MathLib.Abs(point.Y - pos.Y) >= 0.8 {
+            var reason = "EXIT_HEIGHT"
+            if floorEntity == nil && MathLib.Magnitude(normal) == 0.0 {
+                reason = "EXIT_NO_GROUND"
+            } else if normal.Y <= 0.8 {
+                reason = "EXIT_BAD_NORMAL"
+            }
+            LogInfo("[KA_EXIT] " + reason + " van=" + ConvertLib.ToString(thisEntity<Entity>) + " side=" + ConvertLib.ToString(side) +
+                " origin=" + ConvertLib.ToString(origin) + " floor=" + ConvertLib.ToString(floorEntity) + " depth=" + ConvertLib.ToString(depth) +
+                " normalY=" + ConvertLib.ToString(normal.Y) + " heightDelta=" + ConvertLib.ToString(point.Y - pos.Y))
             return false
         }
         var center = Vector3{point.X, point.Y + 1.04, point.Z}
         BoxOverlap(Vector3{0.43, 0.82, 0.43}, center, Vector3{0.0, 0.0, 0.0}, List<int>{}, false, out var obstacles)
         if ListLib.Length(obstacles) > 0 {
+            LogInfo("[KA_EXIT] EXIT_OCCUPIED van=" + ConvertLib.ToString(thisEntity<Entity>) + " side=" + ConvertLib.ToString(side) +
+                " center=" + ConvertLib.ToString(center) + " count=" + ConvertLib.ToString(ListLib.Length(obstacles)) + " first=" + ConvertLib.ToString(obstacles[0]))
             return false
         }
         PlayerLib.Teleport(driver, Vector3{point.X, point.Y + 0.15, point.Z}, Vector3{MathLib.Sin(yaw), 0.0, MathLib.Cos(yaw)})
@@ -573,6 +584,9 @@ graph AngkotRideServer {
     func ExitRide() {
         if !TryExit(2.15) {
             if !TryExit(-2.15) {
+                var exitFrom = thisEntity<Transform>.Position
+                LogInfo("[KA_EXIT] EXIT_FALLBACK van=" + ConvertLib.ToString(thisEntity<Entity>) + " pos=" + ConvertLib.ToString(exitFrom) +
+                    " boardPoint=" + ConvertLib.ToString(boardPoint) + " distance=" + ConvertLib.ToString(MathLib.Magnitude(boardPoint - exitFrom)))
                 PlayerLib.Teleport(driver, boardPoint, Vector3{MathLib.Sin(yaw), 0.0, MathLib.Cos(yaw)})
             }
         }
