@@ -16,14 +16,14 @@
         "OrgExtName": ".~@FFFUB"
       },
       {
-        "Name": "Car_19_Wheel_Front_Left.~@FFFUB",
-        "MeshName": "Car_19_Wheel_Front_Left",
+        "Name": "Car_19_Wheel_Front_Right.~@FFFUB",
+        "MeshName": "Car_19_Wheel_Front_Right",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       },
       {
-        "Name": "Car_19_Wheel_Front_Right.~@FFFUB",
-        "MeshName": "Car_19_Wheel_Front_Right",
+        "Name": "Car_19_Wheel_Rear_Right.~@FFFUB",
+        "MeshName": "Car_19_Wheel_Rear_Right",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       },
@@ -34,8 +34,8 @@
         "OrgExtName": ".~@FFFUB"
       },
       {
-        "Name": "Car_19_Wheel_Rear_Right.~@FFFUB",
-        "MeshName": "Car_19_Wheel_Rear_Right",
+        "Name": "Car_19_Wheel_Front_Left.~@FFFUB",
+        "MeshName": "Car_19_Wheel_Front_Left",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       }
@@ -115,9 +115,12 @@
           ],
           "Transform": {
             "Position": [
-              0.738525,
-              -1.10632,
-              0.4
+              0,
+              738525,
+              -1,
+              10632,
+              0,
+              4
             ],
             "Rotation": [
               0,
@@ -139,9 +142,12 @@
           ],
           "Transform": {
             "Position": [
-              0.738525,
-              1.10632,
-              0.4
+              0,
+              738525,
+              1,
+              10632,
+              0,
+              4
             ],
             "Rotation": [
               0,
@@ -163,9 +169,12 @@
           ],
           "Transform": {
             "Position": [
-              -0.739502,
-              1.10632,
-              0.4
+              0,
+              739502,
+              1,
+              10632,
+              0,
+              4
             ],
             "Rotation": [
               0,
@@ -187,9 +196,12 @@
           ],
           "Transform": {
             "Position": [
-              -0.739502,
-              -1.10632,
-              0.4
+              0,
+              739502,
+              -1,
+              10632,
+              0,
+              4
             ],
             "Rotation": [
               0,
