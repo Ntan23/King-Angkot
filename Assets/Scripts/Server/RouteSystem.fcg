@@ -347,14 +347,16 @@ graph RouteSystem {
             return
         }
         var previousRouteId = player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute as int
+        if previousRouteId != routeId {
+            player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = routeId
+            player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
+        }
         // A deliberate confirmation is distinct from startup sync and a route switch.
         BroadcastCustomEvent(OnTutorialRouteConfirmed, PlatformType.Server, List<object>{player})
         BroadcastCustomEvent(OnTutorialRouteConfirmed, PlatformType.Client, List<object>{player})
         if previousRouteId == routeId {
             return
         }
-        player<PlayerRouteProgressLib.PlayerRouteProgress>.ActiveRoute = routeId
-        player<PlayerRouteProgressLib.PlayerRouteProgress>.RouteStep = 0
         start RefreshPlayerRouteCamera(player)
         BroadcastRouteSwitchCommitted(targetPlayer as entity<Entity>, routeId)
         BroadcastActiveRoute(targetPlayer)

@@ -13,7 +13,9 @@ graph TutorialHUD {
     dismissed bool = false
     displayed int = -1
     rows List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUITutorialHUD.Choose, EResUITutorialHUD.Spawn, EResUITutorialHUD.Enter, EResUITutorialHUD.Finish}
-    titles List<string> = List<string>{"Choose route", "Spawn angkot", "Enter angkot", "Finish the route"}
+    objectiveBits List<int> = List<int>{1, 2, 4, 8}
+    titles List<string> = List<string>{"Choose A Route", "Spawn Your Angkot", "Enter Angkot", "Finish The Route Once"}
+    titlesID List<string> = List<string>{"Pilih 1 rute", "Panggil Angkot ", "Naik Angkot", "Selesaikan rute sekali"}
 
     async func Initialize() {
         if initializing || hud != nil || dismissed {
@@ -65,35 +67,53 @@ graph TutorialHUD {
             dismissed = true
             return
         }
-        if steps <= displayed || steps > 4 {
+        if steps == displayed || steps > 15 {
             return
         }
         displayed = steps
+        var isIndonesian = GetLocalLanguage() == LanguageType.Indonesian
+        var completedCount = 0
+        var firstIncompleteIndex = -1
+        for i, id in rows {
+            if (steps & objectiveBits[i]) != 0 {
+                completedCount++
+            } else if firstIncompleteIndex < 0 {
+                firstIncompleteIndex = i
+            }
+        }
         var progress = GetCustomUIWidget(hud, EResUITutorialHUD.Progress) as entity<UIWidgetLabel>
         if progress != nil {
-            progress<UIWidgetLabel>.Content = ConvertLib.ToString(steps) + "/4"
+            progress<UIWidgetLabel>.Content = ConvertLib.ToString(completedCount) + "/4"
         }
         for i, id in rows {
             var label = GetCustomUIWidget(hud, id) as entity<UIWidgetLabel>
             if label == nil {
                 continue
             }
-            if i < steps {
-                label<UIWidgetLabel>.Content = "✓  " + titles[i]
+            var title = titles[i]
+            if isIndonesian {
+                title = titlesID[i]
+            }
+            if (steps & objectiveBits[i]) != 0 {
+                label<UIWidgetLabel>.Content = "✓  " + title
                 label<UIWidgetLabel>.Color = ColorGet(108, 232, 158)
-            } else if i == steps {
-                label<UIWidgetLabel>.Content = "▶  " + titles[i]
+            } else if i == firstIncompleteIndex {
+                label<UIWidgetLabel>.Content = "▶  " + title
                 label<UIWidgetLabel>.Color = ColorGet(255, 212, 89)
             } else {
-                label<UIWidgetLabel>.Content = "○  " + titles[i]
+                label<UIWidgetLabel>.Content = "○  " + title
                 label<UIWidgetLabel>.Color = ColorGet(180, 190, 202)
             }
         }
         hud<CustomUI>.IsVisible = true
-        if steps == 4 {
+        if completedCount == 4 {
             var heading = GetCustomUIWidget(hud, EResUITutorialHUD.Heading) as entity<UIWidgetLabel>
             if heading != nil {
-                heading<UIWidgetLabel>.Content = "Tutorial completed!"
+                if isIndonesian {
+                    heading<UIWidgetLabel>.Content = "Tutorial selesai!"
+                } else {
+                    heading<UIWidgetLabel>.Content = "Tutorial completed!"
+                }
                 heading<UIWidgetLabel>.Color = ColorGet(108, 232, 158)
             }
             start HideAfterCompletion()

@@ -14,7 +14,7 @@ event OnAngkotRouteCompleted(player entity<Player>)
 [platform_server]
 event OnTutorialHUDReady(player entity<Player>)
 
-// 0..4 is live progress. A negative snapshot means already completed on disk.
+// Bits 0..3 record each objective independently. A negative snapshot means completed on disk.
 [platform_server]
 [platform_client]
 event OnTutorialProgressUpdated(player entity<Player>, steps int)

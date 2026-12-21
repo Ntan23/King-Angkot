@@ -2,6 +2,7 @@ import "StdLibrary.fcc" as StdLib
 import "Player.fcc" as PlayerLib
 import "EditorGenLib.fcc" as EditorLib
 import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as Runtime
+import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as RouteProgress
 import "../../../Assets/Scripts/TutorialEvents.fcc" as TutorialEvents
 
 [platform_server]
@@ -34,13 +35,14 @@ graph TutorialSystem {
         }
     }
 
-    // Retain every milestone, but reveal only the contiguous prefix.
+    // Each bit records one sticky objective so milestones can complete in any order.
     func Progress() int {
-        if !chose { return 0 }
-        if !spawned { return 1 }
-        if !entered { return 2 }
-        if !finished { return 3 }
-        return 4
+        var mask = 0
+        if chose { mask = mask | 1 }
+        if spawned { mask = mask | 2 }
+        if entered { mask = mask | 4 }
+        if finished { mask = mask | 8 }
+        return mask
     }
 
     func Sync(player entity<Player>, force bool) {
@@ -52,7 +54,7 @@ graph TutorialSystem {
             if !completedHere {
                 steps = -1
             }
-        } else if steps == 4 {
+        } else if steps == 15 {
             completedHere = true
             player<Runtime.PlayerRuntimeData>.TutorialCompleted = true
             player<Runtime.PlayerRuntimeData>.rewardRevision += 1
@@ -76,7 +78,9 @@ graph TutorialSystem {
     }
 
     event OnTutorialRouteConfirmed(player entity<Player>) {
-        if player != nil && player == (thisEntity as entity<Player>) {
+        if player != nil && player == (thisEntity as entity<Player>) &&
+            HasComponent(player, typeof(RouteProgress.PlayerRouteProgress)) &&
+            player<RouteProgress.PlayerRouteProgress>.ActiveRoute >= 0 {
             chose = true
             Sync(player, false)
         }

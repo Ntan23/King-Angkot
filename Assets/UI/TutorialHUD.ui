@@ -27,7 +27,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -129,7 +132,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -211,7 +217,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudImageWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -231,7 +241,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -263,7 +276,7 @@
             "priority": 0,
             "text": {
               "value": "OBJECTIVES",
-              "key": "",
+              "key": "ObjectivesHUD_ObjectivesText",
               "font": "Default",
               "fontSize": 14,
               "fontStyle": {
@@ -313,7 +326,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -332,7 +349,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -414,7 +434,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -433,7 +457,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -515,7 +542,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudImageWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -535,7 +566,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -566,8 +600,8 @@
             "alpha": 100,
             "priority": 0,
             "text": {
-              "value": "▶  Choose route",
-              "key": "",
+              "value": "○  Choose route",
+              "key": "ObjectivesHUD_ChooseRouteText",
               "font": "Default",
               "fontSize": 15,
               "fontStyle": {
@@ -617,7 +651,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -636,7 +674,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -668,7 +709,7 @@
             "priority": 0,
             "text": {
               "value": "○  Spawn angkot",
-              "key": "",
+              "key": "ObjectivesHUD_SpawnAngkot",
               "font": "Default",
               "fontSize": 15,
               "fontStyle": {
@@ -718,7 +759,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -737,7 +782,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -769,7 +817,7 @@
             "priority": 0,
             "text": {
               "value": "○  Enter angkot",
-              "key": "",
+              "key": "ObjectivesHUD_EnterAngkot",
               "font": "Default",
               "fontSize": 15,
               "fontStyle": {
@@ -819,7 +867,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -838,7 +890,10 @@
             "selfValue": true,
             "valueTag": "activeValue"
           },
-          "unlockedValue": null,
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
           "editorLockValue": false,
           "editorVisibleValue": true,
           "propsData": {
@@ -870,7 +925,7 @@
             "priority": 0,
             "text": {
               "value": "○  Finish the route",
-              "key": "",
+              "key": "ObjectivesHUD_FinishRoute",
               "font": "Default",
               "fontSize": 15,
               "fontStyle": {
@@ -920,7 +975,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -932,7 +991,10 @@
         "selfValue": true,
         "valueTag": "activeValue"
       },
-      "unlockedValue": null,
+      "unlockedValue": {
+        "selfValue": true,
+        "valueTag": "unlockedValue"
+      },
       "editorLockValue": false,
       "editorVisibleValue": true,
       "propsData": {
@@ -976,7 +1038,10 @@
     "selfValue": true,
     "valueTag": "activeValue"
   },
-  "unlockedValue": null,
+  "unlockedValue": {
+    "selfValue": true,
+    "valueTag": "unlockedValue"
+  },
   "editorLockValue": false,
   "editorVisibleValue": true,
   "propsData": {
