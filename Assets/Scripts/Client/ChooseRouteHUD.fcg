@@ -17,7 +17,10 @@ graph ChooseRouteHUD {
     // Add routes by appending aligned entries to these registration lists.
     routeRegistrationNames List<string> = List<string>{"Route A", "Route B"}
     routeRegistrationNamesID List<string> = List<string>{"Rute A", "Rute B"}
-    routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
+    // [OLD_MAP: OldBermuda]
+    // routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
+    // [NEW_MAP: newMap]
+    routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResScenenewMap.RouteA as entity<Entity>, EResScenenewMap.RouteB as entity<Entity>}
     routeGroupWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAGroup, EResUIChooseRoutePopup.RouteBGroup}
     routeUnlockedWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteAUnlockedVersion, EResUIChooseRoutePopup.RouteBUnlockedVersion}
     routeSelectButtonWidgetIds List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUIChooseRoutePopup.RouteASelectButton, EResUIChooseRoutePopup.RouteBSelectButton}

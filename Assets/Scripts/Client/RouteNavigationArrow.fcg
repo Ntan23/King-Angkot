@@ -31,10 +31,16 @@ graph RouteNavigationArrow {
 
     func GetRouteEntity(routeId int) entity<Entity> {
         if routeId == 0 {
-            return EResSceneOldBermuda.RouteA as entity<Entity>
+            // [OLD_MAP: OldBermuda]
+            // return EResSceneOldBermuda.RouteA as entity<Entity>
+            // [NEW_MAP: newMap]
+            return EResScenenewMap.RouteA as entity<Entity>
         }
         if routeId == 1 {
-            return EResSceneOldBermuda.RouteB as entity<Entity>
+            // [OLD_MAP: OldBermuda]
+            // return EResSceneOldBermuda.RouteB as entity<Entity>
+            // [NEW_MAP: newMap]
+            return EResScenenewMap.RouteB as entity<Entity>
         }
         return nil
     }
@@ -72,7 +78,10 @@ graph RouteNavigationArrow {
         if routeId == 1 {
             prefix = "RouteBTerminal"
         }
-        return Res.OldBermuda[(prefix + letter + "Trigger") as EResKeyOldBermuda]
+        // [OLD_MAP: OldBermuda]
+        // return Res.OldBermuda[(prefix + letter + "Trigger") as EResKeyOldBermuda]
+        // [NEW_MAP: newMap]
+        return Res.newMap[(prefix + letter + "Trigger") as EResKeynewMap]
     }
 
     func GetTargetTerminalName() string {

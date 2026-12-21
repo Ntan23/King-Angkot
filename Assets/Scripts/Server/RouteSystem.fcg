@@ -121,10 +121,16 @@ graph RouteSystem {
 
     func GetRouteEntity(routeId int) entity<Entity> {
         if routeId == 0 {
-            return EResSceneOldBermuda.RouteA
+            // [OLD_MAP: OldBermuda]
+            // return EResSceneOldBermuda.RouteA
+            // [NEW_MAP: newMap]
+            return EResScenenewMap.RouteA
         }
         if routeId == 1 {
-            return EResSceneOldBermuda.RouteB
+            // [OLD_MAP: OldBermuda]
+            // return EResSceneOldBermuda.RouteB
+            // [NEW_MAP: newMap]
+            return EResScenenewMap.RouteB
         }
         return nil
     }

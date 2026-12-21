@@ -22,10 +22,16 @@ graph PassengerClient {
 
     func GetRouteEntity(targetRouteId int) entity<Entity> {
         if targetRouteId == 0 {
-            return EResSceneOldBermuda.RouteA as entity<Entity>
+            // [OLD_MAP: OldBermuda]
+            // return EResSceneOldBermuda.RouteA as entity<Entity>
+            // [NEW_MAP: newMap]
+            return EResScenenewMap.RouteA as entity<Entity>
         }
         if targetRouteId == 1 {
-            return EResSceneOldBermuda.RouteB as entity<Entity>
+            // [OLD_MAP: OldBermuda]
+            // return EResSceneOldBermuda.RouteB as entity<Entity>
+            // [NEW_MAP: newMap]
+            return EResScenenewMap.RouteB as entity<Entity>
         }
         return nil
     }
@@ -109,7 +115,10 @@ graph PassengerClient {
             prefix = "RouteBTerminal"
         }
         var key = prefix + GetTerminalLetter(targetTerminalId) + suffix
-        return Res.OldBermuda[key as EResKeyOldBermuda]
+        // [OLD_MAP: OldBermuda]
+        // return Res.OldBermuda[key as EResKeyOldBermuda]
+        // [NEW_MAP: newMap]
+        return Res.newMap[key as EResKeynewMap]
     }
 
     func GetLocalPassengerVisualKey(queueTerminalId int, slotIndex int) int {

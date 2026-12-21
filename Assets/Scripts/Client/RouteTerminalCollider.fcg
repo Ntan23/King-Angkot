@@ -9,7 +9,10 @@ import "../../../Assets/Scripts/PlayerRouteProgress.fcc" as PlayerRouteProgressL
 
 [platform_client]
 graph RouteTerminalCollider {
-    routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
+    // [OLD_MAP: OldBermuda]
+    // routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResSceneOldBermuda.RouteA as entity<Entity>, EResSceneOldBermuda.RouteB as entity<Entity>}
+    // [NEW_MAP: newMap]
+    routeRegistrationEntities List<entity<Entity>> = List<entity<Entity>>{EResScenenewMap.RouteA as entity<Entity>, EResScenenewMap.RouteB as entity<Entity>}
     localShelterColliders Map<int, entity<Entity>> = Map<int, entity<Entity>>{}
     localShelterColliderInitStarted bool = false
     shelterColliderRefreshRunning bool = false
@@ -34,7 +37,10 @@ graph RouteTerminalCollider {
             prefix = "RouteBTerminal"
         }
         var key = prefix + terminalLetters[terminalId]
-        return Res.OldBermuda[key as EResKeyOldBermuda]
+        // [OLD_MAP: OldBermuda]
+        // return Res.OldBermuda[key as EResKeyOldBermuda]
+        // [NEW_MAP: newMap]
+        return Res.newMap[key as EResKeynewMap]
     }
 
     func GetShelterProxyKey(routeId int, terminalId int) int {

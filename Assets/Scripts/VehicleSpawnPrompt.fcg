@@ -8,6 +8,9 @@ graph VehicleSpawnPrompt {
     // Asks the zone to validate this player's click and attempt a vehicle spawn.
     func OnSpawnClicked(button entity<UIWidgetButton>, player entity<Player>) {
         LogInfo("[VehicleSpawn] button clicked; dispatching spawn request")
-        DispatchEvent(OnVehicleSpawnRequested, EResSceneOldBermuda.VehicleSpawnZone, List<object>{player})
+        // [OLD_MAP: OldBermuda]
+        // DispatchEvent(OnVehicleSpawnRequested, EResSceneOldBermuda.VehicleSpawnZone, List<object>{player})
+        // [NEW_MAP: newMap]
+        DispatchEvent(OnVehicleSpawnRequested, EResScenenewMap.VehicleSpawnZone, List<object>{player})
     }
 }

@@ -998,6 +998,313 @@
               "scriptName": "VehicleSpawnZone"
             }
           ]
+        },
+        {
+          "refer": {
+            "fileId": "h1ixbnyc0fm-mxjqp3ix-y2n0w2f7r7",
+            "filePath": "Assets\\Scene\\newMap.scene",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "scene"
+          },
+          "scriptName": "newMap",
+          "children": [
+            {
+              "id": "IMGE7dZM",
+              "scriptName": "RouteA",
+              "_isNewInSession": true
+            },
+            {
+              "id": "sUx6pfVe",
+              "scriptName": "RouteB",
+              "_isNewInSession": true
+            },
+            {
+              "id": "eBuSVhMR",
+              "scriptName": "TerminalA"
+            },
+            {
+              "id": "Nxx6wJOz",
+              "scriptName": "TerminalATrigger"
+            },
+            {
+              "id": "rMA4F2Sa",
+              "scriptName": "TerminalADropOffPoint"
+            },
+            {
+              "id": "xVuL3kFw",
+              "scriptName": "TerminalAPassengerWaitingPointA"
+            },
+            {
+              "id": "VV8MrvDn",
+              "scriptName": "TerminalAPassengerWaitingPointB"
+            },
+            {
+              "id": "KYwpiwU6",
+              "scriptName": "TerminalAPassengerWaitingPointC"
+            },
+            {
+              "id": "ylOflj37",
+              "scriptName": "TerminalAPassengerWaitingPointD"
+            },
+            {
+              "id": "JtO2TpuT",
+              "scriptName": "TerminalB"
+            },
+            {
+              "id": "ThVk2IKL",
+              "scriptName": "TerminalBTrigger"
+            },
+            {
+              "id": "B4APTbYh",
+              "scriptName": "TerminalBDropOffPoint"
+            },
+            {
+              "id": "cTGkw5av",
+              "scriptName": "TerminalBPassengerWaitingPointA"
+            },
+            {
+              "id": "bOCAXKjl",
+              "scriptName": "TerminalBPassengerWaitingPointB"
+            },
+            {
+              "id": "NxaRlACS",
+              "scriptName": "TerminalBPassengerWaitingPointC"
+            },
+            {
+              "id": "bmfoGexB",
+              "scriptName": "TerminalBPassengerWaitingPointD"
+            },
+            {
+              "id": "v3XjSPG3",
+              "scriptName": "TerminalC"
+            },
+            {
+              "id": "LnZYXGqL",
+              "scriptName": "TerminalCTrigger"
+            },
+            {
+              "id": "QLnRO9e7",
+              "scriptName": "TerminalCDropOffPoint"
+            },
+            {
+              "id": "Iu20AR5d",
+              "scriptName": "TerminalCPassengerWaitingPointA"
+            },
+            {
+              "id": "zmS2dDsN",
+              "scriptName": "TerminalCPassengerWaitingPointB"
+            },
+            {
+              "id": "k9brdM5k",
+              "scriptName": "TerminalCPassengerWaitingPointC"
+            },
+            {
+              "id": "JLpZzcqG",
+              "scriptName": "TerminalCPassengerWaitingPointD"
+            },
+            {
+              "id": "pEohmfB8",
+              "scriptName": "TerminalD"
+            },
+            {
+              "id": "wGOsT3kS",
+              "scriptName": "TerminalDTrigger"
+            },
+            {
+              "id": "L1tArFsh",
+              "scriptName": "TerminalDDropOffPoint"
+            },
+            {
+              "id": "goYxbpxn",
+              "scriptName": "TerminalDPassengerWaitingPointA"
+            },
+            {
+              "id": "JbLWULiF",
+              "scriptName": "TerminalDPassengerWaitingPointB"
+            },
+            {
+              "id": "rm87OdDU",
+              "scriptName": "TerminalDPassengerWaitingPointC"
+            },
+            {
+              "id": "kkVvG4tK",
+              "scriptName": "TerminalDPassengerWaitingPointD"
+            },
+            {
+              "id": "QHF03FDK",
+              "scriptName": "RouteBTerminalA"
+            },
+            {
+              "id": "yKbNju2c",
+              "scriptName": "RouteBTerminalATrigger"
+            },
+            {
+              "id": "YXlyA68e",
+              "scriptName": "RouteBTerminalADropOffPoint"
+            },
+            {
+              "id": "NzdO20Ok",
+              "scriptName": "RouteBTerminalAPassengerWaitingPointA"
+            },
+            {
+              "id": "E68bqBl7",
+              "scriptName": "RouteBTerminalAPassengerWaitingPointB"
+            },
+            {
+              "id": "UL6uzaSC",
+              "scriptName": "RouteBTerminalAPassengerWaitingPointC"
+            },
+            {
+              "id": "pRBQ3AqW",
+              "scriptName": "RouteBTerminalAPassengerWaitingPointD"
+            },
+            {
+              "id": "Ec9ujh8T",
+              "scriptName": "RouteBTerminalB"
+            },
+            {
+              "id": "TOgm0rfR",
+              "scriptName": "RouteBTerminalBTrigger"
+            },
+            {
+              "id": "GfXgfLHh",
+              "scriptName": "RouteBTerminalBDropOffPoint"
+            },
+            {
+              "id": "lWuKJbvu",
+              "scriptName": "RouteBTerminalBPassengerWaitingPointA"
+            },
+            {
+              "id": "aaSpRLP1",
+              "scriptName": "RouteBTerminalBPassengerWaitingPointB"
+            },
+            {
+              "id": "MyaYITvR",
+              "scriptName": "RouteBTerminalBPassengerWaitingPointC"
+            },
+            {
+              "id": "k4goyH8S",
+              "scriptName": "RouteBTerminalBPassengerWaitingPointD"
+            },
+            {
+              "id": "t55r8hEs",
+              "scriptName": "RouteBTerminalC"
+            },
+            {
+              "id": "fB4plySq",
+              "scriptName": "RouteBTerminalCTrigger"
+            },
+            {
+              "id": "dQpr8J3D",
+              "scriptName": "RouteBTerminalCDropOffPoint"
+            },
+            {
+              "id": "futb8gEZ",
+              "scriptName": "RouteBTerminalCPassengerWaitingPointA"
+            },
+            {
+              "id": "rnvjph0J",
+              "scriptName": "RouteBTerminalCPassengerWaitingPointB"
+            },
+            {
+              "id": "mXKEykNp",
+              "scriptName": "RouteBTerminalCPassengerWaitingPointC"
+            },
+            {
+              "id": "LkJcaWbt",
+              "scriptName": "RouteBTerminalCPassengerWaitingPointD"
+            },
+            {
+              "id": "ReA43aya",
+              "scriptName": "RouteBTerminalD"
+            },
+            {
+              "id": "a2kS8PCZ",
+              "scriptName": "RouteBTerminalDTrigger"
+            },
+            {
+              "id": "ZmrChJgi",
+              "scriptName": "RouteBTerminalDDropOffPoint"
+            },
+            {
+              "id": "WV3YNo66",
+              "scriptName": "RouteBTerminalDPassengerWaitingPointA"
+            },
+            {
+              "id": "f1m4PHxF",
+              "scriptName": "RouteBTerminalDPassengerWaitingPointB"
+            },
+            {
+              "id": "ACntdMOX",
+              "scriptName": "RouteBTerminalDPassengerWaitingPointC"
+            },
+            {
+              "id": "R7QHPckm",
+              "scriptName": "RouteBTerminalDPassengerWaitingPointD"
+            },
+            {
+              "id": "Yv08hpWv",
+              "scriptName": "RouteBTerminalE"
+            },
+            {
+              "id": "wlF16EyB",
+              "scriptName": "RouteBTerminalETrigger"
+            },
+            {
+              "id": "g8EZPWec",
+              "scriptName": "RouteBTerminalEDropOffPoint"
+            },
+            {
+              "id": "kk97yAGB",
+              "scriptName": "RouteBTerminalEPassengerWaitingPointA"
+            },
+            {
+              "id": "fkl8RMyH",
+              "scriptName": "RouteBTerminalEPassengerWaitingPointB"
+            },
+            {
+              "id": "BvHPlfrp",
+              "scriptName": "RouteBTerminalEPassengerWaitingPointC"
+            },
+            {
+              "id": "IjvUkjRD",
+              "scriptName": "RouteBTerminalEPassengerWaitingPointD"
+            },
+            {
+              "id": "tv26lZ3Q",
+              "scriptName": "RouteBTerminalF"
+            },
+            {
+              "id": "Ial1ydID",
+              "scriptName": "RouteBTerminalFTrigger"
+            },
+            {
+              "id": "W9SYSIdo",
+              "scriptName": "RouteBTerminalFDropOffPoint"
+            },
+            {
+              "id": "Y1TNfrXs",
+              "scriptName": "RouteBTerminalFPassengerWaitingPointA"
+            },
+            {
+              "id": "liwZomyz",
+              "scriptName": "RouteBTerminalFPassengerWaitingPointB"
+            },
+            {
+              "id": "GxMDZezy",
+              "scriptName": "RouteBTerminalFPassengerWaitingPointC"
+            },
+            {
+              "id": "MpDoRUB8",
+              "scriptName": "RouteBTerminalFPassengerWaitingPointD"
+            },
+            {
+              "id": "vD919hjN",
+              "scriptName": "VehicleSpawnZone"
+            }
+          ]
         }
       ]
     },

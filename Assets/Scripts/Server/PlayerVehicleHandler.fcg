@@ -42,10 +42,16 @@ graph PlayerVehicleHandler {
         var terminalCount = 0
         var route entity<Entity> = nil
         if routeId == 0 {
-            route = EResSceneOldBermuda.RouteA as entity<Entity>
+            // [OLD_MAP: OldBermuda]
+            // route = EResSceneOldBermuda.RouteA as entity<Entity>
+            // [NEW_MAP: newMap]
+            route = EResScenenewMap.RouteA as entity<Entity>
         }
         if routeId == 1 {
-            route = EResSceneOldBermuda.RouteB as entity<Entity>
+            // [OLD_MAP: OldBermuda]
+            // route = EResSceneOldBermuda.RouteB as entity<Entity>
+            // [NEW_MAP: newMap]
+            route = EResScenenewMap.RouteB as entity<Entity>
         }
         if route != nil && HasComponent(route, typeof(RouteConfigLib.RouteConfig)) {
             var configuredCount = route<RouteConfigLib.RouteConfig>.TerminalCount as int
