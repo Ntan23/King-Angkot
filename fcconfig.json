@@ -5,6 +5,6 @@
       "path": "Assets"
     }
   ],
-  "CorePath": "A:\\Craftland Editor\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release",
-  "CompilerExecutable": "A:\\Craftland Editor\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release\\fccompile.exe"
+  "CorePath": "C:\\Program Files\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release",
+  "CompilerExecutable": "C:\\Program Files\\Craftland Studio\\resources\\LocalData\\Utilities\\UGCLanguage\\release\\fccompile.exe"
 }

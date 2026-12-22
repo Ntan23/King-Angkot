@@ -652,10 +652,24 @@ graph AngkotRideServer {
         var exceedsGrade = step > 0.14 + MathLib.Abs(run) * grade
         if exceedsGrade && step <= curbHeight && middle.X <= 1.1 && MathLib.Abs(roadGrade) <= 0.10 {
             // Confirm that the new level continues beyond the lip in the direction of travel.
-            var support = ProbeRoad(nx + s * ahead, nz + c * ahead, middle.Y, 0.9, s, c)
+            var support = SampleRoad(nx + s * ahead, nz + c * ahead, middle.Y, 0.9, s, c, out var supportHit)
             if (LevelSupport(middle) && MatchesLanding(support, middle.Y)) ||
                 (middle.Y > previousRoad && DividerSupport(nx, nz, s, c, ahead, middle.Y, previousRoad, support)) {
                 exceedsGrade = false
+            } else if ground != nil && supportHit == ground && LevelSupport(middle) && LevelSupport(support) &&
+                previousRoad < middle.Y && middle.Y < support.Y && support.Y - previousRoad <= curbHeight {
+                // A low rim can lead to a second flat tread. Confirm the approach and
+                // the upper surface on this mesh, measuring both rises from the road.
+                var dx = s * ahead
+                var dz = c * ahead
+                var back = SampleRoad(nx - dx, nz - dz, previousRoad, 0.9, s, c, out var backHit)
+                var inner = SampleRoad(nx + dx * 0.75, nz + dz * 0.75, middle.Y, 0.9, s, c, out var innerHit)
+                var outer = SampleRoad(nx + dx * 1.5, nz + dz * 1.5, middle.Y, 0.9, s, c, out var outerHit)
+                var rise = MathLib.Max(support.Y, MathLib.Max(inner.Y, outer.Y)) - previousRoad
+                if backHit == ground && innerHit == ground && outerHit == ground && rise <= curbHeight &&
+                    MatchesLanding(back, previousRoad) && MatchesLanding(inner, support.Y) && MatchesLanding(outer, support.Y) {
+                    exceedsGrade = false
+                }
             }
         }
         if exceedsGrade && ground != nil && step <= curbHeight {
