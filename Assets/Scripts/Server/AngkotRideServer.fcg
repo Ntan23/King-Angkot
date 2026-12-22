@@ -397,12 +397,18 @@ graph AngkotRideServer {
     // Road sample in yaw coordinates: forward grade, pivot height, right grade.
     // Grades 2 and 3 mark missing and too-steep support (drivable grades are <= 1.03).
     func ProbeRoad(x float, z float, referenceY float, reach float, s float, c float) Vector3 {
+        return SampleRoad(x, z, referenceY, reach, s, c, out var ignored)
+    }
+
+    func SampleRoad(x float, z float, referenceY float, reach float, s float, c float, out var nearest entity<Entity>) Vector3 {
+        nearest = nil
         var origin = Vector3{x, referenceY + reach, z}
         var depthLimit = reach * 2.0
         MultiRaycast(origin, Vector3{0.0, -1.0, 0.0}, depthLimit, List<int>{}, false, out var roads, out var points, out var depths, out var normals)
         var result = Vector3{2.0, referenceY, 0.0}
         for index, surface in roads {
             if depths[index] < depthLimit && (surface == nil || !HasTag(surface, "KA_Drive_Active")) {
+                nearest = surface
                 depthLimit = depths[index]
                 var normal = normals[index]
                 var point = points[index]
@@ -453,6 +459,155 @@ graph AngkotRideServer {
         return pos + up * 0.94 + Vector3{0.0, clearance, 0.0}
     }
 
+    func MatchesLanding(sample Vector3, height float) bool {
+        return LevelSupport(sample) && MathLib.Abs(sample.Y - height) <= 0.03
+    }
+
+    // A fixed 40 cm probe can overshoot the divider rim. Require a supported
+    // span on one side and the previous road on the other, in travel order.
+    func DividerSupport(x float, z float, s float, c float, ahead float, height float, previous float, front Vector3) bool {
+        var dx = s * ahead
+        var dz = c * ahead
+        var back = ProbeRoad(x - dx, z - dz, height, 0.9, s, c)
+        var sign = 1.0
+        if MatchesLanding(front, previous) && MatchesLanding(back, height) {
+            sign = -1.0
+        } else if !MatchesLanding(back, previous) || front.X > 1.1 || MathLib.Abs(front.Y - previous) > curbHeight {
+            return false
+        }
+        var near = ProbeRoad(x + sign * dx * 0.25, z + sign * dz * 0.25, height, 0.9, s, c)
+        var mid = ProbeRoad(x + sign * dx * 0.50, z + sign * dz * 0.50, height, 0.9, s, c)
+        if sign < 0.0 {
+            return MatchesLanding(near, height) && MatchesLanding(mid, height)
+        }
+        // On the ramp, validate the measured rise between samples instead
+        // of assuming that all three heights equal the rim height.
+        if MathLib.Abs(near.X) > 0.30 || MathLib.Abs(near.Z) > 0.30 ||
+            MathLib.Abs(mid.X) > 0.30 || MathLib.Abs(mid.Z) > 0.30 ||
+            MathLib.Abs(front.X) > 0.30 || MathLib.Abs(front.Z) > 0.30 {
+            return false
+        }
+        return MathLib.Abs(near.Y - previous) <= curbHeight && MathLib.Abs(mid.Y - previous) <= curbHeight &&
+            MathLib.Abs(near.Y - height) <= 0.03 && MathLib.Abs(mid.Y - near.Y - mid.X * ahead * 0.25) <= 0.03 &&
+            MathLib.Abs(front.Y - mid.Y - front.X * ahead * 0.50) <= 0.03
+    }
+
+    // Short flanks distinguish a curb chamfer from a continuous steep face.
+    // Each side needs two shallow samples on a consistent local plane.
+    func ShallowSpan(inner Vector3, outer Vector3, run float, previous float) bool {
+        return MathLib.Abs(inner.X) <= 0.30 && MathLib.Abs(inner.Z) <= 0.30 &&
+            MathLib.Abs(outer.X) <= 0.30 && MathLib.Abs(outer.Z) <= 0.30 &&
+            MathLib.Abs(inner.Y - previous) <= curbHeight && MathLib.Abs(outer.Y - previous) <= curbHeight &&
+            MathLib.Abs(outer.Y - inner.Y - outer.X * run) <= 0.03
+    }
+
+    func BevelLanding(x float, z float, s float, c float, ahead float, previous float, lip Vector3) Vector3 {
+        var span = ahead * 0.25
+        var dx = s * span
+        var dz = c * span
+        var entry = ProbeRoad(x - dx, z - dz, previous, 0.9, s, c)
+        var landing = ProbeRoad(x + dx, z + dz, previous, 0.9, s, c)
+        var reach = 1.0
+        if MathLib.Abs(landing.X) > 0.30 || MathLib.Abs(landing.Z) > 0.30 {
+            if landing.X > 1.1 || MathLib.Abs(landing.Y - previous) > curbHeight {
+                return lip
+            }
+            reach = 2.0
+            landing = ProbeRoad(x + dx * reach, z + dz * reach, previous, 0.9, s, c)
+        }
+        if (!LevelSupport(entry) && !LevelSupport(landing)) || MathLib.Abs(entry.Y - landing.Y) > curbHeight ||
+            lip.Y < MathLib.Min(entry.Y, landing.Y) - 0.02 || lip.Y > MathLib.Max(entry.Y, landing.Y) + 0.02 {
+            return lip
+        }
+        var before = ProbeRoad(x - dx * 2.0, z - dz * 2.0, previous, 0.9, s, c)
+        var after = ProbeRoad(x + dx * (reach + 1.0), z + dz * (reach + 1.0), previous, 0.9, s, c)
+        var fromRim = MatchesLanding(entry, previous) && LevelSupport(before) && MathLib.Abs(before.Y - previous) <= curbHeight
+        var toRim = LevelSupport(landing) && LevelSupport(after) && MathLib.Abs(after.Y - previous) <= curbHeight &&
+            MathLib.Abs(after.Y - landing.Y) <= curbHeight
+        if (ShallowSpan(entry, before, -span, previous) || fromRim) && (ShallowSpan(landing, after, span, previous) || toRim) &&
+            MathLib.Abs(before.Y - after.Y) <= curbHeight {
+            return landing
+        }
+        return lip
+    }
+
+    // A crowned divider has a low step followed by a continuous incline.
+    // Validate from the high side in both directions, including descent.
+    func CrownEdge(x float, z float, s float, c float, ahead float, low float, high float, ground entity<Entity>) bool {
+        var dx = s * ahead
+        var dz = c * ahead
+        var base = SampleRoad(x - dx, z - dz, low, 0.9, s, c, out var baseHit)
+        if baseHit != ground || !MatchesLanding(base, low) {
+            return false
+        }
+        var inner = SampleRoad(x + dx * 0.5, z + dz * 0.5, high, 0.9, s, c, out var innerHit)
+        var outer = SampleRoad(x + dx, z + dz, high, 0.9, s, c, out var outerHit)
+        // A short crown can turn downward before the 40 cm ray.
+        if innerHit == ground && inner.X * ahead > 0.03 && MathLib.Abs(inner.Y - high - inner.X * ahead * 0.5) <= 0.03 {
+            var close = SampleRoad(x + dx * 0.25, z + dz * 0.25, high, 0.9, s, c, out var closeHit)
+            if closeHit == ground && ShallowSpan(close, inner, ahead * 0.25, high) && MathLib.Abs(close.Y - high) <= 0.04 {
+                return true
+            }
+        }
+        var grade = MathLib.Magnitude(Vector3{outer.X, 0.0, outer.Z})
+        if outerHit != ground || grade < 0.20 || grade > 0.32 ||
+            outer.X * ahead <= 0.03 || outer.Y < high || MathLib.Abs(outer.Y - high - outer.X * ahead) > 0.06 {
+            return false
+        }
+        if innerHit == ground && ShallowSpan(inner, outer, ahead * 0.5, high) {
+            return true
+        }
+        // A narrow joint can expose the underlying asphalt. In that case
+        // the incline needs independent support on the same mesh.
+        if innerHit != ground && !MatchesLanding(inner, low) {
+            return false
+        }
+        var shoulder = SampleRoad(x + dx * 0.75, z + dz * 0.75, high, 0.9, s, c, out var shoulderHit)
+        if shoulderHit == ground && ShallowSpan(shoulder, outer, ahead * 0.25, high) {
+            return true
+        }
+        var beyond = SampleRoad(x + dx * 1.25, z + dz * 1.25, high, 0.9, s, c, out var beyondHit)
+        return beyondHit == ground && MatchesLanding(ProbeRoad(x + dx * 0.25, z + dz * 0.25, high, 0.9, s, c), high) &&
+            ShallowSpan(outer, beyond, ahead * 0.25, high)
+    }
+
+    // The wheels can straddle a crowned divider while the box still touches
+    // its crest. Require the blocking mesh itself to carry a shallow ramp
+    // down to a low rim, followed by road at the original level.
+    func CrownUnderBody(x float, z float, height float, s float, c float, ground entity<Entity>) bool {
+        for i, forward in List<float>{1.60, -1.60, 1.20, -1.20, 0.80, -0.80, 0.40, -0.40, 0.0} {
+            for j, side in List<float>{-0.78, 0.78, 0.0} {
+                var px = x + s * forward + c * side
+                var pz = z + c * forward - s * side
+                var top = SampleRoad(px, pz, height, 0.9, 0.0, 1.0, out var surface)
+                var rise = top.Y - height
+                var grade = MathLib.Magnitude(Vector3{top.Z, 0.0, top.X})
+                if surface == ground && rise > 0.21 && rise <= 0.36 && grade >= 0.20 && grade <= 0.32 {
+                    var dx = -top.Z / grade
+                    var dz = -top.X / grade
+                    var run = (rise - 0.21) / grade
+                    var rim = SampleRoad(px + dx * run, pz + dz * run, height, 0.9, 0.0, 1.0, out var rimHit)
+                    var road = SampleRoad(px + dx, pz + dz, height, 0.9, 0.0, 1.0, out var roadHit)
+                    if rimHit == ground && roadHit == ground && MatchesLanding(road, height) &&
+                        MathLib.Abs(rim.X) <= 0.32 && MathLib.Abs(rim.Z) <= 0.32 &&
+                        MathLib.Abs(rim.Y - road.Y) <= curbHeight && MathLib.Abs(top.Y - rim.Y - grade * run) <= 0.03 {
+                        return true
+                    }
+                }
+            }
+        }
+        return false
+    }
+
+    func OnlyGround(hits List<entity<Entity>>, ground entity<Entity>) bool {
+        for index, hit in hits {
+            if hit == nil || (hit != ground && !HasTag(hit, "KA_Drive_Active")) {
+                return false
+            }
+        }
+        return true
+    }
+
     func TryMove(angle float, distance float) bool {
         var pos = thisEntity<Transform>.Position
         var s = MathLib.Sin(angle)
@@ -462,7 +617,7 @@ graph AngkotRideServer {
         var nx = pos.X + s * run
         var nz = pos.Z + c * run
         var previousRoad = pos.Y - chassisLift
-        var middle = ProbeRoad(nx, nz, previousRoad, 0.9, s, c)
+        var middle = SampleRoad(nx, nz, previousRoad, 0.9, s, c, out var ground)
         // At low speed the center can land on either beveled edge of the curb.
         // Require level landings on both sides, with the hit between their heights.
         var ahead = 0.40
@@ -476,6 +631,8 @@ graph AngkotRideServer {
                 MathLib.Abs(entry.Y - previousRoad) <= curbHeight && MathLib.Abs(landing.Y - previousRoad) <= curbHeight &&
                 middle.Y >= MathLib.Min(entry.Y, landing.Y) - 0.02 && middle.Y <= MathLib.Max(entry.Y, landing.Y) + 0.02 {
                 middle = landing
+            } else {
+                middle = BevelLanding(nx, nz, s, c, ahead, previousRoad, middle)
             }
         }
         if middle.X > 2.5 {
@@ -493,23 +650,48 @@ graph AngkotRideServer {
         var grade = MathLib.Max(MathLib.Abs(middle.X), MathLib.Abs(roadGrade))
         var step = MathLib.Abs(middle.Y - previousRoad)
         var exceedsGrade = step > 0.14 + MathLib.Abs(run) * grade
-        if exceedsGrade && step <= curbHeight && LevelSupport(middle) && MathLib.Abs(roadGrade) <= 0.10 {
+        if exceedsGrade && step <= curbHeight && middle.X <= 1.1 && MathLib.Abs(roadGrade) <= 0.10 {
             // Confirm that the new level continues beyond the lip in the direction of travel.
             var support = ProbeRoad(nx + s * ahead, nz + c * ahead, middle.Y, 0.9, s, c)
-            if LevelSupport(support) && MathLib.Abs(support.Y - middle.Y) <= 0.03 {
+            if (LevelSupport(middle) && MatchesLanding(support, middle.Y)) ||
+                (middle.Y > previousRoad && DividerSupport(nx, nz, s, c, ahead, middle.Y, previousRoad, support)) {
                 exceedsGrade = false
+            }
+        }
+        if exceedsGrade && ground != nil && step <= curbHeight {
+            if middle.Y > previousRoad && MathLib.Abs(roadGrade) <= 0.10 {
+                exceedsGrade = !CrownEdge(nx, nz, s, c, ahead, previousRoad, middle.Y, ground)
+            } else if middle.Y < previousRoad && LevelSupport(middle) {
+                exceedsGrade = !CrownEdge(pos.X, pos.Z, s, c, -ahead, middle.Y, previousRoad, ground)
             }
         }
         if exceedsGrade {
             return false
         }
 
+        // A short bevel can pass the normal test but its tangent does not
+        // describe the entire wheelbase. Use a verified adjacent flat patch
+        // for wheel prediction only. Preserve the actual center height.
+        var wheelPlane = middle
+        if step <= 0.03 && (MathLib.Abs(middle.X) > 0.35 || MathLib.Abs(middle.Z) > 0.35) {
+            for i, offset in List<float>{-0.10, 0.10} {
+                var dx = s * offset
+                var dz = c * offset
+                var first = SampleRoad(nx + dx, nz + dz, middle.Y, 0.9, s, c, out var firstHit)
+                var second = SampleRoad(nx + dx * 2.0, nz + dz * 2.0, middle.Y, 0.9, s, c, out var secondHit)
+                if ground != nil && firstHit == ground && secondHit == ground &&
+                    MatchesLanding(first, middle.Y) && MatchesLanding(second, middle.Y) {
+                    wheelPlane = Vector3{0.0, middle.Y, 0.0}
+                    break
+                }
+            }
+        }
         var axle = 1.35
         var side = 0.8
-        var frontLeft = WheelHeight(nx, nz, s, c, middle, axle, -side)
-        var frontRight = WheelHeight(nx, nz, s, c, middle, axle, side)
-        var rearLeft = WheelHeight(nx, nz, s, c, middle, -axle, -side)
-        var rearRight = WheelHeight(nx, nz, s, c, middle, -axle, side)
+        var frontLeft = WheelHeight(nx, nz, s, c, wheelPlane, axle, -side)
+        var frontRight = WheelHeight(nx, nz, s, c, wheelPlane, axle, side)
+        var rearLeft = WheelHeight(nx, nz, s, c, wheelPlane, -axle, -side)
+        var rearRight = WheelHeight(nx, nz, s, c, wheelPlane, -axle, side)
         var frontY = (frontLeft + frontRight) * 0.5
         var rearY = (rearLeft + rearRight) * 0.5
         var axleY = (frontY + rearY) * 0.5
@@ -530,16 +712,50 @@ graph AngkotRideServer {
         var finish = BodyCenter(nextPos, angle, sweepPitch, sweepRoll, clearance + margin)
         var travel = finish - center
         var length = MathLib.Magnitude(travel)
+        var retry = false
         if length > 0.0001 {
             BoxCast(halfSize, center, sweepRotation, MathLib.Normalize(travel), length, List<int>{}, false, out var walls)
             if Blocked(walls) {
-                return false
+                if !OnlyGround(walls, ground) {
+                    return false
+                }
+                retry = true
             }
         }
         var body = BodyCenter(nextPos, angle, nextPitch, nextRoll, clearance)
         BoxOverlap(halfSize, body, rotation, List<int>{}, false, out var occupied)
-        if Blocked(occupied) {
-            return false
+        if retry || Blocked(occupied) {
+            if ground == nil || !OnlyGround(occupied, ground) || step > curbHeight ||
+                middle.Y > previousRoad + 0.03 || nextPos.Y - middle.Y + 0.04 > curbHeight {
+                return false
+            }
+            // At the toe of a bevel the center may still be asphalt height.
+            // Require a level approach before using the crown clearance.
+            if !LevelSupport(middle) && (step > 0.03 ||
+                !MatchesLanding(ProbeRoad(pos.X, pos.Z, previousRoad, 0.9, s, c), middle.Y)) {
+                return false
+            }
+            if !CrownUnderBody(nx, nz, middle.Y, s, c, ground) {
+                return false
+            }
+            // Recover only the small crest penetration. Sweep the revised
+            // path from the committed pose and validate the full final box.
+            nextPos.Y += 0.04
+            var raised = BodyCenter(nextPos, angle, sweepPitch, sweepRoll, clearance + margin)
+            var path = raised - center
+            var span = MathLib.Magnitude(path)
+            if span <= 0.0001 {
+                return false
+            }
+            BoxCast(halfSize, center, sweepRotation, MathLib.Normalize(path), span, List<int>{}, false, out var obstacles)
+            if Blocked(obstacles) {
+                return false
+            }
+            var lifted = BodyCenter(nextPos, angle, nextPitch, nextRoll, clearance)
+            BoxOverlap(halfSize, lifted, rotation, List<int>{}, false, out var contacts)
+            if Blocked(contacts) {
+                return false
+            }
         }
         // Commit the ground reference and pose together only after both checks pass.
         roadGrade = middle.X
