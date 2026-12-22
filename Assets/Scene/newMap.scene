@@ -24667,9 +24667,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 27.605682373046875,
-            "y": -0.028999999165534973,
-            "z": 142.85760498046875
+            "x": 27.605987548828125,
+            "y": -0.12872439622879028,
+            "z": 142.85797119140625
           },
           "scale": {
             "x": 100,
@@ -24812,7 +24812,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -24978,7 +24978,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -25144,7 +25144,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -25310,7 +25310,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -25331,9 +25331,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 27.62567138671875,
-            "y": 0.12399999797344208,
-            "z": 139.3756103515625
+            "x": 27.626007080078125,
+            "y": 0.08466324955224991,
+            "z": 139.37603759765625
           },
           "scale": {
             "x": 100,
@@ -25476,7 +25476,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -25642,7 +25642,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -25662,7 +25662,7 @@
             "selfValue": true,
             "valueTag": "unlockedValue"
           },
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
             "x": 70.49899291992188,
@@ -25974,7 +25974,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -26140,7 +26140,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -26306,7 +26306,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -26472,7 +26472,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -26493,9 +26493,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -10.472930908203125,
-            "y": -0.017999999225139618,
-            "z": 164.088623046875
+            "x": -10.472991943359375,
+            "y": -0.05402982980012894,
+            "z": 164.0889892578125
           },
           "scale": {
             "x": 100,
@@ -26638,7 +26638,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -26659,8 +26659,8 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 4.9722900390625,
-            "y": -0.017999999225139618,
+            "x": 4.972015380859375,
+            "y": -0.13443854451179504,
             "z": 164.0889892578125
           },
           "scale": {
@@ -26804,7 +26804,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -26825,8 +26825,8 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -22.21331787109375,
-            "y": -0.017999999225139618,
+            "x": -22.2130126953125,
+            "y": -0.13290466368198395,
             "z": 137.62200927734375
           },
           "scale": {
@@ -26970,7 +26970,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -26991,9 +26991,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -22.21331787109375,
-            "y": -0.017999999225139618,
-            "z": 116.6317138671875
+            "x": -22.2130126953125,
+            "y": -0.13290466368198395,
+            "z": 116.63201904296875
           },
           "scale": {
             "x": 100,
@@ -27136,7 +27136,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -27158,8 +27158,8 @@
           },
           "position": {
             "x": -22.2130126953125,
-            "y": -0.017999999225139618,
-            "z": 176.55633544921875
+            "y": -0.05402982980012894,
+            "z": 176.55596923828125
           },
           "scale": {
             "x": 100,
@@ -27302,7 +27302,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -27468,7 +27468,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -27489,9 +27489,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 27.620697021484375,
-            "y": -0.017999999225139618,
-            "z": 114.8966064453125
+            "x": 27.621002197265625,
+            "y": -0.11692352592945099,
+            "z": 114.89703369140625
           },
           "scale": {
             "x": 100,
@@ -27634,7 +27634,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -27655,9 +27655,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 27.620697021484375,
-            "y": -0.017999999225139618,
-            "z": 146.2806396484375
+            "x": 27.621002197265625,
+            "y": -0.13443854451179504,
+            "z": 146.281005859375
           },
           "scale": {
             "x": 100,
@@ -27800,7 +27800,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -27966,7 +27966,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -28140,7 +28140,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -28314,7 +28314,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -28488,7 +28488,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -28662,7 +28662,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -28836,7 +28836,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -28858,13 +28858,13 @@
           },
           "position": {
             "x": -323.8760070800781,
-            "y": 0.1519765853881836,
-            "z": -179.94699096679688
+            "y": 0.028518639504909515,
+            "z": -179.947021484375
           },
           "scale": {
             "x": 100,
-            "y": 100.00000762939453,
-            "z": 100.00000762939453
+            "y": 100,
+            "z": 100
           },
           "rotation": {
             "x": 270,
@@ -29010,7 +29010,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -29184,7 +29184,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -29358,7 +29358,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -29532,7 +29532,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -29706,7 +29706,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -29727,9 +29727,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -102.11431884765625,
-            "y": -0.029999999329447746,
-            "z": 72.95965576171875
+            "x": -102.11398315429688,
+            "y": -0.09416238963603973,
+            "z": 72.96002197265625
           },
           "scale": {
             "x": 100,
@@ -29880,7 +29880,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -30054,7 +30054,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -30228,7 +30228,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -30402,7 +30402,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -30576,7 +30576,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -30750,7 +30750,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -30924,7 +30924,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -30946,7 +30946,7 @@
           },
           "position": {
             "x": -323.8260192871094,
-            "y": -0.029998779296875,
+            "y": -0.11508884280920029,
             "z": -191.66497802734375
           },
           "scale": {
@@ -31098,7 +31098,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -31272,7 +31272,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -31295,7 +31295,7 @@
           "position": {
             "x": -323.8260192871094,
             "y": -0.029999999329447746,
-            "z": -145.42474365234375
+            "z": -145.651611328125
           },
           "scale": {
             "x": 185,
@@ -31446,7 +31446,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -31620,7 +31620,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -31794,7 +31794,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -31968,7 +31968,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -32142,7 +32142,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -32316,7 +32316,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -32490,7 +32490,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -32664,7 +32664,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -32838,7 +32838,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -33012,7 +33012,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -33186,7 +33186,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -33360,7 +33360,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -33534,7 +33534,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -33708,7 +33708,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -33882,7 +33882,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -33902,7 +33902,7 @@
             "selfValue": true,
             "valueTag": "unlockedValue"
           },
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
             "x": -211.56002807617188,
@@ -34077,9 +34077,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -77.10531616210938,
-            "y": 0.11800000071525574,
-            "z": 107.73760986328125
+            "x": -77.10501098632812,
+            "y": 0.03720185160636902,
+            "z": 107.73797607421875
           },
           "scale": {
             "x": 100,
@@ -34230,7 +34230,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -34251,18 +34251,18 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -22.19561767578125,
-            "y": 0.1179800033569336,
-            "z": 102.79412841796875
+            "x": -22.196014404296875,
+            "y": 0.03350292146205902,
+            "z": 102.79400634765625
           },
           "scale": {
-            "x": 100.00000762939453,
-            "y": 100.00000762939453,
-            "z": 100.00000762939453
+            "x": 100,
+            "y": 100,
+            "z": 100
           },
           "rotation": {
             "x": 270,
-            "y": 269.9999694824219,
+            "y": 270,
             "z": 0
           },
           "BTPath": [
@@ -34404,7 +34404,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -34425,9 +34425,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 2.713287353515625,
-            "y": 0.11799237132072449,
-            "z": 77.80743408203125
+            "x": 2.7130126953125,
+            "y": 0.03273175656795502,
+            "z": 77.8070068359375
           },
           "scale": {
             "x": 100,
@@ -34578,7 +34578,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -34752,7 +34752,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -34926,7 +34926,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -35100,7 +35100,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -35274,7 +35274,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -35294,7 +35294,7 @@
             "selfValue": true,
             "valueTag": "unlockedValue"
           },
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
             "x": -186.59201049804688,
@@ -35469,9 +35469,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -77.17633056640625,
-            "y": 0.013999998569488525,
-            "z": 107.73663330078125
+            "x": -77.17599487304688,
+            "y": -0.13059234619140625,
+            "z": 107.73699951171875
           },
           "scale": {
             "x": 100,
@@ -35622,7 +35622,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -35643,9 +35643,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -87.11126708984375,
-            "y": 0.013999998569488525,
-            "z": 48.14306640625
+            "x": -87.11099243164062,
+            "y": -0.10135725885629654,
+            "z": 48.14300537109375
           },
           "scale": {
             "x": 100,
@@ -35796,7 +35796,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -35817,1053 +35817,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -87.12615966796875,
-            "y": 0.013999998569488525,
-            "z": 48.11248779296875
-          },
-          "scale": {
-            "x": 100,
-            "y": 100,
-            "z": 100
-          },
-          "rotation": {
-            "x": 270,
-            "y": -0.000022790021830587648,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "cqsh0gtllrv-mxra8fxv-klltv9gtew-Circle.002.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\WideTurn.fbx\\Circle.002.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "cqsh0gtllrv-mxra8fxv-klltv9gtew-Circle.002.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\WideTurn.fbx\\Circle.002.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": true,
-          "editorVisibleValue": true
-        },
-        {
-          "_entityName": "Circle.697 (49)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "FxK116l4",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": 27.696014404296875,
-            "y": -0.029999999329447746,
-            "z": 29.97027587890625
-          },
-          "scale": {
-            "x": 230,
-            "y": 100,
-            "z": 100
-          },
-          "rotation": {
-            "x": 270,
-            "y": 270,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": true,
-          "editorVisibleValue": true
-        },
-        {
-          "_entityName": "Circle.697 (52)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "d9z5m95E",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": 27.6961669921875,
-            "y": -0.029999999329447746,
-            "z": -15.858154296875
-          },
-          "scale": {
-            "x": 230,
-            "y": 100,
-            "z": 100
-          },
-          "rotation": {
-            "x": 270,
-            "y": 270,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": true,
-          "editorVisibleValue": true
-        },
-        {
-          "_entityName": "Circle.697 (56)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "YEVJqmTq",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": 57.646881103515625,
-            "y": -0.029999999329447746,
-            "z": -78.2685546875
-          },
-          "scale": {
-            "x": 100,
-            "y": 100,
-            "z": 100
-          },
-          "rotation": {
-            "x": 270,
-            "y": 270,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": true,
-          "editorVisibleValue": true
-        },
-        {
-          "_entityName": "Circle.697 (55)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "utTKwOYE",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": 57.646881103515625,
-            "y": -0.029999999329447746,
-            "z": -98.09051513671875
-          },
-          "scale": {
-            "x": 100,
-            "y": 100,
-            "z": 100
-          },
-          "rotation": {
-            "x": 270,
-            "y": 270,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": true,
-          "editorVisibleValue": true
-        },
-        {
-          "_entityName": "Circle.697 (54)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "UzCLPcgn",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": 57.646881103515625,
-            "y": -0.029999999329447746,
-            "z": -119.8052978515625
-          },
-          "scale": {
-            "x": 118,
-            "y": 100,
-            "z": 100
-          },
-          "rotation": {
-            "x": 270,
-            "y": 270,
-            "z": 0
-          },
-          "BTPath": [
-            null
-          ],
-          "visible": true,
-          "VisibilityLayer": 0,
-          "modelOptimization": 0,
-          "streamingLayer": "",
-          "attributes": [
-            2,
-            4
-          ],
-          "isTrigger": false,
-          "collidable": true,
-          "physicalLayer": 0,
-          "aoiSetting": 0,
-          "initialTypes": {},
-          "componentList": [
-            "MeshRender",
-            "ColliderShape",
-            "Collider"
-          ],
-          "entityTagData": {
-            "tagPointers": []
-          },
-          "mesh": {
-            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-            "_tag": {
-              "type": "GFileRefer"
-            },
-            "fileType": "mesh"
-          },
-          "materials": [
-            {
-              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
-              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
-              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            },
-            {
-              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
-              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
-              "_tag": {
-                "type": "GFileRefer"
-              },
-              "fileType": "material"
-            }
-          ],
-          "colliders": [
-            {
-              "enable": true,
-              "colliderType": "MeshCollider",
-              "meshUUID": {
-                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
-                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
-                "_tag": {
-                  "type": "GFileRefer"
-                },
-                "fileType": "mesh"
-              },
-              "position": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "size": {
-                "x": 1,
-                "y": 1,
-                "z": 1
-              },
-              "rotation": {
-                "x": 0,
-                "y": 0,
-                "z": 0
-              },
-              "radius": 0.5,
-              "height": 1,
-              "isConvexIfMesh": false
-            }
-          ],
-          "IsNPC": false,
-          "isCreateAsEmpty": false,
-          "Rigidbody": {
-            "Type": 1,
-            "Mass": 1,
-            "CenterOfMass": {
-              "x": 0,
-              "y": 0,
-              "z": 0
-            },
-            "UseGravity": true,
-            "Drag": 0.05,
-            "AngularDrag": 0.05,
-            "FreezePosX": false,
-            "FreezeRotX": false,
-            "FreezePosY": false,
-            "FreezeRotY": false,
-            "FreezePosZ": false,
-            "FreezeRotZ": false
-          },
-          "ecaScripts": [],
-          "ecaProps": {
-            "CustomLevelObject": {},
-            "LevelObject": {},
-            "Transform": {},
-            "Entity": {},
-            "Visibility": {},
-            "MeshRender": {},
-            "ColliderShape": {},
-            "Collider": {}
-          },
-          "propsData": {},
-          "entityVersion": 3,
-          "editorLockValue": true,
-          "editorVisibleValue": true
-        },
-        {
-          "_entityName": "Circle.002 (8)",
-          "_tag": {
-            "type": "UGCSceneEntity",
-            "resourceId": ""
-          },
-          "_entityId": "jiesMjfp",
-          "children": [],
-          "prefabVariant": null,
-          "activeValue": {
-            "selfValue": true,
-            "valueTag": "activeValue"
-          },
-          "unlockedValue": {
-            "selfValue": true,
-            "valueTag": "unlockedValue"
-          },
-          "position": {
-            "x": 42.687164306640625,
-            "y": 0.013999998569488525,
-            "z": -53.355224609375
+            "x": -87.12600708007812,
+            "y": -0.10812979936599731,
+            "z": 48.11199951171875
           },
           "scale": {
             "x": 100,
@@ -37014,7 +35970,1051 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Circle.697 (49)",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "FxK116l4",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": 27.696014404296875,
+            "y": -0.07395856082439423,
+            "z": 29.969970703125
+          },
+          "scale": {
+            "x": 230,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": 270,
+            "y": 270,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
+              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Circle.697 (52)",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "d9z5m95E",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": 27.696014404296875,
+            "y": -0.07395856082439423,
+            "z": -15.85797119140625
+          },
+          "scale": {
+            "x": 230,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": 270,
+            "y": 270,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
+              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Circle.697 (56)",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "YEVJqmTq",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": 57.647003173828125,
+            "y": -0.12626464664936066,
+            "z": -78.26898193359375
+          },
+          "scale": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": 270,
+            "y": 270,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
+              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Circle.697 (55)",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "utTKwOYE",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": 57.647003173828125,
+            "y": -0.12626464664936066,
+            "z": -98.09100341796875
+          },
+          "scale": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": 270,
+            "y": 270,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
+              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Circle.697 (54)",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "UzCLPcgn",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": 57.647003173828125,
+            "y": -0.12626464664936066,
+            "z": -119.80499267578125
+          },
+          "scale": {
+            "x": 118,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": 270,
+            "y": 270,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+            "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
+              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "br11xnwfjx-mxr8npx0-xorgg85vytt-Circle.697.~@FFFUB",
+                "filePath": "fab://Assets\\Assets\\Roads\\WideRoad4.fbx\\Circle.697.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
+          "editorVisibleValue": true
+        },
+        {
+          "_entityName": "Circle.002 (8)",
+          "_tag": {
+            "type": "UGCSceneEntity",
+            "resourceId": ""
+          },
+          "_entityId": "jiesMjfp",
+          "children": [],
+          "prefabVariant": null,
+          "activeValue": {
+            "selfValue": true,
+            "valueTag": "activeValue"
+          },
+          "unlockedValue": {
+            "selfValue": true,
+            "valueTag": "unlockedValue"
+          },
+          "position": {
+            "x": 42.68701171875,
+            "y": -0.08164669573307037,
+            "z": -53.35498046875
+          },
+          "scale": {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          },
+          "rotation": {
+            "x": 270,
+            "y": 0,
+            "z": 0
+          },
+          "BTPath": [
+            null
+          ],
+          "visible": true,
+          "VisibilityLayer": 0,
+          "modelOptimization": 0,
+          "streamingLayer": "",
+          "attributes": [
+            2,
+            4
+          ],
+          "isTrigger": false,
+          "collidable": true,
+          "physicalLayer": 0,
+          "aoiSetting": 0,
+          "initialTypes": {},
+          "componentList": [
+            "MeshRender",
+            "ColliderShape",
+            "Collider"
+          ],
+          "entityTagData": {
+            "tagPointers": []
+          },
+          "mesh": {
+            "fileId": "cqsh0gtllrv-mxra8fxv-klltv9gtew-Circle.002.~@FFFUB",
+            "filePath": "fab://Assets\\Assets\\Roads\\WideTurn.fbx\\Circle.002.mesh",
+            "_tag": {
+              "type": "GFileRefer"
+            },
+            "fileType": "mesh"
+          },
+          "materials": [
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "f5ys46yh9z-mxr5qn1d-hw4904004hs",
+              "filePath": "Assets\\Assets\\Roads\\asphalt.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "5qi8bb9bn36-mxr6i252-kh517m96y4",
+              "filePath": "Assets\\Assets\\Roads\\sidewalk.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            },
+            {
+              "fileId": "frhvlinh0xm-mxr5s9in-pmn2a5w68c",
+              "filePath": "Assets\\Assets\\Roads\\streetLines.mat",
+              "_tag": {
+                "type": "GFileRefer"
+              },
+              "fileType": "material"
+            }
+          ],
+          "colliders": [
+            {
+              "enable": true,
+              "colliderType": "MeshCollider",
+              "meshUUID": {
+                "fileId": "cqsh0gtllrv-mxra8fxv-klltv9gtew-Circle.002.~@FFFUB",
+                "filePath": "fab://Assets\\Assets\\Roads\\WideTurn.fbx\\Circle.002.mesh",
+                "_tag": {
+                  "type": "GFileRefer"
+                },
+                "fileType": "mesh"
+              },
+              "position": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "size": {
+                "x": 1,
+                "y": 1,
+                "z": 1
+              },
+              "rotation": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "radius": 0.5,
+              "height": 1,
+              "isConvexIfMesh": false
+            }
+          ],
+          "IsNPC": false,
+          "isCreateAsEmpty": false,
+          "Rigidbody": {
+            "Type": 1,
+            "Mass": 1,
+            "CenterOfMass": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "UseGravity": true,
+            "Drag": 0.05,
+            "AngularDrag": 0.05,
+            "FreezePosX": false,
+            "FreezeRotX": false,
+            "FreezePosY": false,
+            "FreezeRotY": false,
+            "FreezePosZ": false,
+            "FreezeRotZ": false
+          },
+          "ecaScripts": [],
+          "ecaProps": {
+            "CustomLevelObject": {},
+            "LevelObject": {},
+            "Transform": {},
+            "Entity": {},
+            "Visibility": {},
+            "MeshRender": {},
+            "ColliderShape": {},
+            "Collider": {}
+          },
+          "propsData": {},
+          "entityVersion": 3,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -37035,9 +37035,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 42.70263671875,
-            "y": 0.013999998569488525,
-            "z": -53.33575439453125
+            "x": 42.7030029296875,
+            "y": -0.1194467544555664,
+            "z": -53.33599853515625
           },
           "scale": {
             "x": 100,
@@ -37188,7 +37188,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -37209,18 +37209,18 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 57.65618896484375,
-            "y": 0.01397705078125,
-            "z": -131.5926513671875
+            "x": 57.656005859375,
+            "y": -0.12297870218753815,
+            "z": -131.593017578125
           },
           "scale": {
             "x": 100,
-            "y": 100.00000762939453,
-            "z": 100.00000762939453
+            "y": 100,
+            "z": 100
           },
           "rotation": {
             "x": 270,
-            "y": 270.00006103515625,
+            "y": 270,
             "z": 0
           },
           "BTPath": [
@@ -37362,7 +37362,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -37536,7 +37536,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -37710,7 +37710,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -37884,7 +37884,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -37905,9 +37905,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -47.185302734375,
-            "y": 0.013999998569488525,
-            "z": 77.7716064453125
+            "x": -47.18499755859375,
+            "y": -0.13059236109256744,
+            "z": 77.77203369140625
           },
           "scale": {
             "x": 100,
@@ -38058,7 +38058,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -38232,7 +38232,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -38406,7 +38406,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -38428,7 +38428,7 @@
           },
           "position": {
             "x": -323.8030090332031,
-            "y": 0.01397705078125,
+            "y": -0.0752488225698471,
             "z": -91.8079833984375
           },
           "scale": {
@@ -38580,7 +38580,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -38602,13 +38602,13 @@
           },
           "position": {
             "x": -308.8659973144531,
-            "y": 0.01397705078125,
-            "z": -216.61898803710938
+            "y": -0.12417726218700409,
+            "z": -216.6190185546875
           },
           "scale": {
             "x": 100,
-            "y": 100.00000762939453,
-            "z": 100.00000762939453
+            "y": 100,
+            "z": 100
           },
           "rotation": {
             "x": 270,
@@ -38754,7 +38754,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -38920,7 +38920,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -39086,7 +39086,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -39107,9 +39107,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": -22.2003173828125,
-            "y": 0.13300000131130219,
-            "z": 111.4366455078125
+            "x": -22.20001220703125,
+            "y": 0.02060842514038086,
+            "z": 111.43701171875
           },
           "scale": {
             "x": 100,
@@ -39252,7 +39252,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -39273,9 +39273,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 27.6126708984375,
-            "y": 0.13300000131130219,
-            "z": 111.4366455078125
+            "x": 27.613006591796875,
+            "y": 0.034076474606990814,
+            "z": 111.43701171875
           },
           "scale": {
             "x": 100,
@@ -39418,7 +39418,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -39584,7 +39584,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -39750,7 +39750,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -39916,7 +39916,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -39936,7 +39936,7 @@
             "selfValue": true,
             "valueTag": "unlockedValue"
           },
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
             "x": -102.09231567382812,
@@ -40248,7 +40248,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -40269,9 +40269,9 @@
             "valueTag": "unlockedValue"
           },
           "position": {
-            "x": 27.582672119140625,
-            "y": -0.03700000047683716,
-            "z": 164.14361572265625
+            "x": 27.5830078125,
+            "y": -0.11043310165405273,
+            "z": 164.14398193359375
           },
           "scale": {
             "x": 100,
@@ -40414,7 +40414,7 @@
           },
           "propsData": {},
           "entityVersion": 3,
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true
         },
         {
@@ -40434,12 +40434,12 @@
             "selfValue": true,
             "valueTag": "unlockedValue"
           },
-          "editorLockValue": true,
+          "editorLockValue": false,
           "editorVisibleValue": true,
           "position": {
-            "x": -22.225311279296875,
-            "y": 0.09600000083446503,
-            "z": 164.08062744140625
+            "x": -22.225006103515625,
+            "y": -0.004899062216281891,
+            "z": 164.08099365234375
           },
           "scale": {
             "x": 100,
@@ -40593,7 +40593,7 @@
         "selfValue": true,
         "valueTag": "unlockedValue"
       },
-      "editorLockValue": true,
+      "editorLockValue": false,
       "editorVisibleValue": true,
       "position": {
         "x": -329.9385986328125,

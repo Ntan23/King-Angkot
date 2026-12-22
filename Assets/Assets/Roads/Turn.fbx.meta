@@ -19,7 +19,7 @@
     "BoneInfos": [],
     "Anims": [],
     "ManifestJSON": {
-      "FBXName": "Turn",
+      "FBXName": "turn",
       "ImportSucceeded": true,
       "MaterialCount": 4,
       "MaterialDetail": [
