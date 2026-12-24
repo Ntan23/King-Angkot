@@ -112,7 +112,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudLabelWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -136,7 +140,7 @@
               "children": [],
               "prefabVariant": null,
               "activeValue": {
-                "selfValue": true,
+                "selfValue": false,
                 "valueTag": "activeValue"
               },
               "unlockedValue": {
@@ -146,7 +150,7 @@
               "editorLockValue": false,
               "editorVisibleValue": true,
               "propsData": {
-                "activeSelf": true,
+                "activeSelf": false,
                 "transform": {
                   "rotate": 0,
                   "anchorMin": {
@@ -224,7 +228,11 @@
                 }
               },
               "ecaScripts": [],
-              "ecaProps": {},
+              "ecaProps": {
+                "HudImageWidget": {},
+                "HudWidget": {},
+                "Entity": {}
+              },
               "componentList": [],
               "entityTagData": {
                 "tagPointers": []
@@ -264,22 +272,22 @@
                 "y": 0
               },
               "sizeDelta": {
-                "x": 22,
-                "y": 23
+                "x": 45,
+                "y": 45
               }
             },
             "alpha": 100,
             "priority": 0,
             "image": {
               "source": {
-                "fileId": "b063b0439839b3d97a8fd2aa6a57ef8b",
-                "filePath": "lib://fftextures/WorkshopIconLibrary/T_34_M_WS_ICON_SQUARE.png",
+                "fileId": "3f537355f4a9ebd2714f39fd67a024f3",
+                "filePath": "lib://fftextures/WorkshopIconLibrary/UI_Icon_Vehicle.png",
                 "_tag": {
                   "type": "GFileRefer"
                 },
                 "fileType": "texture"
               },
-              "color": "#14283F",
+              "color": "#000000",
               "reverse": {
                 "x": false,
                 "y": false
@@ -288,7 +296,7 @@
               "animationAtlasID": null,
               "animationFrameRate": 30,
               "animationLoop": true,
-              "fillType": 1,
+              "fillType": 0,
               "slicedBorder": {
                 "left": 0,
                 "right": 0,
@@ -322,7 +330,11 @@
             }
           },
           "ecaScripts": [],
-          "ecaProps": {},
+          "ecaProps": {
+            "HudImageWidget": {},
+            "HudWidget": {},
+            "Entity": {}
+          },
           "componentList": [],
           "entityTagData": {
             "tagPointers": []
@@ -430,7 +442,11 @@
         }
       },
       "ecaScripts": [],
-      "ecaProps": {},
+      "ecaProps": {
+        "HudButtonWidget": {},
+        "HudWidget": {},
+        "Entity": {}
+      },
       "componentList": [],
       "entityTagData": {
         "tagPointers": []

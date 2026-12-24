@@ -16,26 +16,26 @@
         "OrgExtName": ".~@FFFUB"
       },
       {
-        "Name": "Van_Wheel_Front_Right.~@FFFUB",
-        "MeshName": "Van_Wheel_Front_Right",
-        "Type": "common",
-        "OrgExtName": ".~@FFFUB"
-      },
-      {
         "Name": "Van_Wheel_Front_Left.~@FFFUB",
         "MeshName": "Van_Wheel_Front_Left",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       },
       {
-        "Name": "Van_Wheel_Rear_Right.~@FFFUB",
-        "MeshName": "Van_Wheel_Rear_Right",
+        "Name": "Van_Wheel_Front_Right.~@FFFUB",
+        "MeshName": "Van_Wheel_Front_Right",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       },
       {
         "Name": "Van_Wheel_Rear_Left.~@FFFUB",
         "MeshName": "Van_Wheel_Rear_Left",
+        "Type": "common",
+        "OrgExtName": ".~@FFFUB"
+      },
+      {
+        "Name": "Van_Wheel_Rear_Right.~@FFFUB",
+        "MeshName": "Van_Wheel_Rear_Right",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       }
@@ -105,12 +105,9 @@
           ],
           "Transform": {
             "Position": [
-              0,
-              922852,
-              -1,
-              40147,
-              0,
-              4
+              0.922852,
+              -1.40147,
+              0.4
             ],
             "Rotation": [
               0,
@@ -132,12 +129,9 @@
           ],
           "Transform": {
             "Position": [
-              0,
-              922852,
-              -1,
-              40147,
-              0,
-              4
+              -0.922852,
+              -1.40147,
+              0.4
             ],
             "Rotation": [
               0,
@@ -159,12 +153,9 @@
           ],
           "Transform": {
             "Position": [
-              0,
-              922852,
-              1,
-              40147,
-              0,
-              4
+              0.922852,
+              1.40147,
+              0.4
             ],
             "Rotation": [
               0,
@@ -186,12 +177,9 @@
           ],
           "Transform": {
             "Position": [
-              0,
-              922852,
-              1,
-              40147,
-              0,
-              4
+              -0.922852,
+              1.40147,
+              0.4
             ],
             "Rotation": [
               0,

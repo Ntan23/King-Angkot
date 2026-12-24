@@ -613,7 +613,7 @@
         "selfValue": true,
         "valueTag": "unlockedValue"
       },
-      "editorLockValue": false,
+      "editorLockValue": true,
       "editorVisibleValue": true,
       "position": {
         "x": -369.6904602050781,
