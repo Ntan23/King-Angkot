@@ -2046,7 +2046,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "editorLockValue": false,
                   "editorVisibleValue": true,
                   "propsData": {
@@ -2128,7 +2131,11 @@
                     }
                   },
                   "ecaScripts": [],
-                  "ecaProps": {},
+                  "ecaProps": {
+                    "HudImageWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
                   "componentList": [],
                   "entityTagData": {
                     "tagPointers": []
@@ -2148,7 +2155,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "editorLockValue": false,
                   "editorVisibleValue": true,
                   "propsData": {
@@ -2190,7 +2200,7 @@
                       },
                       "color": "#0C201D",
                       "alignment": {
-                        "h": "center",
+                        "h": "left",
                         "v": "middle"
                       },
                       "lineSpacing": 0,
@@ -2230,7 +2240,11 @@
                     }
                   },
                   "ecaScripts": [],
-                  "ecaProps": {},
+                  "ecaProps": {
+                    "HudLabelWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
                   "componentList": [],
                   "entityTagData": {
                     "tagPointers": []
@@ -4220,7 +4234,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "editorLockValue": false,
                   "editorVisibleValue": true,
                   "propsData": {
@@ -4302,7 +4319,11 @@
                     }
                   },
                   "ecaScripts": [],
-                  "ecaProps": {},
+                  "ecaProps": {
+                    "HudImageWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
                   "componentList": [],
                   "entityTagData": {
                     "tagPointers": []
@@ -4322,7 +4343,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "editorLockValue": false,
                   "editorVisibleValue": true,
                   "propsData": {
@@ -4364,7 +4388,7 @@
                       },
                       "color": "#0C201D",
                       "alignment": {
-                        "h": "center",
+                        "h": "left",
                         "v": "middle"
                       },
                       "lineSpacing": 0,
@@ -4404,7 +4428,11 @@
                     }
                   },
                   "ecaScripts": [],
-                  "ecaProps": {},
+                  "ecaProps": {
+                    "HudLabelWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
                   "componentList": [],
                   "entityTagData": {
                     "tagPointers": []
@@ -6386,7 +6414,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "editorLockValue": false,
                   "editorVisibleValue": true,
                   "propsData": {
@@ -6488,7 +6519,10 @@
                     "selfValue": true,
                     "valueTag": "activeValue"
                   },
-                  "unlockedValue": null,
+                  "unlockedValue": {
+                    "selfValue": true,
+                    "valueTag": "unlockedValue"
+                  },
                   "editorLockValue": false,
                   "editorVisibleValue": true,
                   "propsData": {
@@ -6530,7 +6564,7 @@
                       },
                       "color": "#0C201D",
                       "alignment": {
-                        "h": "center",
+                        "h": "left",
                         "v": "middle"
                       },
                       "lineSpacing": 0,
@@ -6570,7 +6604,11 @@
                     }
                   },
                   "ecaScripts": [],
-                  "ecaProps": {},
+                  "ecaProps": {
+                    "HudLabelWidget": {},
+                    "HudWidget": {},
+                    "Entity": {}
+                  },
                   "componentList": [],
                   "entityTagData": {
                     "tagPointers": []
