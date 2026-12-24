@@ -1,3 +1,4 @@
+import "./AngkotSkins.fcg" as Skins
 import "StdLibrary.fcc" as StdLib
 import "Player.fcc" as PlayerLib
 import "LevelObject.fcc" as LevelObjectLib
@@ -30,6 +31,7 @@ graph HubTrigger {
             Upgrades.EnterHub(player)
         } else {
             Upgrades.LeaveHub(player)
+            Skins.LeaveHub(player)
             BroadcastCustomEvent(OnHubTriggerVisibilityChanged, PlatformType.Server, params)
         }
     }
@@ -37,6 +39,7 @@ graph HubTrigger {
     event OnPlayerQuit(player entity<Player>) {
         if player != nil {
             Upgrades.LeaveHub(player)
+            Skins.LeaveHub(player)
             if MapLib.ContainKey(playersInside, player) {
                 MapLib.Remove(playersInside, player)
             }
@@ -171,7 +174,7 @@ graph HubTrigger {
     event OnClientHUDReady(targetPlayer entity<Entity>) {
         var player = targetPlayer as entity<Player>
         if player != nil && MapLib.ContainKey(playersInside, player) && playersInside[player] > 0 {
-            SendHubVisibility(player, true)
+            BroadcastCustomEvent(OnHubTriggerVisibilityChanged, PlatformType.Client, List<object>{player, true})
         }
     }
 }

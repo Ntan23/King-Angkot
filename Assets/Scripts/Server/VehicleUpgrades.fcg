@@ -11,6 +11,10 @@ import "../../../Assets/Scripts/UpgradeUIEvents.fcc" as UpgradeEvents
 static graph VehicleUpgrades {
     hubInsideByPlayer Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
 
+    func IsInsideHub(player entity<Player>) bool {
+        return player != nil && MapLib.ContainKey(hubInsideByPlayer, player) && hubInsideByPlayer[player]
+    }
+
     func Ready(player entity<Player>) bool {
         return player != nil && HasComponent(player, typeof(PlayerRuntimeDataLib.PlayerRuntimeData)) && player<PlayerRuntimeDataLib.PlayerRuntimeData>.balancesReady
     }
@@ -68,7 +72,7 @@ static graph VehicleUpgrades {
     }
 
     func RefreshClient(player entity<Player>, message string) {
-        if player == nil || !MapLib.ContainKey(hubInsideByPlayer, player) || !hubInsideByPlayer[player] {
+        if player == nil || !IsInsideHub(player) {
             return
         }
         EconomyLib.GetWallet(player as entity, out var exists, out var wallet)
@@ -97,7 +101,7 @@ static graph VehicleUpgrades {
     }
 
     func Purchase(player entity<Player>, upgradeType int) {
-        if player == nil || upgradeType < 0 || upgradeType > 1 || !MapLib.ContainKey(hubInsideByPlayer, player) || !hubInsideByPlayer[player] {
+        if player == nil || upgradeType < 0 || upgradeType > 1 || !IsInsideHub(player) {
             return
         }
         if !Ready(player) {

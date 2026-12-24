@@ -1,0 +1,69 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "Hud.fcc" as HudLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/SkinUIEvents.fcc" as Events
+
+[platform_client]
+graph SkinHUD {
+    ui entity<CustomUI>
+    active bool
+    indonesian bool
+    pending int = 0
+    lastRequest int = 0
+    snapshot int = 0
+    received bool = false
+
+    event OnAwake() {
+        active = true
+        start Initialize()
+    }
+
+    event OnDestroy() {
+        active = false
+    }
+
+    async func Initialize() {
+        wait WaitForNextFrame()
+        while active && GetLocalPlayer() == nil { wait WaitForMillisecond(100) }
+        ui = thisEntity as entity<CustomUI>
+        if !active || ui == nil { return }
+        indonesian = GetLocalLanguage() == LanguageType.Indonesian
+        start RequestSnapshot()
+    }
+
+    // Negative IDs are read-only snapshot requests. Positive IDs belong to server transactions.
+    async func RequestSnapshot() {
+        received = false
+        while active && !received && ui != nil {
+            snapshot -= 1
+            BroadcastCustomEvent(OnSkinUIAction, PlatformType.Server, List<object>{GetLocalPlayer(), 4, -1, snapshot, indonesian})
+            wait WaitForMillisecond(3000)
+        }
+    }
+
+    async func Recover(requestId int) {
+        wait WaitForMillisecond(3000)
+        if active && pending == requestId {
+            pending = 0
+            start RequestSnapshot()
+        }
+    }
+
+    event OnSkinUIRefresh(targetPlayer entity<Player>, ownedSkins string, equippedSkin int, page int, available bool, message string, requestId int) {
+        if !active || ui == nil || targetPlayer != GetLocalPlayer() { return }
+        if requestId <= 0 {
+            if pending > 0 || (requestId < 0 && (requestId != snapshot || received)) { return }
+        } else if message == "PROCESSING" {
+            if requestId <= lastRequest { return }
+            pending = requestId
+            lastRequest = requestId
+            start Recover(requestId)
+        } else {
+            if requestId < lastRequest || (pending > 0 && pending != requestId) { return }
+            pending = 0
+            lastRequest = requestId
+        }
+        received = available
+    }
+}

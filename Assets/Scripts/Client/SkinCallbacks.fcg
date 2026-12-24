@@ -1,0 +1,27 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "Hud.fcc" as HudLib
+import "EditorGenLib.fcc" as EditorLib
+import "../../../Assets/Scripts/SkinUIEvents.fcc" as Events
+
+[platform_client]
+graph SkinCallbacks {
+    event OnAwake() {
+        start LocalizeButton()
+    }
+
+    async func LocalizeButton() {
+        wait WaitForNextFrame()
+        var ui = thisEntity as entity<CustomUI>
+        if ui == nil { return }
+        var label = GetCustomUIWidget(ui, EResUISkinButtonHUD.SkinLabel) as entity<UIWidgetLabel>
+        if label != nil && GetLocalLanguage() == LanguageType.Indonesian {
+            label<UIWidgetLabel>.Content = "Skin"
+        }
+    }
+
+    func OnSkinButtonClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        if player == nil || player != GetLocalPlayer() { return }
+        BroadcastCustomEvent(OnSkinUIAction, PlatformType.Server, List<object>{player, 0, -1, 0, GetLocalLanguage() == LanguageType.Indonesian})
+    }
+}

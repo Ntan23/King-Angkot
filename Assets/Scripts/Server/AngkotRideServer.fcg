@@ -1,3 +1,5 @@
+import "./AngkotSkins.fcg" as Skins
+import "../../../Assets/Scripts/SkinUIEvents.fcc" as SkinEvents
 // OldBermuda owner-operated Angkot. Attach once to the van root.
 import "StdLibrary.fcc" as StdLib
 import "EditorGenLib.fcc" as EditorLib
@@ -98,6 +100,7 @@ graph AngkotRideServer {
             }
             RemoveTag(driver, "KA_Drive_Door")
             Upgrades.ApplyCapacity(driver, thisEntity<Entity>)
+            Skins.ApplyToVehicle(driver, thisEntity<Entity>)
             BroadcastCustomEvent(OnTutorialAngkotSpawned, PlatformType.Server, List<object>{driver, thisEntity<Entity>})
         }
         if returnTicks > 0 {
@@ -892,7 +895,16 @@ graph AngkotRideServer {
         }
     }
 
+    event OnAngkotSkinChanged(player entity<Player>, skinId int) {
+        if player != nil && player == (thisEntity<AngkotRide>.Driver as entity<Player>) {
+            Skins.ApplyToVehicle(player, thisEntity<Entity>)
+        }
+    }
+
     event OnAngkotBalancesLoaded(player entity<Player>) {
+        if player != nil && player == (thisEntity<AngkotRide>.Driver as entity<Player>) {
+            Skins.ApplyToVehicle(player, thisEntity<Entity>)
+        }
         if player != nil && player == driver {
             Upgrades.ApplyCapacity(driver, thisEntity<Entity>)
         }
