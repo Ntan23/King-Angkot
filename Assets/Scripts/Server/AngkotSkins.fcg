@@ -1,0 +1,203 @@
+import "Strings.fcc" as StringsLib
+import "./SkinView.fcg" as View
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Player.fcc" as PlayerLib
+import "Hud.fcc" as HudLib
+import "Economy.fcc" as EconomyLib
+import "Map.fcc" as MapLib
+import "List.fcc" as ListLib
+import "./VehicleUpgrades.fcg" as Upgrades
+import "../../../Assets/Scripts/PlayerRuntimeData.fcc" as Runtime
+import "../../../Assets/Scripts/SkinUIEvents.fcc" as Events
+
+[platform_server]
+static graph AngkotSkins {
+    basicPrice int = 500
+    standardPrice int = 1500
+    premiumPrice int = 3000
+    popups Map<entity<Player>, entity<CustomUI>> = Map<entity<Player>, entity<CustomUI>>{}
+    pending Map<entity<Player>, int> = Map<entity<Player>, int>{}
+    shown Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    languages Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    serial int = 0
+    pages Map<entity<Player>, int> = Map<entity<Player>, int>{}
+    paints List<MaterialID> = List<MaterialID>{ EResMaterial.AngkotSkinDefault, EResMaterial.AngkotSkinWhite, EResMaterial.AngkotSkinBlack, EResMaterial.AngkotSkinRed, EResMaterial.AngkotSkinBlue, EResMaterial.AngkotSkinYellow, EResMaterial.AngkotSkinGreen, EResMaterial.AngkotSkinOrange, EResMaterial.AngkotSkinPink, EResMaterial.AngkotSkinNavyBlue, EResMaterial.AngkotSkinDarkGreen, EResMaterial.AngkotSkinMaroon, EResMaterial.AngkotSkinPurple, EResMaterial.AngkotSkinBrown, EResMaterial.AngkotSkinGrey, EResMaterial.AngkotSkinCyan, EResMaterial.AngkotSkinLime, EResMaterial.AngkotSkinTurquoise, EResMaterial.AngkotSkinMagenta, EResMaterial.AngkotSkinCream, EResMaterial.AngkotSkinDarkRed }
+
+    func Price(id int) int {
+        if id < 1 || id > 20 { return 0 }
+        if id <= 8 { return basicPrice }
+        if id <= 16 { return standardPrice }
+        return premiumPrice
+    }
+
+    func ApplyToVehicle(player entity<Player>, vehicle entity<Entity>) {
+        if player == nil || vehicle == nil || player<Player>.__Owned6Angkot__ != vehicle ||
+            !HasComponent(vehicle, typeof(AngkotRide)) || vehicle<AngkotRide>.Driver != (player as entity<Entity>) {
+            return
+        }
+        var paint MaterialID = EResMaterial.AngkotSkinDefault
+        if Upgrades.Ready(player) {
+            var id = player<Runtime.PlayerRuntimeData>.equippedSkin
+            if id >= 0 && id <= 20 { paint = paints[id] }
+        }
+        for index, child in GetChildren(vehicle) {
+            if HasTag(child, "KA_Skin_Body") && HasComponent(child, typeof(CustomRender)) {
+                var slots = child<CustomRender>.MaterialIDList
+                if ListLib.Length(slots) == 5 {
+                    if slots[0] != paint {
+                        child<CustomRender>.MaterialIDList = List<MaterialID>{paint, slots[1], slots[2], slots[3], slots[4]}
+                    }
+                    return
+                }
+            }
+        }
+        LogWarning("Angkot skin body or material slots unavailable")
+    }
+
+    func Close(player entity<Player>) {
+        if MapLib.ContainKey(pages, player) { MapLib.Remove(pages, player) }
+        if MapLib.ContainKey(shown, player) { MapLib.Remove(shown, player) }
+        if MapLib.ContainKey(popups, player) {
+            var popup = popups[player]
+            MapLib.Remove(popups, player)
+            if popup != nil { DestroyCustomUI(popup) }
+        }
+    }
+
+    func LeaveHub(player entity<Player>) {
+        if player == nil { return }
+        Close(player)
+        if MapLib.ContainKey(languages, player) { MapLib.Remove(languages, player) }
+        if MapLib.ContainKey(pending, player) { MapLib.Remove(pending, player) }
+    }
+
+    func Open(player entity<Player>) {
+        // Opening is read-only. Debit and equip still require the exact live popup.
+        if !Upgrades.IsInsideHub(player) { return }
+        if MapLib.ContainKey(popups, player) && popups[player] != nil { return }
+        CreateCustomUI(out var popup, player, EResUI.SkinPopup)
+        if popup != nil {
+            pages[player] = 0
+            popups[player] = popup
+            Refresh(player, "CHOOSE_SKIN", 0)
+        }
+    }
+
+    func OwnPopup(player entity<Player>, source entity<CustomUI>) bool {
+        return player != nil && source != nil && MapLib.ContainKey(popups, player) && popups[player] == source
+    }
+
+    func Refresh(player entity<Player>, message string, requestId int) {
+        if player == nil || !MapLib.ContainKey(popups, player) || popups[player] == nil { return }
+        var ready = Upgrades.Ready(player) && Upgrades.IsInsideHub(player)
+        var owned = "100000000000000000000"
+        var equipped = 0
+        if ready {
+            owned = player<Runtime.PlayerRuntimeData>.ownedSkins
+            equipped = player<Runtime.PlayerRuntimeData>.equippedSkin
+        }
+        if ready && requestId < 0 { shown[player] = true }
+        var localID = MapLib.ContainKey(languages, player) && languages[player]
+        var code = message
+        if !ready { code = "PLAYER_DATA_LOADING" }
+        var page = pages[player] as int
+        var first = page * 3
+        View.Draw(popups[player], localID, owned, equipped, page, List<int>{Price(first), Price(first + 1), Price(first + 2)}, ready, code)
+        DispatchEventToPlayer(OnSkinUIRefresh, popups[player], List<object>{player, owned, equipped, page, ready, message, requestId}, player)
+    }
+
+    // Remote requests can only open or refresh. Transactions require a server callback.
+    event OnSkinUIAction(targetPlayer entity<Player>, action int, skinId int, requestId int, indonesian bool) {
+        if !Upgrades.IsInsideHub(targetPlayer) { return }
+        languages[targetPlayer] = indonesian
+        if action == 0 { Open(targetPlayer) }
+        if action == 4 && requestId < 0 && !MapLib.ContainKey(pending, targetPlayer) {
+            Refresh(targetPlayer, "CHOOSE_SKIN", requestId)
+        }
+    }
+
+    event OnAngkotBalancesLoaded(player entity<Player>) {
+        if MapLib.ContainKey(popups, player) { shown[player] = true }
+        Refresh(player, "CHOOSE_SKIN", 0)
+    }
+
+    func Transact(player entity<Player>, skinId int) string {
+        if !Upgrades.IsInsideHub(player) { return "HUB_REQUIRED" }
+        if !Upgrades.Ready(player) { return "PLAYER_DATA_LOADING" }
+        if skinId < 0 || skinId > 20 { return "INVALID_SKIN" }
+        if player<Runtime.PlayerRuntimeData>.equippedSkin == skinId { return "ALREADY_EQUIPPED" }
+        var price = Price(skinId)
+        var owned = player<Runtime.PlayerRuntimeData>.ownedSkins
+        if StringsLib.Length(owned) != 21 { return "PLAYER_DATA_LOADING" }
+        var buy = StringsLib.Sub(owned, skinId, 1) == "0"
+        var remaining float = 0
+        if buy {
+            if price <= 0 { return "INVALID_SKIN" }
+            EconomyLib.GetWallet(player as entity, out var exists, out var wallet)
+            if !exists || wallet == nil { return "WALLET_UNAVAILABLE" }
+            var before = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+            var cost = price as float
+            if before < cost { return "NOT_ENOUGH_MONEY" }
+            EconomyLib.CostMoney(wallet, EconomyLib.MoneyType.Money, cost)
+            remaining = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+            if remaining != before - cost {
+                if remaining < before {
+                    EconomyLib.AddMoney(wallet, EconomyLib.MoneyType.Money, before - remaining)
+                }
+                var restored = EconomyLib.GetMoneyCount(wallet, EconomyLib.MoneyType.Money)
+                if restored != before { LogWarning("Angkot skin refund mismatch") }
+                BroadcastCustomEvent(OnMoneyBalanceUpdated, PlatformType.Client, List<object>{player, restored})
+                return "PAYMENT_FAILED"
+            }
+            var updated = StringsLib.Sub(owned, 0, skinId) + "1"
+            if skinId < 20 { updated = updated + StringsLib.Sub(owned, skinId + 1, 20 - skinId) }
+            player<Runtime.PlayerRuntimeData>.ownedSkins = updated
+        }
+        player<Runtime.PlayerRuntimeData>.equippedSkin = skinId
+        player<Runtime.PlayerRuntimeData>.rewardRevision += 1
+        if buy {
+            BroadcastCustomEvent(OnMoneyBalanceUpdated, PlatformType.Client, List<object>{player, remaining})
+        }
+        BroadcastCustomEvent(OnAngkotSkinChanged, PlatformType.Server, List<object>{player, skinId})
+        if buy { return "SKIN_PURCHASED" }
+        return "SKIN_EQUIPPED"
+    }
+
+    func TurnPage(player entity<Player>, source entity<CustomUI>, delta int) {
+        if !OwnPopup(player, source) || !Upgrades.IsInsideHub(player) || MapLib.ContainKey(pending, player) { return }
+        var next = (pages[player] as int) + delta
+        if next < 0 { next = 6 }
+        if next > 6 { next = 0 }
+        pages[player] = next
+        serial += 1
+        pending[player] = serial
+        Refresh(player, "CHOOSE_SKIN", serial)
+        start UnlockPage(player, serial)
+    }
+
+    async func UnlockPage(player entity<Player>, requestId int) {
+        wait WaitForMillisecond(500)
+        if player != nil && MapLib.ContainKey(pending, player) && pending[player] == requestId {
+            MapLib.Remove(pending, player)
+        }
+    }
+
+    // The callback supplies the card position. Only the server determines its skin ID.
+    func SelectCard(player entity<Player>, source entity<CustomUI>, slot int) {
+        if !OwnPopup(player, source) || !MapLib.ContainKey(shown, player) || MapLib.ContainKey(pending, player) { return }
+        serial += 1
+        var requestId = serial
+        pending[player] = requestId
+        Refresh(player, "PROCESSING", requestId)
+        var result = Transact(player, (pages[player] as int) * 3 + slot)
+        start Finish(player, source, requestId, result)
+    }
+
+    async func Finish(player entity<Player>, source entity<CustomUI>, requestId int, result string) {
+        wait WaitForMillisecond(500)
+        if player == nil || !MapLib.ContainKey(pending, player) || pending[player] != requestId { return }
+        MapLib.Remove(pending, player)
+        if OwnPopup(player, source) { Refresh(player, result, requestId) }
+    }
+}

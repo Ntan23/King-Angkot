@@ -1,0 +1,118 @@
+import "StdLibrary.fcc" as StdLib
+import "Player.fcc" as PlayerLib
+import "Hud.fcc" as HudLib
+import "EditorGenLib.fcc" as EditorLib
+import "Convert.fcc" as ConvertLib
+import "Strings.fcc" as StringsLib
+[platform_server]
+static graph SkinView {
+    func T(indonesian bool, en string, id string) string {
+        if indonesian { return id }
+        return en
+    }
+
+    func Label(ui entity<CustomUI>, key CustomUIWidgetID, value string) {
+        var widget = GetCustomUIWidget(ui, key) as entity<UIWidgetLabel>
+        if widget != nil { widget<UIWidgetLabel>.Content = value }
+    }
+
+    func Price(indonesian bool, amount int) string {
+        var raw = ConvertLib.ToString(amount)
+        var pos = StringsLib.Length(raw)
+        var result = ""
+        while pos > 3 {
+            pos -= 3
+            result = T(indonesian, ",", ".") + StringsLib.Sub(raw, pos, 3) + result
+        }
+        return StringsLib.Sub(raw, 0, pos) + result
+    }
+
+    func Message(indonesian bool, code string) string {
+        switch code {
+            case "PROCESSING": return T(indonesian, "Processing…", "Memproses…")
+            case "SKIN_PURCHASED": return T(indonesian, "Skin purchased and equipped!", "Skin berhasil dibeli dan dipakai!")
+            case "SKIN_EQUIPPED": return T(indonesian, "Skin equipped!", "Skin berhasil dipakai!")
+            case "ALREADY_EQUIPPED": return T(indonesian, "Already equipped.", "Skin ini sudah dipakai.")
+            case "NOT_ENOUGH_MONEY": return T(indonesian, "Not enough Coins.", "Koin tidak cukup.")
+            case "HUB_REQUIRED": return T(indonesian, "Return to the Hub.", "Kembali ke Hub.")
+            case "WALLET_UNAVAILABLE": return T(indonesian, "Wallet unavailable. Try again.", "Dompet belum tersedia. Coba lagi.")
+            case "PAYMENT_FAILED": return T(indonesian, "Payment failed. Check your balance.", "Pembayaran gagal. Periksa saldomu.")
+            case "INVALID_SKIN": return T(indonesian, "Invalid skin.", "Skin tidak valid.")
+            case "PLAYER_DATA_LOADING": return T(indonesian, "Loading…", "Memuat…")
+        }
+        return T(indonesian, "Choose a skin for your Angkot.", "Pilih skin untuk angkotmu.")
+    }
+
+    // Widget keys are the three physical card slots, independent of the displayed tier.
+    nameKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultName, EResUISkinPopup.BasicName, EResUISkinPopup.PremiumName}
+    previewKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultPreview, EResUISkinPopup.BasicPreview, EResUISkinPopup.PremiumPreview}
+    statusKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultStatus, EResUISkinPopup.BasicStatus, EResUISkinPopup.PremiumStatus}
+    actionTextKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultActionText, EResUISkinPopup.BasicActionText, EResUISkinPopup.PremiumActionText}
+    selectedKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultSelected, EResUISkinPopup.BasicSelected, EResUISkinPopup.PremiumSelected}
+    english List<string> = List<string>{"Original Blue", "White", "Black", "Red", "Blue", "Yellow", "Green", "Orange", "Pink", "Navy Blue", "Dark Green", "Maroon", "Purple", "Brown", "Grey", "Cyan", "Lime", "Turquoise", "Magenta", "Cream", "Dark Red"}
+    bahasa List<string> = List<string>{"Biru Asli", "Putih", "Hitam", "Merah", "Biru", "Kuning", "Hijau", "Oranye", "Merah Muda", "Biru Tua", "Hijau Tua", "Merah Marun", "Ungu", "Cokelat", "Abu-abu", "Sian", "Hijau Limau", "Toska", "Magenta", "Krem", "Merah Tua"}
+    hexes List<string> = List<string>{"#008EC6", "#F2F2F2", "#202124", "#D93434", "#2878C7", "#F5D442", "#299B57", "#F28C28", "#E77EAE", "#193B70", "#17643D", "#762B3A", "#7744A5", "#795438", "#858B91", "#36B9C9", "#9BCB35", "#25A99A", "#C32D91", "#E8D7B5", "#941F25"}
+
+    func Paint(id int) Color {
+        switch id {
+            case 1: return ColorGet(242, 242, 242)
+            case 2: return ColorGet(32, 33, 36)
+            case 3: return ColorGet(217, 52, 52)
+            case 4: return ColorGet(40, 120, 199)
+            case 5: return ColorGet(245, 212, 66)
+            case 6: return ColorGet(41, 155, 87)
+            case 7: return ColorGet(242, 140, 40)
+            case 8: return ColorGet(231, 126, 174)
+            case 9: return ColorGet(25, 59, 112)
+            case 10: return ColorGet(23, 100, 61)
+            case 11: return ColorGet(118, 43, 58)
+            case 12: return ColorGet(119, 68, 165)
+            case 13: return ColorGet(121, 84, 56)
+            case 14: return ColorGet(133, 139, 145)
+            case 15: return ColorGet(54, 185, 201)
+            case 16: return ColorGet(155, 203, 53)
+            case 17: return ColorGet(37, 169, 154)
+            case 18: return ColorGet(195, 45, 145)
+            case 19: return ColorGet(232, 215, 181)
+            case 20: return ColorGet(148, 31, 37)
+        }
+        return ColorGet(0, 142, 198)
+    }
+
+    func Tier(id int, localID bool) string {
+        if id == 0 { return T(localID, "Free", "Gratis") }
+        if id <= 8 { return T(localID, "Basic", "Dasar") }
+        if id <= 16 { return T(localID, "Standard", "Standar") }
+        return "Premium"
+    }
+
+    func Draw(ui entity<CustomUI>, localID bool, owned string, selected int, page int, costs List<int>, ready bool, code string) {
+        Label(ui, EResUISkinPopup.Title, T(localID, "Angkot Skins", "Skin Angkot") + "    " + ConvertLib.ToString(page + 1) + " / 7")
+        Label(ui, EResUISkinPopup.PreviousPageLabel, T(localID, "< Previous", "< Sebelumnya"))
+        Label(ui, EResUISkinPopup.NextPageLabel, T(localID, "Next >", "Berikutnya >"))
+        Label(ui, EResUISkinPopup.CloseText, T(localID, "Close", "Tutup"))
+        Label(ui, EResUISkinPopup.Feedback, Message(localID, code))
+        for slot, cost in costs {
+            var id = page * 3 + slot
+            var preview = GetCustomUIWidget(ui, previewKeys[slot]) as entity<UIWidgetImage>
+            if preview != nil { preview<UIWidgetImage>.Color = Paint(id) }
+            var mark = GetCustomUIWidget(ui, selectedKeys[slot]) as entity<UIWidget>
+            if mark != nil { mark<UIWidget>.IsVisible = ready && selected == id }
+            Label(ui, nameKeys[slot], T(localID, english[id], bahasa[id]))
+            var description = Tier(id, localID) + "  " + hexes[id]
+            var caption = T(localID, "Loading…", "Memuat…")
+            if ready {
+                if StringsLib.Sub(owned, id, 1) == "1" {
+                    if id != 0 { description = T(localID, "Owned", "Dimiliki") + "  " + description }
+                    caption = T(localID, "Equip", "Pakai")
+                    if selected == id { caption = T(localID, "Equipped", "Dipakai") }
+                } else {
+                    caption = T(localID, "Buy ", "Beli ") + Price(localID, cost)
+                }
+                if code == "PROCESSING" { caption = Message(localID, code) }
+            }
+            Label(ui, statusKeys[slot], description)
+            Label(ui, actionTextKeys[slot], caption)
+        }
+    }
+}

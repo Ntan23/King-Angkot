@@ -307,7 +307,9 @@
             "Collider"
           ],
           "entityTagData": {
-            "tagPointers": []
+            "tagPointers": [
+              "entityTag82389570"
+            ]
           },
           "mesh": {
             "fileId": "3lmuwnizc92-mxfjgwj5-l22qhjgktbq-body.~@FFFUB",
@@ -386,7 +388,11 @@
             "CustomLevelObject": {},
             "LevelObject": {},
             "Transform": {},
-            "Entity": {},
+            "Entity": {
+              "TagsList": [
+                "KA_Skin_Body"
+              ]
+            },
             "Visibility": {},
             "ColliderShape": {},
             "Collider": {}

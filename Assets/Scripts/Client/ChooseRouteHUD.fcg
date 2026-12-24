@@ -343,6 +343,16 @@ graph ChooseRouteHUD {
         RefreshRouteSelectionState(player)
     }
 
+    // Both Hub launchers share the global HUD's local-player visibility signal.
+    skinButton entity<CustomUI>
+    func ShowSkinButton(inside bool) {
+        if inside && skinButton == nil {
+            CreateCustomUIClient(out var created, EResUI.SkinButtonHUD)
+            skinButton = created
+        }
+        if skinButton != nil { skinButton<CustomUI>.IsVisible = inside }
+    }
+
     event OnHubTriggerVisibilityChanged(targetPlayer entity<Player>, isInside bool) {
         if !IsGlobalRouteContext() {
             return
@@ -352,6 +362,7 @@ graph ChooseRouteHUD {
             return
         }
         hubInsideByPlayer[player] = isInside
+        ShowSkinButton(isInside)
         if !MapLib.ContainKey(routeReadyByPlayer, player) || !routeReadyByPlayer[player] {
             start InitRouteSelectionUI(player)
             return

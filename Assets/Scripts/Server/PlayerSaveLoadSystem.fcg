@@ -1,3 +1,4 @@
+import "../../../Assets/Scripts/SkinUIEvents.fcc" as SkinEvents
 import "StdLibrary.fcc" as StdLib
 import "Player.fcc" as PlayerLib
 import "Database.fcc" as DatabaseLib
@@ -38,12 +39,15 @@ graph PlayerSaveLoadSystem {
         return wallet
     }
 
-    // Accept only flat numeric records. Legacy saves omit Version.
+    // Flat records with numeric fields and a fixed-width ownership string. Legacy saves omit Version.
     loadedMoney float = 0
     loadedFame int = 0
     loadedSpeed int = 0
     loadedCapacity int = 0
     loadedTutorial bool = false
+    loadedOwnership string = "100000000000000000000"
+    loadedSkin int = 0
+    migrateRecord bool = false
     legacyTutorial bool = false
 
     func ValidNumber(token string, decimalAllowed bool) bool {
@@ -96,7 +100,13 @@ graph PlayerSaveLoadSystem {
         }
         var hasVersion = false
         var hasTiers = false
-        var versionThree = false
+        var hasTutorialField = false
+        var versionFour = false
+        var versionFive = false
+        var hasOwnership = false
+        var ownership = "100000000000000000000"
+        var hasMask = false
+        var hasSkin = false
         var hasTutorial = false
         var hasSpeed = false
         var hasCapacity = false
@@ -110,10 +120,40 @@ graph PlayerSaveLoadSystem {
             }
             var key = StringsLib.Strip(StringsLib.Sub(field, 0, colon))
             var token = StringsLib.Strip(StringsLib.Sub(field, colon + 1, StringsLib.Length(field) - colon - 1))
-            if key == "\"Version\"" && !hasVersion && (token == "1" || token == "2" || token == "3") {
+            if key == "\"Version\"" && !hasVersion && (token == "1" || token == "2" || token == "3" || token == "4" || token == "5") {
                 hasVersion = true
-                versionThree = token == "3"
-                hasTiers = token == "2" || versionThree
+                versionFour = token == "4"
+                versionFive = token == "5"
+                hasTutorialField = token == "3" || versionFour || versionFive
+                hasTiers = token == "2" || hasTutorialField
+            } else if key == "\"OwnedSkinsMask\"" && !hasMask {
+                if token != "1" && token != "3" && token != "5" && token != "7" {
+                    return false
+                }
+                // Preserve the numeric IDs of the v4 entitlements.
+                if token == "3" { ownership = "110000000000000000000" }
+                if token == "5" { ownership = "101000000000000000000" }
+                if token == "7" { ownership = "111000000000000000000" }
+                hasMask = true
+            } else if key == "\"OwnedSkins\"" && !hasOwnership {
+                if StringsLib.Length(token) != 23 || StringsLib.Sub(token, 0, 1) != "\"" || StringsLib.Sub(token, 22, 1) != "\"" {
+                    return false
+                }
+                ownership = StringsLib.Sub(token, 1, 21)
+                if StringsLib.Sub(ownership, 0, 1) != "1" { return false }
+                var pos = 1
+                while pos < 21 {
+                    var flag = StringsLib.Sub(ownership, pos, 1)
+                    if flag != "0" && flag != "1" { return false }
+                    pos += 1
+                }
+                hasOwnership = true
+            } else if key == "\"EquippedSkin\"" && !hasSkin {
+                if StringsLib.Length(token) > 2 { return false }
+                ConvertLib.StringToInt(token, out var skin, out var okSkin)
+                if !okSkin || skin < 0 || skin > 20 || ConvertLib.ToString(skin) != token { return false }
+                loadedSkin = skin
+                hasSkin = true
             } else if key == "\"TutorialCompleted\"" && !hasTutorial && (token == "0" || token == "1") {
                 loadedTutorial = token == "1"
                 hasTutorial = true
@@ -150,10 +190,13 @@ graph PlayerSaveLoadSystem {
             }
         }
         // Both tiers are mandatory in v2. Never silently downgrade a partial record.
-        if !hasFame || (!hasMoney && saveMoneyManually) || hasSpeed != hasTiers || hasCapacity != hasTiers || hasTutorial != versionThree {
+        if !hasFame || (!hasMoney && saveMoneyManually) || hasSpeed != hasTiers || hasCapacity != hasTiers || hasTutorial != hasTutorialField || hasMask != versionFour || hasOwnership != versionFive || hasSkin != (versionFour || versionFive) {
             return false
         }
-        legacyTutorial = !versionThree
+        if hasSkin && StringsLib.Sub(ownership, loadedSkin, 1) != "1" { return false }
+        loadedOwnership = ownership
+        migrateRecord = !versionFive
+        legacyTutorial = !hasTutorialField
         if legacyTutorial {
             loadedTutorial = loadedFame > 0
         }
@@ -194,6 +237,9 @@ graph PlayerSaveLoadSystem {
         loadedSpeed = 0
         loadedCapacity = 0
         loadedTutorial = false
+        loadedOwnership = "100000000000000000000"
+        loadedSkin = 0
+        migrateRecord = false
         legacyTutorial = false
         if storedData != nil && StdLib.GetType(storedData) != typeof(string) {
             LogWarning("Angkot PlayerData has unexpected type, writes blocked")
@@ -218,6 +264,8 @@ graph PlayerSaveLoadSystem {
             loadedFame = 0
             loadedSpeed = 0
             loadedCapacity = 0
+            loadedOwnership = "100000000000000000000"
+            loadedSkin = 0
             loadedTutorial = false
             dirty = true
         }
@@ -238,7 +286,9 @@ graph PlayerSaveLoadSystem {
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel = loadedSpeed
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel = loadedCapacity
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.TutorialCompleted = loadedTutorial
-        dirty = dirty || legacyTutorial
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.ownedSkins = loadedOwnership
+        player<PlayerRuntimeDataLib.PlayerRuntimeData>.equippedSkin = loadedSkin
+        dirty = dirty || migrateRecord
         isDataLoaded = true
         player<PlayerRuntimeDataLib.PlayerRuntimeData>.balancesReady = true
         SendFameHUDUpdateEvent(player, loadedFame)
@@ -303,7 +353,7 @@ graph PlayerSaveLoadSystem {
         while dirty && failures < 3 && player != nil {
             var revision = player<PlayerRuntimeDataLib.PlayerRuntimeData>.rewardRevision
             var fame = player<PlayerRuntimeDataLib.PlayerRuntimeData>.Fame
-            var jsonData = "{\"Version\":3,\"Fame\":" + ConvertLib.ToString(fame)
+            var jsonData = "{\"Version\":5,\"Fame\":" + ConvertLib.ToString(fame)
             var tutorialFlag = 0
             if player<PlayerRuntimeDataLib.PlayerRuntimeData>.TutorialCompleted {
                 tutorialFlag = 1
@@ -311,6 +361,8 @@ graph PlayerSaveLoadSystem {
             jsonData = jsonData + ",\"TutorialCompleted\":" + ConvertLib.ToString(tutorialFlag)
             jsonData = jsonData + ",\"SpeedLevel\":" + ConvertLib.ToString(player<PlayerRuntimeDataLib.PlayerRuntimeData>.speedLevel)
             jsonData = jsonData + ",\"CapacityLevel\":" + ConvertLib.ToString(player<PlayerRuntimeDataLib.PlayerRuntimeData>.capacityLevel)
+            jsonData = jsonData + ",\"OwnedSkins\":\"" + player<PlayerRuntimeDataLib.PlayerRuntimeData>.ownedSkins + "\""
+            jsonData = jsonData + ",\"EquippedSkin\":" + ConvertLib.ToString(player<PlayerRuntimeDataLib.PlayerRuntimeData>.equippedSkin)
             if saveMoneyManually {
                 EconomyLib.GetWallet(player as entity, out var walletExists, out var wallet)
                 if !walletExists || wallet == nil {
@@ -356,6 +408,12 @@ graph PlayerSaveLoadSystem {
 
     event OnTutorialProgressUpdated(player entity<Player>, steps int) {
         if steps == 4 && isDataLoaded && player != nil && player == (thisEntity as entity<Player>) && player<PlayerRuntimeDataLib.PlayerRuntimeData>.TutorialCompleted {
+            start SavePlayerData()
+        }
+    }
+
+    event OnAngkotSkinChanged(player entity<Player>, skinId int) {
+        if player != nil && player == (thisEntity as entity<Player>) {
             start SavePlayerData()
         }
     }

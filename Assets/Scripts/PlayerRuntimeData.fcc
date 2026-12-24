@@ -4,5 +4,8 @@ component PlayerRuntimeData {
     rewardRevision int = 0
     speedLevel int = 0
     capacityLevel int = 0
+    // Character i is '1' if color i is owned. Slot zero is always free.
+    ownedSkins string = "100000000000000000000"
+    equippedSkin int = 0
     TutorialCompleted bool = false
 }

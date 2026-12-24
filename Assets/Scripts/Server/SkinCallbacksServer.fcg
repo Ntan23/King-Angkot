@@ -1,0 +1,36 @@
+import "StdLibrary.fcc" as StdLib
+import "EditorGenLib.fcc" as EditorLib
+import "Hud.fcc" as HudLib
+import "Player.fcc" as PlayerLib
+import "./AngkotSkins.fcg" as Skins
+
+[platform_server]
+graph SkinCallbacksServer {
+    func OnSkinCloseClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        if Skins.OwnPopup(player, thisEntity as entity<CustomUI>) {
+            Skins.Close(player)
+        }
+    }
+
+    func OnSkinPageClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        var ui = thisEntity as entity<CustomUI>
+        if button == nil || !Skins.OwnPopup(player, ui) { return }
+        if button == (GetCustomUIWidget(ui, EResUISkinPopup.PreviousPage) as entity<UIWidgetButton>) {
+            Skins.TurnPage(player, ui, -1)
+        } else if button == (GetCustomUIWidget(ui, EResUISkinPopup.NextPage) as entity<UIWidgetButton>) {
+            Skins.TurnPage(player, ui, 1)
+        }
+    }
+
+    func OnSkinCardClicked(button entity<UIWidgetButton>, player entity<Player>) {
+        var ui = thisEntity as entity<CustomUI>
+        if button == nil || !Skins.OwnPopup(player, ui) { return }
+        if button == (GetCustomUIWidget(ui, EResUISkinPopup.DefaultAction) as entity<UIWidgetButton>) {
+            Skins.SelectCard(player, ui, 0)
+        } else if button == (GetCustomUIWidget(ui, EResUISkinPopup.BasicAction) as entity<UIWidgetButton>) {
+            Skins.SelectCard(player, ui, 1)
+        } else if button == (GetCustomUIWidget(ui, EResUISkinPopup.PremiumAction) as entity<UIWidgetButton>) {
+            Skins.SelectCard(player, ui, 2)
+        }
+    }
+}
