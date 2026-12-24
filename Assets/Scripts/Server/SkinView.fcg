@@ -40,9 +40,9 @@ static graph SkinView {
     coinKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultCoin, EResUISkinPopup.BasicCoin, EResUISkinPopup.PremiumCoin}
     priceKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultPrice, EResUISkinPopup.BasicPrice, EResUISkinPopup.PremiumPrice}
     selectedKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultSelected, EResUISkinPopup.BasicSelected, EResUISkinPopup.PremiumSelected}
-    english List<string> = List<string>{"Original Blue", "White", "Black", "Red", "Blue", "Yellow", "Green", "Orange", "Pink", "Navy Blue", "Dark Green", "Maroon", "Purple", "Brown", "Grey", "Cyan", "Lime", "Turquoise", "Magenta", "Cream", "Dark Red"}
-    bahasa List<string> = List<string>{"Biru Asli", "Putih", "Hitam", "Merah", "Biru", "Kuning", "Hijau", "Oranye", "Merah Muda", "Biru Tua", "Hijau Tua", "Merah Marun", "Ungu", "Cokelat", "Abu-abu", "Sian", "Hijau Limau", "Toska", "Magenta", "Krem", "Merah Tua"}
-    hexes List<string> = List<string>{"#008EC6", "#F2F2F2", "#202124", "#D93434", "#2878C7", "#F5D442", "#299B57", "#F28C28", "#E77EAE", "#193B70", "#17643D", "#762B3A", "#7744A5", "#795438", "#858B91", "#36B9C9", "#9BCB35", "#25A99A", "#C32D91", "#E8D7B5", "#941F25"}
+    english List<string> = List<string>{"Original Blue", "White", "Black", "Red", "Blue", "Yellow", "Green", "Orange", "Pink", "Navy Blue", "Dark Green", "Maroon", "Lavender", "Brown", "Grey", "Cyan", "Lime", "Turquoise", "Magenta", "Cream", "Dark Red"}
+    bahasa List<string> = List<string>{"Biru Asli", "Putih", "Hitam", "Merah", "Biru", "Kuning", "Hijau", "Oranye", "Merah Muda", "Biru Tua", "Hijau Tua", "Merah Marun", "Lavender", "Cokelat", "Abu-abu", "Sian", "Hijau Muda", "Toska", "Magenta", "Krem", "Merah Tua"}
+    hexes List<string> = List<string>{"#008EC6", "#F2F2F2", "#202124", "#D93434", "#2878C7", "#F5D442", "#299B57", "#F28C28", "#E77EAE", "#193B70", "#17653D", "#762B3A", "#7744A5", "#795438", "#858B91", "#36B9C9", "#9BCB35", "#25A99A", "#C32D91", "#E8D7B5", "#941F25"}
 
     func Paint(id int) Color {
         switch id {
