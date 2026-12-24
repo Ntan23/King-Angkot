@@ -10,14 +10,14 @@
   "manifest": {
     "Meshes": [
       {
-        "Name": "ban.~@FFFUB",
-        "MeshName": "ban",
+        "Name": "ban blk.~@FFFUB",
+        "MeshName": "ban blk",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       },
       {
-        "Name": "ban blk.~@FFFUB",
-        "MeshName": "ban blk",
+        "Name": "ban.~@FFFUB",
+        "MeshName": "ban",
         "Type": "common",
         "OrgExtName": ".~@FFFUB"
       },
