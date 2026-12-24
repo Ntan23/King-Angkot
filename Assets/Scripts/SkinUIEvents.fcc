@@ -3,10 +3,10 @@ import "Player.fcc" as PlayerLib
 
 // Client requests are read-only. Transactions originate in server UI callbacks.
 [platform_server]
-event OnSkinUIAction(targetPlayer entity<Player>, action int, skinId int, requestId int, indonesian bool)
+event OnSkinUIAction(targetPlayer entity<Player>, action int, skinId int, requestId int, indonesian bool, basic string, standard string, premium string)
 
 [platform_client]
-event OnSkinUIRefresh(targetPlayer entity<Player>, ownedSkins string, equippedSkin int, page int, available bool, message string, requestId int)
+event OnSkinUIRefresh(targetPlayer entity<Player>, ownedSkins string, equippedSkin int, page int, available bool, message string, requestId int, basic int, standard int, premium int)
 
 [platform_server]
 event OnAngkotSkinChanged(player entity<Player>, skinId int)

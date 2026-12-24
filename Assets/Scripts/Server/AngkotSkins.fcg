@@ -1,3 +1,4 @@
+import "Convert.fcc" as ConvertLib
 import "Strings.fcc" as StringsLib
 import "./SkinView.fcg" as View
 import "StdLibrary.fcc" as StdLib
@@ -20,6 +21,9 @@ static graph AngkotSkins {
     pending Map<entity<Player>, int> = Map<entity<Player>, int>{}
     shown Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
     languages Map<entity<Player>, bool> = Map<entity<Player>, bool>{}
+    basicLabels Map<entity<Player>, string> = Map<entity<Player>, string>{}
+    standardLabels Map<entity<Player>, string> = Map<entity<Player>, string>{}
+    premiumLabels Map<entity<Player>, string> = Map<entity<Player>, string>{}
     serial int = 0
     pages Map<entity<Player>, int> = Map<entity<Player>, int>{}
     paints List<MaterialID> = List<MaterialID>{ EResMaterial.AngkotSkinDefault, EResMaterial.AngkotSkinWhite, EResMaterial.AngkotSkinBlack, EResMaterial.AngkotSkinRed, EResMaterial.AngkotSkinBlue, EResMaterial.AngkotSkinYellow, EResMaterial.AngkotSkinGreen, EResMaterial.AngkotSkinOrange, EResMaterial.AngkotSkinPink, EResMaterial.AngkotSkinNavyBlue, EResMaterial.AngkotSkinDarkGreen, EResMaterial.AngkotSkinMaroon, EResMaterial.AngkotSkinPurple, EResMaterial.AngkotSkinBrown, EResMaterial.AngkotSkinGrey, EResMaterial.AngkotSkinCyan, EResMaterial.AngkotSkinLime, EResMaterial.AngkotSkinTurquoise, EResMaterial.AngkotSkinMagenta, EResMaterial.AngkotSkinCream, EResMaterial.AngkotSkinDarkRed }
@@ -55,7 +59,35 @@ static graph AngkotSkins {
         LogWarning("Angkot skin body or material slots unavailable")
     }
 
+    // Reject spoofed prices and markup before displaying any client-provided text.
+    func MatchesPrice(label string, amount int) bool {
+        if amount < 1000 { return label == ConvertLib.ToString(amount) }
+        var n = StringsLib.Length(label)
+        if n < 2 || n > 6 || StringsLib.Sub(label, n - 1, 1) != "K" { return false }
+        var number = StringsLib.Sub(label, 0, n - 1)
+        var i = 0
+        while i < n - 1 {
+            if StringsLib.Find("0123456789.", StringsLib.Sub(number, i, 1), 0) < 0 { return false }
+            i += 1
+        }
+        ConvertLib.StringToFloat(number, out var value, out var valid)
+        return valid && value * 1000 == (amount as float)
+    }
+
+    func PriceLabel(player entity<Player>, id int) string {
+        if id == 0 || !MapLib.ContainKey(basicLabels, player) { return "" }
+        var cost = Price(id)
+        if cost == basicPrice { return basicLabels[player] as string }
+        if cost == standardPrice { return standardLabels[player] as string }
+        return premiumLabels[player] as string
+    }
+
     func Close(player entity<Player>) {
+        if MapLib.ContainKey(basicLabels, player) {
+            MapLib.Remove(basicLabels, player)
+            MapLib.Remove(standardLabels, player)
+            MapLib.Remove(premiumLabels, player)
+        }
         if MapLib.ContainKey(pages, player) { MapLib.Remove(pages, player) }
         if MapLib.ContainKey(shown, player) { MapLib.Remove(shown, player) }
         if MapLib.ContainKey(popups, player) {
@@ -90,7 +122,7 @@ static graph AngkotSkins {
 
     func Refresh(player entity<Player>, message string, requestId int) {
         if player == nil || !MapLib.ContainKey(popups, player) || popups[player] == nil { return }
-        var ready = Upgrades.Ready(player) && Upgrades.IsInsideHub(player)
+        var ready = Upgrades.Ready(player) && Upgrades.IsInsideHub(player) && MapLib.ContainKey(basicLabels, player)
         var owned = "100000000000000000000"
         var equipped = 0
         if ready {
@@ -103,22 +135,27 @@ static graph AngkotSkins {
         if !ready { code = "PLAYER_DATA_LOADING" }
         var page = pages[player] as int
         var first = page * 3
-        View.Draw(popups[player], localID, owned, equipped, page, List<int>{Price(first), Price(first + 1), Price(first + 2)}, ready, code)
-        DispatchEventToPlayer(OnSkinUIRefresh, popups[player], List<object>{player, owned, equipped, page, ready, message, requestId}, player)
+        View.Draw(popups[player], localID, owned, equipped, page, List<string>{PriceLabel(player, first), PriceLabel(player, first + 1), PriceLabel(player, first + 2)}, ready, code)
+        DispatchEventToPlayer(OnSkinUIRefresh, popups[player], List<object>{player, owned, equipped, page, ready, message, requestId, basicPrice, standardPrice, premiumPrice}, player)
     }
 
     // Remote requests can only open or refresh. Transactions require a server callback.
-    event OnSkinUIAction(targetPlayer entity<Player>, action int, skinId int, requestId int, indonesian bool) {
+    event OnSkinUIAction(targetPlayer entity<Player>, action int, skinId int, requestId int, indonesian bool, basic string, standard string, premium string) {
         if !Upgrades.IsInsideHub(targetPlayer) { return }
         languages[targetPlayer] = indonesian
         if action == 0 { Open(targetPlayer) }
         if action == 4 && requestId < 0 && !MapLib.ContainKey(pending, targetPlayer) {
+            if MapLib.ContainKey(popups, targetPlayer) && MatchesPrice(basic, basicPrice) && MatchesPrice(standard, standardPrice) && MatchesPrice(premium, premiumPrice) {
+                basicLabels[targetPlayer] = basic
+                standardLabels[targetPlayer] = standard
+                premiumLabels[targetPlayer] = premium
+            }
             Refresh(targetPlayer, "CHOOSE_SKIN", requestId)
         }
     }
 
     event OnAngkotBalancesLoaded(player entity<Player>) {
-        if MapLib.ContainKey(popups, player) { shown[player] = true }
+        if MapLib.ContainKey(basicLabels, player) { shown[player] = true }
         Refresh(player, "CHOOSE_SKIN", 0)
     }
 

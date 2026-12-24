@@ -792,6 +792,30 @@
             {
               "id": "XBKyZyZ0",
               "scriptName": "NextPageLabel"
+            },
+            {
+              "id": "O614lsfh",
+              "scriptName": "DefaultCoin"
+            },
+            {
+              "id": "rBvTLkCX",
+              "scriptName": "DefaultPrice"
+            },
+            {
+              "id": "a1fB8K2I",
+              "scriptName": "BasicCoin"
+            },
+            {
+              "id": "NUhkdBm8",
+              "scriptName": "BasicPrice"
+            },
+            {
+              "id": "BDc5GfjV",
+              "scriptName": "PremiumCoin"
+            },
+            {
+              "id": "RBtftrlf",
+              "scriptName": "PremiumPrice"
             }
           ]
         }

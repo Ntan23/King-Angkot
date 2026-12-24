@@ -1,0 +1,51 @@
+import "StdLibrary.fcc" as StdLib
+import "Convert.fcc" as ConvertLib
+import "Math.fcc" as MathLib
+
+[platform_client]
+static graph CurrencyFormat {
+    func FormatScaledNumber(scaledValue int) string {
+        var formatted = ConvertLib.ToString(scaledValue / 100)
+        var fraction = scaledValue % 100
+        if fraction > 0 {
+            formatted = formatted + "."
+            if fraction < 10 {
+                formatted = formatted + "0"
+            }
+            if fraction % 10 == 0 {
+                formatted = formatted + ConvertLib.ToString(fraction / 10)
+            } else {
+                formatted = formatted + ConvertLib.ToString(fraction)
+            }
+        }
+        return formatted
+    }
+
+    func FormatNumber(value float) string {
+        var isNegative = value < 0
+        var absoluteValue = value
+        if isNegative {
+            absoluteValue = 0 - value
+        }
+
+        var divisor float = 1
+        var suffix = ""
+        if absoluteValue >= 1000000000 {
+            divisor = 1000000000
+            suffix = "B"
+        } else if absoluteValue >= 1000000 {
+            divisor = 1000000
+            suffix = "M"
+        } else if absoluteValue >= 1000 {
+            divisor = 1000
+            suffix = "K"
+        }
+
+        var scaledValue = MathLib.Round((absoluteValue / divisor) * 100)
+        var formatted = FormatScaledNumber(scaledValue)
+        if isNegative && scaledValue > 0 {
+            formatted = "-" + formatted
+        }
+        return formatted + suffix
+    }
+}

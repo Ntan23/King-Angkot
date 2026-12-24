@@ -1979,13 +1979,216 @@
                       "value": "…",
                       "key": "",
                       "font": "Default",
-                      "fontSize": 30,
+                      "fontSize": 29,
+                      "fontStyle": {
+                        "bold": true,
+                        "italic": false,
+                        "underline": false
+                      },
+                      "color": "#0C201D",
+                      "alignment": {
+                        "h": "center",
+                        "v": "middle"
+                      },
+                      "lineSpacing": 0,
+                      "background": false,
+                      "backgroundColor": "#e7b200",
+                      "overflow": 0,
+                      "backgroundRGBA": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 0
+                      },
+                      "shadow": false,
+                      "shadowColor": "#000000",
+                      "shadowOffset": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "shadowAlpha": 1,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "outline": false,
+                      "outlineColor": "#000000",
+                      "outlineAlpha": 1,
+                      "outlineOffset": 1
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {},
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  }
+                },
+                {
+                  "_entityName": "DefaultCoin",
+                  "_tag": {
+                    "type": "UIImageEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "O614lsfh",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": null,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true,
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 42,
+                        "y": 42
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "image": {
+                      "source": {
+                        "fileId": "79ed553ce8b38be0c2bd27fac5014dbc",
+                        "filePath": "lib://fftextures/WorkshopIconLibrary/T_34_M_WS_ICON_MONEY.png",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "texture"
+                      },
+                      "color": "#F2AC0A",
+                      "reverse": {
+                        "x": false,
+                        "y": false
+                      },
+                      "isApplyAnimation": false,
+                      "animationAtlasID": null,
+                      "animationFrameRate": 30,
+                      "animationLoop": true,
+                      "fillType": 1,
+                      "slicedBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "tiledBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "centerInvisible": false,
+                      "fillDir": 0,
+                      "fillAmount": 0,
+                      "invertFill": false,
+                      "flip": 0,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      }
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {},
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "m_ApplyingPreviewAnimation": false
+                },
+                {
+                  "_entityName": "DefaultPrice",
+                  "_tag": {
+                    "type": "UITextEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "rBvTLkCX",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": null,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true,
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 69,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 88,
+                        "y": 50
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "text": {
+                      "value": "",
+                      "key": "",
+                      "font": "Default",
+                      "fontSize": 29,
                       "fontStyle": {
                         "bold": false,
                         "italic": false,
                         "underline": false
                       },
-                      "color": "#121F30",
+                      "color": "#0C201D",
                       "alignment": {
                         "h": "center",
                         "v": "middle"
@@ -2074,14 +2277,14 @@
                 "priority": 0,
                 "button": {
                   "spriteName": {
-                    "fileId": "4fea53c19488f972a3e911c826b1bea7",
-                    "filePath": "lib://fftextures/WorkshopIconLibrary/UGC_Btn_02_Big_Normal.png",
+                    "fileId": "dc9a38f7a6496a4566b259a48fd763b7",
+                    "filePath": "lib://fftextures/WorkshopIconLibrary/UGC_Btn_Window_Tab.png",
                     "_tag": {
                       "type": "GFileRefer"
                     },
                     "fileType": "texture"
                   },
-                  "normal": "#FFFFFF",
+                  "normal": "#8AFFB1",
                   "highlight": "#e2a222",
                   "pressed": "#C5C5C5",
                   "disabled": "#494949",
@@ -3950,13 +4153,216 @@
                       "value": "…",
                       "key": "",
                       "font": "Default",
-                      "fontSize": 30,
+                      "fontSize": 29,
+                      "fontStyle": {
+                        "bold": true,
+                        "italic": false,
+                        "underline": false
+                      },
+                      "color": "#0C201D",
+                      "alignment": {
+                        "h": "center",
+                        "v": "middle"
+                      },
+                      "lineSpacing": 0,
+                      "background": false,
+                      "backgroundColor": "#e7b200",
+                      "overflow": 0,
+                      "backgroundRGBA": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 0
+                      },
+                      "shadow": false,
+                      "shadowColor": "#000000",
+                      "shadowOffset": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "shadowAlpha": 1,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "outline": false,
+                      "outlineColor": "#000000",
+                      "outlineAlpha": 1,
+                      "outlineOffset": 1
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {},
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  }
+                },
+                {
+                  "_entityName": "BasicCoin",
+                  "_tag": {
+                    "type": "UIImageEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "a1fB8K2I",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": null,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true,
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 42,
+                        "y": 42
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "image": {
+                      "source": {
+                        "fileId": "79ed553ce8b38be0c2bd27fac5014dbc",
+                        "filePath": "lib://fftextures/WorkshopIconLibrary/T_34_M_WS_ICON_MONEY.png",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "texture"
+                      },
+                      "color": "#F2AC0A",
+                      "reverse": {
+                        "x": false,
+                        "y": false
+                      },
+                      "isApplyAnimation": false,
+                      "animationAtlasID": null,
+                      "animationFrameRate": 30,
+                      "animationLoop": true,
+                      "fillType": 1,
+                      "slicedBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "tiledBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "centerInvisible": false,
+                      "fillDir": 0,
+                      "fillAmount": 0,
+                      "invertFill": false,
+                      "flip": 0,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      }
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {},
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "m_ApplyingPreviewAnimation": false
+                },
+                {
+                  "_entityName": "BasicPrice",
+                  "_tag": {
+                    "type": "UITextEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "NUhkdBm8",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": null,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true,
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 69,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 88,
+                        "y": 50
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "text": {
+                      "value": "",
+                      "key": "",
+                      "font": "Default",
+                      "fontSize": 29,
                       "fontStyle": {
                         "bold": false,
                         "italic": false,
                         "underline": false
                       },
-                      "color": "#121F30",
+                      "color": "#0C201D",
                       "alignment": {
                         "h": "center",
                         "v": "middle"
@@ -4045,14 +4451,14 @@
                 "priority": 0,
                 "button": {
                   "spriteName": {
-                    "fileId": "4fea53c19488f972a3e911c826b1bea7",
-                    "filePath": "lib://fftextures/WorkshopIconLibrary/UGC_Btn_02_Big_Normal.png",
+                    "fileId": "dc9a38f7a6496a4566b259a48fd763b7",
+                    "filePath": "lib://fftextures/WorkshopIconLibrary/UGC_Btn_Window_Tab.png",
                     "_tag": {
                       "type": "GFileRefer"
                     },
                     "fileType": "texture"
                   },
-                  "normal": "#FFFFFF",
+                  "normal": "#8AFFB1",
                   "highlight": "#e2a222",
                   "pressed": "#C5C5C5",
                   "disabled": "#494949",
@@ -5913,13 +6319,216 @@
                       "value": "…",
                       "key": "",
                       "font": "Default",
-                      "fontSize": 30,
+                      "fontSize": 29,
+                      "fontStyle": {
+                        "bold": true,
+                        "italic": false,
+                        "underline": false
+                      },
+                      "color": "#0C201D",
+                      "alignment": {
+                        "h": "center",
+                        "v": "middle"
+                      },
+                      "lineSpacing": 0,
+                      "background": false,
+                      "backgroundColor": "#e7b200",
+                      "overflow": 0,
+                      "backgroundRGBA": {
+                        "r": 0,
+                        "g": 0,
+                        "b": 0,
+                        "a": 0
+                      },
+                      "shadow": false,
+                      "shadowColor": "#000000",
+                      "shadowOffset": {
+                        "x": 1,
+                        "y": 1
+                      },
+                      "shadowAlpha": 1,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "outline": false,
+                      "outlineColor": "#000000",
+                      "outlineAlpha": 1,
+                      "outlineOffset": 1
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {},
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  }
+                },
+                {
+                  "_entityName": "PremiumCoin",
+                  "_tag": {
+                    "type": "UIImageEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "BDc5GfjV",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": null,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true,
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 42,
+                        "y": 42
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "image": {
+                      "source": {
+                        "fileId": "79ed553ce8b38be0c2bd27fac5014dbc",
+                        "filePath": "lib://fftextures/WorkshopIconLibrary/T_34_M_WS_ICON_MONEY.png",
+                        "_tag": {
+                          "type": "GFileRefer"
+                        },
+                        "fileType": "texture"
+                      },
+                      "color": "#F2AC0A",
+                      "reverse": {
+                        "x": false,
+                        "y": false
+                      },
+                      "isApplyAnimation": false,
+                      "animationAtlasID": null,
+                      "animationFrameRate": 30,
+                      "animationLoop": true,
+                      "fillType": 1,
+                      "slicedBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "tiledBorder": {
+                        "left": 0,
+                        "right": 0,
+                        "top": 0,
+                        "bottom": 0
+                      },
+                      "centerInvisible": false,
+                      "fillDir": 0,
+                      "fillAmount": 0,
+                      "invertFill": false,
+                      "flip": 0,
+                      "gradient": 0,
+                      "gradientTop": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      },
+                      "gradientBottom": {
+                        "r": 255,
+                        "g": 255,
+                        "b": 255,
+                        "a": 1
+                      }
+                    }
+                  },
+                  "ecaScripts": [],
+                  "ecaProps": {},
+                  "componentList": [],
+                  "entityTagData": {
+                    "tagPointers": []
+                  },
+                  "m_ApplyingPreviewAnimation": false
+                },
+                {
+                  "_entityName": "PremiumPrice",
+                  "_tag": {
+                    "type": "UITextEntity",
+                    "resourceId": ""
+                  },
+                  "_entityId": "RBtftrlf",
+                  "children": [],
+                  "prefabVariant": null,
+                  "activeValue": {
+                    "selfValue": true,
+                    "valueTag": "activeValue"
+                  },
+                  "unlockedValue": null,
+                  "editorLockValue": false,
+                  "editorVisibleValue": true,
+                  "propsData": {
+                    "activeSelf": true,
+                    "transform": {
+                      "rotate": 0,
+                      "anchorMin": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchorMax": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 69,
+                        "y": 0
+                      },
+                      "sizeDelta": {
+                        "x": 88,
+                        "y": 50
+                      }
+                    },
+                    "alpha": 100,
+                    "priority": 0,
+                    "text": {
+                      "value": "",
+                      "key": "",
+                      "font": "Default",
+                      "fontSize": 29,
                       "fontStyle": {
                         "bold": false,
                         "italic": false,
                         "underline": false
                       },
-                      "color": "#121F30",
+                      "color": "#0C201D",
                       "alignment": {
                         "h": "center",
                         "v": "middle"
@@ -6008,14 +6617,14 @@
                 "priority": 0,
                 "button": {
                   "spriteName": {
-                    "fileId": "4fea53c19488f972a3e911c826b1bea7",
-                    "filePath": "lib://fftextures/WorkshopIconLibrary/UGC_Btn_02_Big_Normal.png",
+                    "fileId": "dc9a38f7a6496a4566b259a48fd763b7",
+                    "filePath": "lib://fftextures/WorkshopIconLibrary/UGC_Btn_Window_Tab.png",
                     "_tag": {
                       "type": "GFileRefer"
                     },
                     "fileType": "texture"
                   },
-                  "normal": "#FFFFFF",
+                  "normal": "#8AFFB1",
                   "highlight": "#e2a222",
                   "pressed": "#C5C5C5",
                   "disabled": "#494949",

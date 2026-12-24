@@ -16,17 +16,6 @@ static graph SkinView {
         if widget != nil { widget<UIWidgetLabel>.Content = value }
     }
 
-    func Price(indonesian bool, amount int) string {
-        var raw = ConvertLib.ToString(amount)
-        var pos = StringsLib.Length(raw)
-        var result = ""
-        while pos > 3 {
-            pos -= 3
-            result = T(indonesian, ",", ".") + StringsLib.Sub(raw, pos, 3) + result
-        }
-        return StringsLib.Sub(raw, 0, pos) + result
-    }
-
     func Message(indonesian bool, code string) string {
         switch code {
             case "PROCESSING": return T(indonesian, "Processing…", "Memproses…")
@@ -48,6 +37,8 @@ static graph SkinView {
     previewKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultPreview, EResUISkinPopup.BasicPreview, EResUISkinPopup.PremiumPreview}
     statusKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultStatus, EResUISkinPopup.BasicStatus, EResUISkinPopup.PremiumStatus}
     actionTextKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultActionText, EResUISkinPopup.BasicActionText, EResUISkinPopup.PremiumActionText}
+    coinKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultCoin, EResUISkinPopup.BasicCoin, EResUISkinPopup.PremiumCoin}
+    priceKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultPrice, EResUISkinPopup.BasicPrice, EResUISkinPopup.PremiumPrice}
     selectedKeys List<CustomUIWidgetID> = List<CustomUIWidgetID>{EResUISkinPopup.DefaultSelected, EResUISkinPopup.BasicSelected, EResUISkinPopup.PremiumSelected}
     english List<string> = List<string>{"Original Blue", "White", "Black", "Red", "Blue", "Yellow", "Green", "Orange", "Pink", "Navy Blue", "Dark Green", "Maroon", "Purple", "Brown", "Grey", "Cyan", "Lime", "Turquoise", "Magenta", "Cream", "Dark Red"}
     bahasa List<string> = List<string>{"Biru Asli", "Putih", "Hitam", "Merah", "Biru", "Kuning", "Hijau", "Oranye", "Merah Muda", "Biru Tua", "Hijau Tua", "Merah Marun", "Ungu", "Cokelat", "Abu-abu", "Sian", "Hijau Limau", "Toska", "Magenta", "Krem", "Merah Tua"}
@@ -86,7 +77,7 @@ static graph SkinView {
         return "Premium"
     }
 
-    func Draw(ui entity<CustomUI>, localID bool, owned string, selected int, page int, costs List<int>, ready bool, code string) {
+    func Draw(ui entity<CustomUI>, localID bool, owned string, selected int, page int, costs List<string>, ready bool, code string) {
         Label(ui, EResUISkinPopup.Title, T(localID, "Angkot Skins", "Skin Angkot") + "    " + ConvertLib.ToString(page + 1) + " / 7")
         Label(ui, EResUISkinPopup.PreviousPageLabel, T(localID, "< Previous", "< Sebelumnya"))
         Label(ui, EResUISkinPopup.NextPageLabel, T(localID, "Next >", "Berikutnya >"))
@@ -101,18 +92,35 @@ static graph SkinView {
             Label(ui, nameKeys[slot], T(localID, english[id], bahasa[id]))
             var description = Tier(id, localID) + "  " + hexes[id]
             var caption = T(localID, "Loading…", "Memuat…")
+            var buying = false
             if ready {
                 if StringsLib.Sub(owned, id, 1) == "1" {
                     if id != 0 { description = T(localID, "Owned", "Dimiliki") + "  " + description }
                     caption = T(localID, "Equip", "Pakai")
                     if selected == id { caption = T(localID, "Equipped", "Dipakai") }
                 } else {
-                    caption = T(localID, "Buy ", "Beli ") + Price(localID, cost)
+                    buying = code != "PROCESSING"
+                    caption = T(localID, "Buy", "Beli")
                 }
                 if code == "PROCESSING" { caption = Message(localID, code) }
             }
             Label(ui, statusKeys[slot], description)
+            var action = GetCustomUIWidget(ui, actionTextKeys[slot]) as entity<UIWidget>
+            var coin = GetCustomUIWidget(ui, coinKeys[slot]) as entity<UIWidget>
+            var price = GetCustomUIWidget(ui, priceKeys[slot]) as entity<UIWidget>
+            if coin != nil { coin<UIWidget>.IsVisible = buying }
+            if price != nil { price<UIWidget>.IsVisible = buying }
+            if action != nil {
+                if buying {
+                    action<UIWidget>.SizeDelta = Vector2{88, 56}
+                    action<UIWidget>.AnchorPosition = Vector3{-69, 0, 0}
+                } else {
+                    action<UIWidget>.SizeDelta = Vector2{270, 56}
+                    action<UIWidget>.AnchorPosition = Vector3{0, 0, 0}
+                }
+            }
             Label(ui, actionTextKeys[slot], caption)
+            if buying { Label(ui, priceKeys[slot], cost) }
         }
     }
 }

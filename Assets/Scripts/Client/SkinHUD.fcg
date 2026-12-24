@@ -1,3 +1,4 @@
+import "../../../Assets/Scripts/CurrencyFormat.fcg" as Currency
 import "StdLibrary.fcc" as StdLib
 import "Player.fcc" as PlayerLib
 import "Hud.fcc" as HudLib
@@ -13,6 +14,9 @@ graph SkinHUD {
     lastRequest int = 0
     snapshot int = 0
     received bool = false
+    basicText string = ""
+    standardText string = ""
+    premiumText string = ""
 
     event OnAwake() {
         active = true
@@ -36,10 +40,14 @@ graph SkinHUD {
     async func RequestSnapshot() {
         received = false
         while active && !received && ui != nil {
-            snapshot -= 1
-            BroadcastCustomEvent(OnSkinUIAction, PlatformType.Server, List<object>{GetLocalPlayer(), 4, -1, snapshot, indonesian})
+            SendSnapshot()
             wait WaitForMillisecond(3000)
         }
+    }
+
+    func SendSnapshot() {
+        snapshot -= 1
+        BroadcastCustomEvent(OnSkinUIAction, PlatformType.Server, List<object>{GetLocalPlayer(), 4, -1, snapshot, indonesian, basicText, standardText, premiumText})
     }
 
     async func Recover(requestId int) {
@@ -50,7 +58,7 @@ graph SkinHUD {
         }
     }
 
-    event OnSkinUIRefresh(targetPlayer entity<Player>, ownedSkins string, equippedSkin int, page int, available bool, message string, requestId int) {
+    event OnSkinUIRefresh(targetPlayer entity<Player>, ownedSkins string, equippedSkin int, page int, available bool, message string, requestId int, basic int, standard int, premium int) {
         if !active || ui == nil || targetPlayer != GetLocalPlayer() { return }
         if requestId <= 0 {
             if pending > 0 || (requestId < 0 && (requestId != snapshot || received)) { return }
@@ -63,6 +71,14 @@ graph SkinHUD {
             if requestId < lastRequest || (pending > 0 && pending != requestId) { return }
             pending = 0
             lastRequest = requestId
+        }
+        // The server owns the popup. Return only display strings for its tier prices.
+        if requestId < 0 && basicText == "" {
+            basicText = Currency.FormatNumber(basic as float)
+            standardText = Currency.FormatNumber(standard as float)
+            premiumText = Currency.FormatNumber(premium as float)
+            SendSnapshot()
+            return
         }
         received = available
     }

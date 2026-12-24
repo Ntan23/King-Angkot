@@ -22,6 +22,6 @@ graph SkinCallbacks {
 
     func OnSkinButtonClicked(button entity<UIWidgetButton>, player entity<Player>) {
         if player == nil || player != GetLocalPlayer() { return }
-        BroadcastCustomEvent(OnSkinUIAction, PlatformType.Server, List<object>{player, 0, -1, 0, GetLocalLanguage() == LanguageType.Indonesian})
+        BroadcastCustomEvent(OnSkinUIAction, PlatformType.Server, List<object>{player, 0, -1, 0, GetLocalLanguage() == LanguageType.Indonesian, "", "", ""})
     }
 }
